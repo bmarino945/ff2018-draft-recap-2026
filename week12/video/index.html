@@ -1239,9 +1239,9 @@ SCENES.push((()=>{
       'Last night a Railroaders manager went to bed with a prayer: Chuba Hubbard needed 29.9 points and ESPN gave him a 5% shot. This morning he sits up in a bed shaped like a train, opens the app and sees 134.22 and a win. The bragging starts before breakfast.',
       'The trash talk: they beat the odds, they are 6–6, and next up are the Relegation Bois, whose playoff hopes they plan to stomp. They have never reached a final.',
       'Then the view opens up to the playoff picture. They are in 6th place, the last playoff seat, one game ahead of BITM.',
-      'And a tough road ahead. Week 13 is the Bois, a 32% shot. Week 14 is RIP Dart, 46%. Win both and they are in. Lose both and they are at 12%.'
+      'And a tough road ahead. Week 13 is the Bois, a 32% shot. Week 14 is RIP Dart, 46%. Win both and they are in at 100%. Win one and they are at 86%. Lose both and they are at 12%.'
     ],
-    say(g){return [['Went to bed with a prayer.','44.0','Hubbard’s points. He woke up to 134.22 and a win.','pos'],['Railroaders start talking trash.','32%','Their odds against the Bois next week.'],['The playoff picture.','6th','Railroaders’ place, the last playoff seat.','neg'],['A tough road ahead.','12%','Railroaders’ odds if they lose both.','neg']][g.bi]},
+    say(g){return [['Went to bed with a prayer.','44.0','Hubbard’s points. He woke up to 134.22 and a win.','pos'],['Railroaders start talking trash.','32%','Their odds against the Bois next week.'],['The playoff picture.','6th','Railroaders’ place, the last playoff seat.','neg'],['A tough road ahead.','86%','Win one of the two. Win both: 100%. Lose both: 12%.','neg']][g.bi]},
     cue(b,d){if(b===0)sfx('bell',d+.4);else if(b===1){sfx('whoosh',d+.2);sfx('tick',d+1);sfx('tick',d+1.3)}else if(b===2){sfx('whoosh',d+.2);sfx('riser',d+.5)}else sfx('creak',d+.4)},
     cam(g){const a=g.age(g.bi),q=eio(clamp(a/6)),f=g.port?1.5:1;
       if(g.bi===0)return {t:[X6,H(5)+.3,0],w:.95*f,h:.75,yaw:lerp(.45,.18,q),pitch:.1,pw:1};
@@ -1259,7 +1259,7 @@ SCENES.push((()=>{
       if(b===0)return [tag('r0',P3(X6,H(5)+.62,0),appear(a,.6),'Railroaders manager, 7:02 a.m.','“134.22. Look it up.”','pos')];
       if(b===1)return [tag('r1',P3(X6-.1,H(5)+.62,0),appear(a,.5),'Railroaders manager','“5% shot? Please.”','pos'),tag('r1b',P3(X6+.35,H(5)+.3,.1),appear(a,1.8),'Railroaders manager','“Bois, you’re next.”','pos','r')];
       if(b===2)return [tag('r2',P3(X6,H(5)+.6,0),appear(a,1.1),'Bragging from','6th place','neg'),tag('r2b',P3(X(0),H(0)+.5,0),appear(a,1.9),'Bois','1st','gold'),tag('r2d',P3((X(5)+X(6))/2,2.15,.1),appear(a,2.6),'Playoff line','6 make it','')];
-      return [tag('r3',P3(-.35,1.7,RZ),appear(a,.7),'Win both','100%','pos'),tag('r3b',P3(1.15,1.7,RZ),appear(a,1.3),'Lose both','12%','neg')]}
+      return [tag('r3',P3(-1.55,1.75,RZ),appear(a,.6),'Win both','100%','pos'),tag('r3a',P3(-.5,1.75,RZ),appear(a,1.1),'Win Week 13 only','86%','pos'),tag('r3c',P3(.55,1.75,RZ),appear(a,1.6),'Win Week 14 only','86%','pos'),tag('r3b',P3(1.6,1.75,RZ),appear(a,2.1),'Lose both','12%','neg')]}
   };
   sc.st=st;return sc})());
 
@@ -1296,6 +1296,50 @@ SCENES.push((()=>{
       rai.position.set(lerp(-3.6,-3.0,q),Math.abs(Math.sin(t*3))*.03,.4);boi.position.set(lerp(3.6,3.0,q),Math.abs(Math.sin(t*3+1))*.03,.4);
       rai.visible=boi.visible=g.bi>=1;rai.rotation.y=.5;boi.rotation.y=-.5;mascotIdle(rai,t,0);mascotIdle(boi,t,1)},
     labels(g){const a=g.age(g.bi);if(g.bi===1)return [tag('hA',P3(-3.0,1.5,.4),appear(a,1.2),'Railroaders rows won',String(NA),'pos'),tag('hB',P3(3.0,1.5,.4),appear(a,1.5),'Bois rows won',String(NB),'gold')];const r=ROWS[shown-1];return r?[tag('cur',P3(0,3.9,.2),1,r.l,r.w===0?'Railroaders win':r.w===1?'Bois win':'Not scored',r.w===0?'pos':r.w===1?'gold':'')]:[]}
+  };
+  sc.st=st;return sc})());
+
+/* ---------- The Railroaders fight their way up, the Bois kick them down, then the Week 13 projection ---------- */
+SCENES.push((()=>{
+  const st=stage({sh:8,keyDir:[-.35,.7,.6]});const s=st.s;
+  const stepM=std('#1B2D24',{r:.45,m:.3,env:.8}),topM=std('#2E4A39',{r:.4,m:.3,env:.9});
+  const hill=new T.Group();s.add(hill);
+  const SX=k=>-2+k*.9,SH=k=>.3+k*.25;
+  for(let k=0;k<5;k++){const b=new T.Mesh(rbox(.86,SH(k),1.0,.02),stepM);b.position.set(SX(k),SH(k)/2,0);b.castShadow=b.receiveShadow=true;hill.add(b)}
+  const pl=new T.Mesh(rbox(1.5,SH(4),1.0,.02),topM);pl.position.set(2.95,SH(4)/2,0);pl.castShadow=pl.receiveShadow=true;hill.add(pl);
+  const topAt=x=>{const k=Math.floor((x+2.45)/.9);return k<0?0:SH(Math.min(k,4))};
+  const rai=mkMascot('RAI',1.8,{base:false}),boi=mkMascot('BOI',2.0,{base:false});s.add(rai,boi);
+  const PA=113.5,PB=129.5,KS=.016;
+  const proj=new T.Group();s.add(proj);
+  const bA=new T.Mesh(rbox(1.5,PA*KS,1.0,.03),std('#8A8378',{r:.5,m:.2,env:.8})),bB=new T.Mesh(rbox(1.5,PB*KS,1.0,.03),std('#C8432E',{r:.5,m:.2,env:.8}));
+  bA.position.set(-1.5,PA*KS/2,0);bB.position.set(1.5,PB*KS/2,0);bA.castShadow=bB.castShadow=true;proj.add(bA,bB);
+  const px=a=>lerp(-2.9,1.85,eio(clamp(a/5.2)));
+  const sc={id:'fight',title:'The fight',tr:'wash',dark:true,post:POST_,
+    notes:[
+      'The Railroaders fight their way up the standings, one step at a time, toward the Bois at the top.',
+      'Then the Bois kick them back down. Relegation Bois are 9–3 and have already clinched.',
+      'Week 13 projection: Bois '+PB.toFixed(1)+', Railroaders '+PA.toFixed(1)+'. That makes the Bois a 68% favorite and the Railroaders a 32% shot.'
+    ],
+    say(g){return [['The Railroaders fight through.','6–6','Climbing toward the Bois.','pos'],['The Bois kick them down.','9–3','Relegation Bois, already clinched.','gold'],['Week 13 projection.',PB.toFixed(1)+'–'+PA.toFixed(1),'Bois to Railroaders. The Bois are a 68% favorite.','gold']][g.bi]},
+    cue(b,d){if(b===0){sfx('tick',d+.6);sfx('tick',d+1.6);sfx('tick',d+2.6);sfx('tick',d+3.6)}else if(b===1){sfx('whoosh',d+1.2);sfx('creak',d+2.8)}else sfx('riser',d+.3)},
+    cam(g){const a=g.age(g.bi),q=eio(clamp(a/6)),f=g.port?1.5:1;
+      if(g.bi===0)return {t:[.2,1.1,0],w:lerp(8.6,8.0,q)*f,h:lerp(3.9,3.6,q),yaw:lerp(.12,-.04,q),pitch:.12,pw:1};
+      if(g.bi===1)return {t:[-.1,1.3,0],w:lerp(9.0,8.4,q)*f,h:lerp(4.0,3.7,q),yaw:lerp(-.04,.04,q),pitch:.1,pw:1};
+      return {t:[0,2.2,0],w:lerp(9.4,8.4,q)*f,h:lerp(5.3,4.8,q),yaw:lerp(.1,-.05,q),pitch:.08,pw:1}},
+    theme(){themeStage(st,true,{hi:.95,ki:1.05})},
+    update(g){const t=g.t,b=g.bi,a=g.age(b);
+      hill.visible=b<2;proj.visible=b>=2;
+      if(b===0){const x=px(a),hop=a<5.2?Math.abs(Math.sin(a*5.2))*.1:0;
+        rai.position.set(x,topAt(x)+hop,.05);rai.rotation.set(0,.5,0);boi.position.set(2.95,SH(4),0);boi.rotation.set(0,-.5,0);mascotIdle(rai,t,0);mascotIdle(boi,t,1);boi.position.y=SH(4)+Math.abs(Math.sin(t*2))*.02}
+      else if(b===1){const w=clamp(a/1.1),k=clamp((a-1.15)/.35),q=clamp((a-1.2)/1.5);
+        boi.position.set(2.95-.9*Math.sin(k*Math.PI)-.1*w,SH(4)+(a>3?Math.abs(Math.sin(t*5))*.06:0),0);boi.rotation.set(0,-.5,0);mascotIdle(boi,t,1);boi.rotation.z=a<1.15?-.25*w:.35*Math.sin(k*Math.PI);
+        if(a<1.2){rai.position.set(1.85,SH(4),.05);rai.rotation.set(0,.5,0);mascotIdle(rai,t,0)}
+        else{const x=lerp(1.85,-3.0,q),y=lerp(SH(4),.18,q)+1.7*Math.sin(Math.PI*q);rai.position.set(x,y,.05);rai.rotation.set(0,.5,q>=1?-Math.PI/2:-q*Math.PI*5)}}
+      else{rai.position.set(-1.5,PA*KS+.2,.05);rai.rotation.set(0,.5,-Math.PI/2);boi.position.set(1.5,PB*KS,.05);boi.rotation.set(0,-.5,0);mascotIdle(boi,t,1);boi.rotation.z=0}},
+    labels(g){const a=g.age(g.bi),b=g.bi;
+      if(b===0){const x=px(a);return [tag('f0',P3(x,topAt(x)+1.2,0),appear(a,.4),'Underground Railroaders','Fighting through','pos'),tag('f0b',P3(2.95,SH(4)+1.9,0),appear(a,1.2),'Relegation Bois','9–3','gold')]}
+      if(b===1)return [tag('f1',P3(2.4,SH(4)+2.2,0),appear(a,1.4),'Relegation Bois','Kick them down','gold'),tag('f1b',P3(-2.6,1.1,0),appear(a,2.9),'Railroaders','Back at the bottom','neg')];
+      return [tag('f2a',P3(-1.5,PA*KS+.9,0),appear(a,.6),'Railroaders','Week 13: '+PA.toFixed(1),'neg'),tag('f2b',P3(1.5,PB*KS+1.45,0),appear(a,1.0),'Relegation Bois','Week 13: '+PB.toFixed(1),'gold'),tag('f2c',P3(0,4.35,0),appear(a,1.8),'Week 13 projection','Bois 68% · Railroaders 32%','')]}
   };
   sc.st=st;return sc})());
 
@@ -2006,8 +2050,8 @@ SCENES.push((()=>{
 /* ================= engine ================= */
 let W=0,H=0,DPR=0,now=0,last=0;
 /* the story in three parts: the season so far, Week 12, what comes next */
-const ORDER=['roast','grid','games','scale','shelf','mnf','thermo','train','gates','race','hunt','tubes','bracket','tug','h2h','rain','hall','finale'];
-const CHAP={roast:'Monday night',grid:'The season',games:'Week 12',scale:'Week 12',shelf:'Week 12',mnf:'Week 12',thermo:'Hot and cold',train:'Hot and cold',gates:'Hot and cold',race:'Playoff race',hunt:'Playoff race',tubes:'Playoff race',bracket:'Playoff race',tug:'Playoff race',h2h:'Playoff race',rain:'What’s at stake',hall:'What’s at stake',finale:'What’s at stake'};
+const ORDER=['roast','h2h','fight','grid','games','scale','shelf','mnf','thermo','train','gates','race','hunt','tubes','bracket','tug','rain','hall','finale'];
+const CHAP={roast:'Monday night',h2h:'Monday night',fight:'Monday night',grid:'The season',games:'Week 12',scale:'Week 12',shelf:'Week 12',mnf:'Week 12',thermo:'Hot and cold',train:'Hot and cold',gates:'Hot and cold',race:'Playoff race',hunt:'Playoff race',tubes:'Playoff race',bracket:'Playoff race',tug:'Playoff race',rain:'What’s at stake',hall:'What’s at stake',finale:'What’s at stake'};
 const PARTS=['Monday night','The season','Week 12','Hot and cold','Playoff race','What’s at stake'];
 SCENES.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));SCENES.forEach(sc=>{sc.ch=CHAP[sc.id];sc.head='Part '+(PARTS.indexOf(sc.ch)+1)+' of '+PARTS.length+' · '+sc.ch});
 const cams=SCENES.map(()=>new T.PerspectiveCamera(34,1,.1,400));
@@ -2072,7 +2116,7 @@ function setStat(el,text,base,key){text=text||'';if(el._t===text&&el._k===key)re
     inner.textContent=fmt(0);const step=ts=>{const q=Math.max(0,Math.min(1,(ts-t0)/dur));inner.textContent=fmt(v*(1-Math.pow(1-q,3)));if(q<1&&el._t===text)requestAnimationFrame(step)};requestAnimationFrame(step)}
   if(!same){el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}}
 const STATC={neg:'var(--neg)',pos:'var(--pos)',acc:'var(--accent2)',pp:'var(--pp)',gold:'var(--gold)',red:'var(--red)'};
-const TEAMOF={finale:'',hunt:['','TOO','RAI','BIT','SKA','BRI','RIP'],mnf:['RAI','RAI','RAI','BIT'],open:['BOI','BOI'],games:'SKA',climb:['BOI','IWB','TOO'],race:['BOI','IWB','RAI'],grid:['','IWB','TOO'],scale:'BOI',shelf:['BOI','SOY','BIT','TOO','BOI'],train:'RAI',roast:'RAI',h2h:['RAI','BOI'],tubes:['','RAI','SKA'],thermo:['SOY','RIP'],gates:'SKA',stacks:'BOI',vend:'SKA',rain:['BOI','BOI','BOI','BRI'],tug:['BOI','BIT','RIP'],pend:['SKA','BAK'],bracket:['BOI','SOY','BIT'],hall:['','BRI','BAK']};
+const TEAMOF={finale:'',hunt:['','TOO','RAI','BIT','SKA','BRI','RIP'],mnf:['RAI','RAI','RAI','BIT'],open:['BOI','BOI'],games:'SKA',climb:['BOI','IWB','TOO'],race:['BOI','IWB','RAI'],grid:['','IWB','TOO'],scale:'BOI',shelf:['BOI','SOY','BIT','TOO','BOI'],train:'RAI',roast:'RAI',h2h:['RAI','BOI'],fight:['RAI','BOI'],tubes:['','RAI','SKA'],thermo:['SOY','RIP'],gates:'SKA',stacks:'BOI',vend:'SKA',rain:['BOI','BOI','BOI','BRI'],tug:['BOI','BIT','RIP'],pend:['SKA','BAK'],bracket:['BOI','SOY','BIT'],hall:['','BRI','BAK']};
 const LEAGUE='#3DD68C';
 function teamCol(idx,bi){const v=TEAMOF[SCENES[idx].id];const k=Array.isArray(v)?v[Math.min(bi,v.length-1)]:v;if(!k)return LEAGUE;const c=TM[TI[k]].c;return k==='RAI'?'#5B554D':c}
 /* the lower third: one line on what the picture is, per scene and beat */
@@ -2096,6 +2140,7 @@ const KEYS={
   stacks:['One row per team. Each team piece runs one week at a time to its season total.'],
   roast:['A Railroaders manager in a train bed.','Talking trash.','The playoff picture: the Railroaders in 6th.','The road ahead: the Bois, then RIP Dart.'],
   h2h:['Season stats, Railroaders against the Bois. Green is the better number.','Rows won by each team.'],
+  fight:['The Railroaders fight their way up.','The Bois kick them back down.','Week 13 projection: Bois and Railroaders.'],
   gates:['Each close loss and how many points short.'],
   vend:['Wins a team has, minus the wins its scoring earned.','What Week 13 is worth to the Skaries.'],
   hall:['The rafters. Each banner is one season’s champion, 2018 to 2025.','The tally boards count all-time wins in one head-to-head matchup.','Bakers’ playoff record: wins on the left board, losses on the right.'],
