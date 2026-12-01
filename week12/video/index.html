@@ -1194,10 +1194,10 @@ SCENES.push((()=>{
       others.forEach((m,i)=>{m.visible=g.bi===3;if(g.bi===3){const q=eback(clamp((a-.5-i*.35)/.5));m.scale.setScalar(Math.max(.001,1.2*q));m.rotation.y=.4+Math.sin(g.t+i)*.15;mascotIdle(m,g.t,i)}});
       conf(g.bi===1?a-2:-1,X(FIN),.5,0,1.2)},
     labels(g){const a=g.age(g.bi);
-      if(g.bi===0)return [tag('now',P3(X(NOWP),.06,.5),appear(a,2.4),'Railroaders before Monday','90.22','','b'),tag('prj',P3(X(PROJ),.82,0),appear(a,3.4),'Projected','107.77'),tag('bk',P3(X(BAKP),1.12,0),appear(a,1),'Bakers final','120.10','gold'),tag('need',P3(X(105),.06,.78),appear(a,4.2),'Hubbard needed','29.9','neg','b')];
+      if(g.bi===0)return [tag('now',P3(X(NOWP),.06,1.15),appear(a,2.4),'Railroaders before Monday','90.22','','b'),tag('prj',P3(X(PROJ),.82,0),appear(a,3.4),'Projected','107.77'),tag('bk',P3(X(BAKP)+.6,.85,0),appear(a,1),'Bakers final','120.10','gold','r'),tag('need',P3(X(105),.06,1.4),appear(a,4.2),'Hubbard needed','29.9','neg','b')];
       if(g.bi===1)return [tag('r1',P3(X(FIN)-.2,.82,0),appear(a,2.2),'Railroaders final','134.22','pos'),tag('b1',P3(X(BAKP),1.12,0),appear(a,2.4),'Bakers final','120.10','gold'),tag('h1',P3(X(NOWP)+.1,.06,.5),appear(a,1.2),'Hubbard scored','44.0','pos','b')];
-      if(g.bi===2)return [tag('r2',P3(X(FIN)-.35,.9,0),appear(a,2.1),'Railroaders 6–6','61%','pos'),tag('b2',P3(X(BAKP),.06,.55),appear(a,2.6),'Bakers 7–5','99%','','b')];
-      return [tag('if',P3(-.5,.12,1.7),appear(a,.4),'The rest of the race','Week 11 → now','gold','l')].concat(OT.map(([k,x,y,c],i)=>tag('o'+i,P3(.12,.16,.76+i*.47),appear(a,.9+i*.35),SL_NAME[k]+' playoff odds',x+' → '+y,c,'r')))}
+      if(g.bi===2)return [tag('r2',P3(X(FIN)-.35,.9,0),appear(a,2.1),'Railroaders 6–6','61%','pos'),tag('b2',P3(X(BAKP),.06,1.2),appear(a,2.6),'Bakers 7–5','99%','','b')];
+      return [tag('if',P3(-1.3,.12,1.7),appear(a,.4),'The rest of the race','Week 11 → now','gold','l')].concat(OT.map(([k,x,y,c],i)=>tag('o'+i,P3(.12,.16,.76+i*.47),appear(a,.9+i*.35),SL_NAME[k]+' playoff odds',x+' → '+y,c,'r')))}
   };
   sc.st=st;return sc})());
 
@@ -1870,7 +1870,7 @@ SCENES.push((()=>{
       'The power rankings order teams by how they are playing, not their record. The Bois stay No. 1 and Bakers Trash No. 2, with Soyboys third and I Wrote Back fourth. Skaries climb two spots to fifth, ahead of BITM, Railroaders and Toolman.'
     ],
     say(g){return [['Two seats are clinched.','2','Bois and I Wrote Back. Toolman sits at 83% and Railroaders at 61%. BITM: 38%.','pos'],
-      ['The Railroaders are back in it.','+39','Points of odds gained, 22% to 61%. BITM lost 29.','pos'],
+      ['The Railroaders are back in it.','+39','Railroaders’ playoff odds, 22% to 61%. Labels show each mover’s change since Week 11.','pos'],
       ['The power rankings see it differently.','5th','Skaries’ power rank, up two spots, from eighth place in the table.','acc']][g.bi]},
     cue(b,d){if(b===0){T_.forEach((o,i)=>sfx('pop',d+.3+i*.12));sfx('riser',d+1.4)}else if(b===1){sfx('whoosh',d);sfx('pop',d+.8);sfx('thud',d+1.9,.5)}else{T_.forEach((o,i)=>sfx('clink',d+.4+(o.d[3]-1)*.07))}},
     cam(g){if(g.port){const c=[[0,1.25,0,2.9,3.4,.14,.12],[0,1.25,0,2.8,3.3,-.1,.1],[0,1.25,0,2.9,3.4,.06,.13]][g.bi];return {t:[c[0],c[1],c[2]],w:c[3],h:c[4],yaw:c[5],pitch:c[6],pw:1}}
@@ -1893,7 +1893,8 @@ SCENES.push((()=>{
     labels(g){const L=[];const P=g.port;
       if(g.bi===0){const a=eo(clamp((g.age(0)-2.1)/.5));L.push(P?{id:'cut',pos:P3(1.4,1.38,.36),al:'l',a,cls:'chip',html:'Playoff line'}:{id:'cut',pos:P3(.5,1.66,.32),al:'c',a,cls:'chip',html:'Playoff line'})}
       if(g.bi===1){[['RAI','+39','pos'],['BIT','−29','neg'],['TOO','−9','neg'],['SKA','+8','pos'],['BRI','−7','neg']].forEach(([k,v,c])=>{const o=T_.find(t=>t.d[0]===k);const p=o.g.position;
-        L.push({id:'m'+k,pos:P?P3(p.x,p.y+.36+o.lv/100*LH*.55,.3):P3(p.x,p.y+.5+o.lv/100*LH,.05),al:'c',a:eo(clamp((g.age(1)-2.1)/.4)),cls:'s '+c,html:`<b>${v}</b>`})})}
+        L.push({id:'m'+k,pos:P?P3(p.x,p.y+.36+o.lv/100*LH*.55,.3):P3(p.x,-.02,.9),al:P?'c':'b',a:eo(clamp((g.age(1)-2.1)/.4)),cls:'s '+c,html:`<i>${SL_NAME[k]}</i><b>${v}</b>`})});
+        L.unshift({id:'mh',pos:P?P3(0,1.25,.3):P3(0,-.02,2.3),al:P?'c':'b',a:eo(clamp((g.age(1)-1.9)/.4)),cls:'chip',html:'Playoff odds, change since Week 11'})}
       return L}
   };
   sc.st=st;return sc})());
