@@ -317,7 +317,12 @@ body{background:var(--bg);color:var(--fg);font-family:var(--f-body);overflow:hid
 #hunt .hTeams button{display:flex;justify-content:space-between;align-items:center;gap:4px;min-height:32px;padding:0 7px 0 9px;white-space:nowrap;overflow:hidden;box-shadow:inset 3px 0 0 var(--c),inset 0 0 0 1px rgba(255,255,255,.16)}
 #hunt .hTeams button[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--c)}
 #hunt .hTeams b{font-size:13px;font-variant-numeric:tabular-nums}
-#hunt .hHint{margin:0;text-align:center;font-size:12px;color:#E4ECE7}
+#hunt .hCue{margin:0;padding:5px 8px 6px;border-radius:8px;background:#F2C14E;color:#171204;text-align:center;display:flex;flex-direction:column;gap:1px}
+#hunt .hCue b{font-size:14px}
+#hunt .hCue span{font-size:11.5px}
+#hunt .hCue.go{animation:huntCue 1.8s cubic-bezier(.23,1,.32,1) infinite}
+@keyframes huntCue{0%{box-shadow:0 0 0 0 rgba(242,193,78,.75)}70%,100%{box-shadow:0 0 0 9px rgba(242,193,78,0)}}
+@media (prefers-reduced-motion:reduce){#hunt .hCue.go{animation:none}}
 #hunt .hWeeks{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
 #hunt .hWeek{display:flex;flex-direction:column;gap:3px;min-width:0}
 #hunt i{font-style:normal;font-size:11px;color:#C3D1C8;text-align:center}
@@ -337,7 +342,9 @@ body{background:var(--bg);color:var(--fg);font-family:var(--f-body);overflow:hid
 #hunt:not(.side) .hTeams b{font-size:12px}
 /* a short screen: tighter rows so the field stays in view */
 #hunt.short{gap:3px}
-#hunt.short .hHint{display:none}
+#hunt.short .hCue{padding:3px 6px}
+#hunt.short .hCue b{font-size:12px}
+#hunt.short .hCue span{display:none}
 #hunt.short .hTeams button{min-height:28px;gap:0}
 #hunt.short .hWeek{gap:2px}
 #hunt.short .hGame button,#hunt.short .hBest,#hunt.short .hReset{min-height:21px;border-radius:6px;font-size:11px}
@@ -1394,8 +1401,11 @@ SCENES.push((()=>{
   let drawn='',bi=0,clock=0;
   const game=k=>'<div class="hGame">'+[[1,G[k].home],[0,G[k].away]].map(([v,id])=>'<button type="button" data-g="'+k+'" data-v="'+v+'" aria-pressed="'+(PICK[k]===v)+'">'+NM(id)+'</button>').join('<u>v</u>')+'</div>';
   const draw=()=>{const i=bi-1;const key=bi+'|'+PICK.join(',');if(key===drawn)return;drawn=key;
-    let h='<div class="hRow hTeams">'+TEAMS.map((o,j)=>'<button type="button" data-t="'+j+'" aria-pressed="'+(j===i)+'" style="--c:'+teamHex(o.k)+'"><span>'+SL_NAME[o.k]+'</span><b>'+fmt(val(j))+'</b></button>').join('')+'</div>';
-    h+='<p class="hHint">Tap the winners. All six update.</p><div class="hRow hWeeks">';
+    /* the invitation comes first, so nobody takes this channel for a picture */
+    const n_=PICK.filter(v=>v>=0).length;
+    let h='<p class="hCue'+(n_?'':' go')+'"><b>'+(n_?'Your scenario: '+n_+' of '+G.length+' picked':'You pick: tap who wins')+'</b><span>'+(n_?'Odds updated. Tap again to undo.':'Play out any scenario and watch the odds move.')+'</span></p>';
+    h+='<div class="hRow hTeams">'+TEAMS.map((o,j)=>'<button type="button" data-t="'+j+'" aria-pressed="'+(j===i)+'" style="--c:'+teamHex(o.k)+'"><span>'+SL_NAME[o.k]+'</span><b>'+fmt(val(j))+'</b></button>').join('')+'</div>';
+    h+='<div class="hRow hWeeks">';
     h+=WK.map((w,n)=>'<div class="hWeek"><i>Week '+w+'</i>'+G.map((g,k)=>g.week===w?game(k):'').join('')+
       (n===1?(i>=0?'<button type="button" class="hBest" data-best="'+i+'">Best case: '+SL_NAME[TEAMS[i].k]+'</button>':'')+'<button type="button" class="hReset" data-reset="1"'+(touched()?'':' disabled')+'>Clear picks</button>':'')+'</div>').join('');
     el.innerHTML=h+'</div>'};
@@ -1409,7 +1419,7 @@ SCENES.push((()=>{
 
   const full=i=>(1<<TEAMS[i].helps.length)-1;
   const T3=(i,a,b,h)=>TEAMS[i].table[a+','+b+','+h];
-  const TITLE=['Six teams. Two seats.','Toolman: one win, nearly in.','BITM: win both, nearly in.','Skaries: win both or bust.','Railroaders: win both.','Brick: win out, then hope.','RIP Dart: win and pray.'];
+  const TITLE=['Your turn: pick the winners.','Toolman: one win, nearly in.','BITM: win both, nearly in.','Skaries: win both or bust.','Railroaders: win both.','Brick: win out, then hope.','RIP Dart: win and pray.'];
   const note=i=>{const o=TEAMS[i];const both=o.helps.map(x=>NM(x.win)+' over '+NM(x.lose)+' in Week '+x.week).join(', ');
     return o.name+', '+o.wins+'–'+o.losses+', '+fmt(o.odds)+' to make it. Week '+WK[0]+' is '+NM(o.foes[0])+', Week '+WK[1]+' is '+NM(o.foes[1])+'. Win both: '+fmt(T3(i,1,1,0))+'. Win the first only: '+fmt(T3(i,1,0,0))+'. Win the second only: '+fmt(T3(i,0,1,0))+'. Lose both: '+fmt(T3(i,0,0,0))+'. The results that help most are '+both+'. With all of those and two wins: '+fmt(T3(i,1,1,full(i)))+'.'};
   const sc={id:'hunt',title:'The playoff hunt',tr:'slam',dark:true,post:POST_,panel:el,
@@ -1969,7 +1979,7 @@ function teamCol(idx,bi){const v=TEAMOF[SCENES[idx].id];const k=Array.isArray(v)
 /* the lower third: one line on what the picture is, per scene and beat */
 const KEYS={
   finale:['All ten teams by playoff odds today. The gold line is the cut: six make it.'],
-  hunt:['Each team stands as far down its lane as its playoff odds. The gold line is a seat.'],
+  hunt:['Tap who wins any game to play out a scenario. Each team stands as far down its lane as its playoff odds; the gold line is a seat.'],
   mnf:['The track is in points. Railroaders need to pass the Bakers line with Chuba Hubbard still to play.','The board shows both teams if Bakers hold on.','The same board if Railroaders win.','Playoff odds that move on this game.'],
   games:['One board, five games. The longer the bar, the higher the score.'],
   open:['Standings with points scored. The dashed line is the playoff cut.','Gold rows have clinched.'],
