@@ -1204,8 +1204,9 @@ SCENES.push((()=>{
   const st=stage({sh:8,keyDir:[-.35,.7,.6]});const s=st.s;
   const SW=.85,SZ=.8,X=i=>(i-4.5)*SW,H=i=>.14+(9-i)*.15,X6=X(5);
   const stepM=std('#1B2D24',{r:.45,m:.3,env:.8}),stepHi=std('#2E4A39',{r:.4,m:.3,env:.9});
+  const mascots=[];
   TM.forEach((t,i)=>{if(i>5)return;const b=new T.Mesh(rbox(SW-.04,H(i),SZ,.02),i===5?stepHi:stepM);b.position.set(X(i),H(i)/2,0);b.castShadow=b.receiveShadow=true;s.add(b);
-    if(i!==5){const p=mkPawn(t.c,.7);p.position.set(X(i),H(i),0);s.add(p)}});
+    if(i!==5){const p=mkMascot(t.k,1.1,{base:false});p.position.set(X(i),H(i),.02);p.rotation.y=.3;s.add(p);mascots.push([p,i])}});
   const cut=new T.Mesh(new T.BoxGeometry(.02,2.0,.02),glowM(2.8,2.1,.6));cut.position.set((X(5)+X(6))/2,1.0,.1);s.add(cut);
   const bed=mkMascot('RAI',1.1,{base:false});bed.position.set(X6,H(5),.02);bed.rotation.y=.3;s.add(bed);
   const kid=new T.Group();kid.position.set(X6,H(5)+.13,.02);s.add(kid);
@@ -1254,12 +1255,12 @@ SCENES.push((()=>{
       armP.rotation.z=-.5+Math.sin(t*(b===1?7:2.4))*(b===1?.35:.18);armB.rotation.z=b===1?-2.2+Math.sin(t*8)*.4:-.4;
       head.rotation.z=Math.sin(t*(b===1?6:2))*.12;head.rotation.y=b===1?Math.sin(t*3)*.4:.2;
       sign1.visible=sign2.visible=b>=3;cut.visible=b>=2;
-      bed.position.y=H(5)+(b===1?Math.abs(Math.sin(t*4))*.012:0);mascotIdle(bed,t,0)},
+      bed.position.y=H(5)+(b===1?Math.abs(Math.sin(t*4))*.012:0);mascotIdle(bed,t,0);mascots.forEach(([m,i])=>mascotIdle(m,t,i))},
     labels(g){const a=g.age(g.bi),b=g.bi;
       if(b===0)return [tag('r0',P3(X6,H(5)+.62,0),appear(a,.6),'Railroaders manager, 7:02 a.m.','“134.22. Look it up.”','pos')];
       if(b===1)return [tag('r1',P3(X6-.1,H(5)+.62,0),appear(a,.5),'Railroaders manager','“5% shot? Please.”','pos'),tag('r1b',P3(X6+.35,H(5)+.3,.1),appear(a,1.8),'Railroaders manager','“Bois, you’re next.”','pos','r')];
       if(b===2)return [tag('r2',P3(X6,H(5)+.6,0),appear(a,1.1),'Bragging from','6th place','neg'),tag('r2b',P3(X(0),H(0)+.5,0),appear(a,1.9),'Bois','1st','gold'),tag('r2d',P3((X(5)+X(6))/2,2.15,.1),appear(a,2.6),'Playoff line','6 make it','')];
-      return [tag('r3',P3(-1.55,1.75,RZ),appear(a,.6),'Win both','100%','pos'),tag('r3a',P3(-.5,1.75,RZ),appear(a,1.1),'Win Week 13 only','86%','pos'),tag('r3c',P3(.55,1.75,RZ),appear(a,1.6),'Win Week 14 only','86%','pos'),tag('r3b',P3(1.6,1.75,RZ),appear(a,2.1),'Lose both','12%','neg')]}
+      return [tag('r3',P3(-1.75,.02,RZ+1.7),appear(a,.6),'Win both','100%','pos'),tag('r3a',P3(-.6,.02,RZ+1.7),appear(a,1.1),'Win Week 13 only','86%','pos'),tag('r3c',P3(.6,.02,RZ+1.7),appear(a,1.6),'Win Week 14 only','86%','pos'),tag('r3b',P3(1.75,.02,RZ+1.7),appear(a,2.1),'Lose both','12%','neg')]}
   };
   sc.st=st;return sc})());
 
@@ -1267,15 +1268,17 @@ SCENES.push((()=>{
 SCENES.push((()=>{
   const st=stage({sh:5,keyDir:[-.3,.7,.6]});const s=st.s;
   const ROWS=[{"l": "Record", "a": "6–6", "b": "9–3", "w": 1}, {"l": "Points for", "a": "1,352.4", "b": "1,604.0", "w": 1}, {"l": "Points per game", "a": "112.7", "b": "133.7", "w": 1}, {"l": "Points against (lower is better)", "a": "1,513.9", "b": "1,441.9", "w": 1}, {"l": "High score", "a": "155.76", "b": "176.60", "w": 1}, {"l": "Low score", "a": "59.64", "b": "104.16", "w": 1}, {"l": "Swing (std dev)", "a": "28.9", "b": "19.6", "w": 1}, {"l": "All-play record", "a": "49–59", "b": "78–30", "w": 1}, {"l": "Luck (higher is worse)", "a": "+0.6", "b": "+0.3", "w": 1}, {"l": "Lineup efficiency", "a": "84.2%", "b": "88.6%", "w": 1}, {"l": "Last 3 weeks", "a": "129.3", "b": "143.0", "w": 1}, {"l": "Power score", "a": "-0.55", "b": "+1.68", "w": 1}, {"l": "Playoff odds", "a": "61%", "b": "100%", "w": 1}, {"l": "Bye odds", "a": "<1%", "b": "99%", "w": 1}, {"l": "Title odds", "a": "3.6%", "b": "32.0%", "w": 1}, {"l": "Week 13 projection", "a": "113.5", "b": "129.5", "w": 1}],NA=0,NB=16;
-  const W=4.4,HH=3.05,CY=1.75,ct=canvTex(1400,968);
-  let shown=0;const draw=(n=ROWS.length)=>{shown=n;const x=ct.x,CW=1400,CH=968;x.fillStyle='#10201A';x.fillRect(0,0,CW,CH);
-    x.fillStyle='#8A8378';x.fillRect(0,0,CW/2-1,84);x.fillStyle='#C8432E';x.fillRect(CW/2+1,0,CW/2-1,84);
-    x.fillStyle='#FFFFFF';x.textAlign='center';x.textBaseline='middle';x.font='600 46px '+FD;x.fillText('UNDERGROUND RAILROADERS',CW/4,44);x.fillText('RELEGATION BOIS',CW*3/4,44);
-    const rh=(CH-96)/ROWS.length;
-    ROWS.forEach((r,i)=>{if(i>=n)return;const y=96+i*rh+rh/2;if(i===n-1&&n<ROWS.length){x.fillStyle='rgba(242,193,78,.22)';x.fillRect(0,96+i*rh,CW,rh)}if(i%2===0){x.fillStyle='rgba(255,255,255,.05)';x.fillRect(0,96+i*rh,CW,rh)}
-      x.fillStyle='#B9CBC0';x.font='500 30px '+FD;x.fillText(r.l.toUpperCase(),CW/2,y);
-      [[r.a,CW/4,0],[r.b,CW*3/4,1]].forEach(([v,cx,k])=>{const win=r.w===k;x.fillStyle=win?'#5BE3A0':'#FFFFFF';x.font=(win?'700 ':'500 ')+'42px '+FD;x.fillText(v,cx,y);
-        if(win){const m=x.measureText(v).width;const kx=cx+m/2+22;x.strokeStyle='#5BE3A0';x.lineWidth=7;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(kx,y+1);x.lineTo(kx+12,y+14);x.lineTo(kx+34,y-14);x.stroke()}})});
+  const W=3.5,HH=3.5,CY=1.95,ct=canvTex(1000,1000);
+  let shown=0;const draw=(n=ROWS.length)=>{shown=n;const x=ct.x,CW=1000,CH=1000,HD=150;x.fillStyle='#10201A';x.fillRect(0,0,CW,CH);
+    x.fillStyle='#8A8378';x.fillRect(0,0,CW/2-1,HD);x.fillStyle='#C8432E';x.fillRect(CW/2+1,0,CW/2-1,HD);
+    x.fillStyle='#FFFFFF';x.textAlign='center';x.textBaseline='middle';x.font='700 56px '+FD;
+    x.fillText('UNDERGROUND',CW/4,HD/2-30);x.fillText('RAILROADERS',CW/4,HD/2+30);x.fillText('RELEGATION',CW*3/4,HD/2-30);x.fillText('BOIS',CW*3/4,HD/2+30);
+    const rh=(CH-HD-10)/ROWS.length;
+    ROWS.forEach((r,i)=>{if(i>=n)return;const y=HD+10+i*rh+rh/2;if(i===n-1&&n<ROWS.length){x.fillStyle='rgba(242,193,78,.22)';x.fillRect(0,HD+10+i*rh,CW,rh)}if(i%2===0){x.fillStyle='rgba(255,255,255,.05)';x.fillRect(0,HD+10+i*rh,CW,rh)}
+      const pp=r.l.indexOf(' (');const main=(pp<0?r.l:r.l.slice(0,pp)).toUpperCase();x.fillStyle='#D5E2DA';
+      if(pp<0){x.font='500 29px '+FD;x.fillText(main,CW/2,y)}else{x.font='500 26px '+FD;x.fillText(main,CW/2,y-8);x.fillStyle='#F2C14E';x.font='500 17px '+FD;x.fillText(r.l.slice(pp+2,-1).toUpperCase(),CW/2,y+14)}
+      [[r.a,CW/5,0],[r.b,CW*4/5,1]].forEach(([v,cx,k])=>{const win=r.w===k;x.fillStyle=win?'#5BE3A0':'#FFFFFF';x.font=(win?'700 ':'500 ')+'44px '+FD;x.fillText(v,cx,y);
+        if(win){const m=x.measureText(v).width;const kx=cx+m/2+16;x.strokeStyle='#5BE3A0';x.lineWidth=7;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(kx,y+1);x.lineTo(kx+11,y+13);x.lineTo(kx+31,y-13);x.stroke()}})});
     ct.up()};draw(0);REDRAW.push(()=>draw(shown));
   const frame=new T.Mesh(rbox(W+.22,HH+.22,.12,.03),std('#0B110E',{r:.45,m:.35,env:.6}));frame.position.set(0,CY,-.09);frame.castShadow=true;s.add(frame);
   const scr=new T.Mesh(new T.PlaneGeometry(W,HH),new T.MeshBasicMaterial({map:ct.t,toneMapped:false}));scr.position.set(0,CY,0);s.add(scr);
@@ -1289,13 +1292,13 @@ SCENES.push((()=>{
     say(g){return [['Railroaders against the Bois.',String(NA+NB),'Stats and metrics, season to date.'],['The Bois take '+NB+' rows.',NB+'–'+NA,'Rows won, Bois to Railroaders.','gold']][g.bi]},
     cue(b,d){sfx(b?'bell':'whoosh',d+.2)},
     cam(g){const a=g.age(g.bi),q=eio(clamp(a/6)),f=g.port?.98:1;
-      if(g.bi===0)return {t:[0,CY+.35,0],w:(W+.9)*f,h:HH+.8,yaw:lerp(.14,0,q),pitch:.03,pw:1};
+      if(g.bi===0)return {t:[0,CY-.08,0],w:(W+.5)*f,h:HH*.98,yaw:lerp(.14,0,q),pitch:.03,pw:1};
       return {t:[0,CY-.2,0],w:lerp(W+.5,8.4,q)*f,h:lerp(HH+.4,5.2,q),yaw:lerp(0,-.08,q),pitch:.1,pw:1}},
     theme(){themeStage(st,true,{hi:.95,ki:1.05})},
     update(g){const nn=g.bi>=1?ROWS.length:Math.max(0,Math.min(ROWS.length,Math.floor((g.age(0)-1.2)/1.1)+1));if(nn!==shown)draw(nn);const t=g.t,a=g.bi>=1?g.age(1):-1,q=a<0?0:eio(clamp(a/2.5));
       rai.position.set(lerp(-3.6,-3.0,q),Math.abs(Math.sin(t*3))*.03,.4);boi.position.set(lerp(3.6,3.0,q),Math.abs(Math.sin(t*3+1))*.03,.4);
       rai.visible=boi.visible=g.bi>=1;rai.rotation.y=.5;boi.rotation.y=-.5;mascotIdle(rai,t,0);mascotIdle(boi,t,1)},
-    labels(g){const a=g.age(g.bi);if(g.bi===1)return [tag('hA',P3(-3.0,1.5,.4),appear(a,1.2),'Railroaders rows won',String(NA),'pos'),tag('hB',P3(3.0,1.5,.4),appear(a,1.5),'Bois rows won',String(NB),'gold')];const r=ROWS[shown-1];return r?[tag('cur',P3(0,3.9,.2),1,r.l,r.w===0?'Railroaders win':r.w===1?'Bois win':'Not scored',r.w===0?'pos':r.w===1?'gold':'')]:[]}
+    labels(g){const a=g.age(g.bi);if(g.bi===1)return [tag('hA',P3(-3.0,1.5,.4),appear(a,1.2),'Railroaders rows won',String(NA),'pos'),tag('hB',P3(3.0,1.5,.4),appear(a,1.5),'Bois rows won',String(NB),'gold')];const r=ROWS[shown-1];return r?[tag('cur',P3(-3.1,CY+.2,.2),1,r.l,r.w===0?'Railroaders win':r.w===1?'Bois win':'Not scored',r.w===0?'pos':r.w===1?'gold':'')]:[]}
   };
   sc.st=st;return sc})());
 
@@ -1320,7 +1323,7 @@ SCENES.push((()=>{
       'Then the Bois kick them back down. Relegation Bois are 9–3 and have already clinched.',
       'Week 13 projection: Bois '+PB.toFixed(1)+', Railroaders '+PA.toFixed(1)+'. That makes the Bois a 68% favorite and the Railroaders a 32% shot.'
     ],
-    say(g){return [['The Railroaders fight through.','6–6','Climbing toward the Bois.','pos'],['The Bois kick them down.','9–3','Relegation Bois, already clinched.','gold'],['Week 13 projection.',PB.toFixed(1)+'–'+PA.toFixed(1),'Bois to Railroaders. The Bois are a 68% favorite.','gold']][g.bi]},
+    say(g){return [['','',''],['','',''],['Week 13 projection.',PB.toFixed(1)+'–'+PA.toFixed(1),'Bois 68% · Railroaders 32%','gold']][g.bi]},
     cue(b,d){if(b===0){sfx('tick',d+.6);sfx('tick',d+1.6);sfx('tick',d+2.6);sfx('tick',d+3.6)}else if(b===1){sfx('whoosh',d+1.2);sfx('creak',d+2.8)}else sfx('riser',d+.3)},
     cam(g){const a=g.age(g.bi),q=eio(clamp(a/6)),f=g.port?1.5:1;
       if(g.bi===0)return {t:[.2,1.1,0],w:lerp(8.6,8.0,q)*f,h:lerp(3.9,3.6,q),yaw:lerp(.12,-.04,q),pitch:.12,pw:1};
@@ -1337,9 +1340,8 @@ SCENES.push((()=>{
         else{const x=lerp(1.85,-3.0,q),y=lerp(SH(4),.18,q)+1.7*Math.sin(Math.PI*q);rai.position.set(x,y,.05);rai.rotation.set(0,.5,q>=1?-Math.PI/2:-q*Math.PI*5)}}
       else{rai.position.set(-1.5,PA*KS+.2,.05);rai.rotation.set(0,.5,-Math.PI/2);boi.position.set(1.5,PB*KS,.05);boi.rotation.set(0,-.5,0);mascotIdle(boi,t,1);boi.rotation.z=0}},
     labels(g){const a=g.age(g.bi),b=g.bi;
-      if(b===0){const x=px(a);return [tag('f0',P3(x,topAt(x)+1.2,0),appear(a,.4),'Underground Railroaders','Fighting through','pos'),tag('f0b',P3(2.95,SH(4)+1.9,0),appear(a,1.2),'Relegation Bois','9–3','gold')]}
-      if(b===1)return [tag('f1',P3(2.4,SH(4)+2.2,0),appear(a,1.4),'Relegation Bois','Kick them down','gold'),tag('f1b',P3(-2.6,1.1,0),appear(a,2.9),'Railroaders','Back at the bottom','neg')];
-      return [tag('f2a',P3(-1.5,PA*KS+.9,0),appear(a,.6),'Railroaders','Week 13: '+PA.toFixed(1),'neg'),tag('f2b',P3(1.5,PB*KS+1.45,0),appear(a,1.0),'Relegation Bois','Week 13: '+PB.toFixed(1),'gold'),tag('f2c',P3(0,4.35,0),appear(a,1.8),'Week 13 projection','Bois 68% · Railroaders 32%','')]}
+      if(b<2)return [];
+      return [tag('f2a',P3(-1.5,PA*KS+.9,0),appear(a,.6),'Railroaders','Week 13: '+PA.toFixed(1),'neg'),tag('f2b',P3(1.5,PB*KS+1.45,0),appear(a,1.0),'Relegation Bois','Week 13: '+PB.toFixed(1),'gold')]}
   };
   sc.st=st;return sc})());
 
