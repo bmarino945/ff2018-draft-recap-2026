@@ -616,7 +616,7 @@ function turfTex(T0,rx,ry){const t=T0.clone();t.needsUpdate=true;t.repeat.set(rx
 /* stadium bowl: dark stands with crowd specks and a lit rim, plus banks of floodlights */
 const bowlC=(()=>{const c=cvs(2048,128),x=c.getContext('2d');x.fillStyle='#050907';x.fillRect(0,0,2048,128);const r=rng(21);
   for(let k=0;k<5200;k++){const y=20+r()*100;x.fillStyle='rgba('+(r()<.15?'230,236,240':'120,140,130')+','+(r()*.22).toFixed(3)+')';x.fillRect(r()*2048,y,1.6,1.6)}
-  x.fillStyle='rgba(210,225,235,.55)';x.fillRect(0,12,2048,2);x.fillStyle='rgba(255,255,255,.08)';x.fillRect(0,14,2048,10);return c})();
+  return c})();
 const lampC=(()=>{const c=cvs(256,128),x=c.getContext('2d');const g=x.createRadialGradient(128,56,4,128,56,90);g.addColorStop(0,'rgba(220,232,255,.55)');g.addColorStop(.35,'rgba(200,220,255,.16)');g.addColorStop(1,'rgba(200,220,255,0)');x.fillStyle=g;x.fillRect(0,0,256,128);
   x.fillStyle='#FFFFFF';for(let r_=0;r_<3;r_++)for(let c_=0;c_<6;c_++){x.globalAlpha=.85+.15*((r_+c_)%2);x.fillRect(62+c_*22,34+r_*15,15,10)}x.globalAlpha=1;
   x.fillStyle='rgba(20,26,24,.9)';x.fillRect(124,80,8,48);return c})();
@@ -1151,7 +1151,7 @@ SCENES.push((()=>{
     labels(g){const a=g.age(g.bi),x=X(g.bi),q=appear(a,1.1);const T_=[
         [tag('a0',P3(x,1.78,0),q,'Team of the week','176.60','gold')],
         [tag('a1',P3(x,1.78,0),q,'J. Gibbs · Soyboys','48.2','gold')],
-        [tag('a2',P3(x,1.78,0),q,'BITM lost with','116.70','neg'),tag('a2b',P3(x,.18,.5),appear(a,2),'Swap in Stevenson','154.7','pos','b')],
+        [tag('a2',P3(x,1.78,0),q,'BITM lost with','116.70','neg'),tag('a2b',P3(x+1.25,.2,.5),appear(a,2),'Swap in Stevenson','154.7','pos','r')],
         [tag('a3',P3(x,1.78,0),q,'Toolman low','98.44','neg')],
         [tag('c0',P3(x-.4,1.3,0),q,'Bois','9–3','pos'),tag('c2',P3(x+.4,1.3,0),appear(a,1.4),'IWB','8–4','pos')]];
       return T_[g.bi]}
@@ -1250,7 +1250,7 @@ SCENES.push((()=>{
       if(g.bi===0)return {t:[X6,H(5)+.3,0],w:.95*f,h:.75,yaw:lerp(.45,.18,q),pitch:.1,pw:1};
       if(g.bi===1)return {t:[X6,H(5)+.3,0],w:lerp(.95,1.3,q)*f,h:lerp(.75,1.0,q),yaw:lerp(.18,-.15,q),pitch:.08,pw:1};
       if(g.bi===2)return {t:[lerp(X6,X(3),q),.7,0],w:lerp(1.8,6.6,q)*f,h:lerp(1.3,3.6,q),yaw:lerp(-.1,.06,q),pitch:lerp(.1,.16,q),pw:1};
-      return {t:[.2,.45,.8],w:lerp(8.6,6.6,q)*f,h:lerp(4.6,3.6,q),yaw:lerp(.06,-.08,q),pitch:lerp(.22,.34,q),pw:1}},
+      return {t:[-.2,.45,1.1],w:lerp(6.6,5.6,q)*f,h:lerp(3.6,3.0,q),yaw:lerp(.06,-.08,q),pitch:lerp(.22,.34,q),pw:1}},
     theme(){themeStage(st,true,{hi:.95,ki:1.05})},
     update(g){const t=g.t,b=g.bi;
       kid.position.y=H(5)+.13+Math.sin(t*(b===1?9:3))*(b===1?.012:.004);
@@ -1328,7 +1328,7 @@ SCENES.push((()=>{
     say(g){return [['','',''],['','',''],['Week 13 projection.',PB.toFixed(1)+'–'+PA.toFixed(1),'Bois 68% · Railroaders 32%','gold']][g.bi]},
     cue(b,d){if(b===0){sfx('tick',d+.6);sfx('tick',d+1.6);sfx('tick',d+2.6);sfx('tick',d+3.6)}else if(b===1){sfx('whoosh',d+1.2);sfx('creak',d+2.8)}else sfx('riser',d+.3)},
     cam(g){const a=g.age(g.bi),q=eio(clamp(a/6)),f=g.port?1.5:1;
-      if(g.bi===0)return {t:[.2,1.1,0],w:lerp(8.6,8.0,q)*f,h:lerp(3.9,3.6,q),yaw:lerp(.12,-.04,q),pitch:.12,pw:1};
+      if(g.bi===0)return {t:[.45,1.0,0],w:lerp(7.0,6.5,q)*f,h:lerp(3.1,2.85,q),yaw:lerp(.12,-.04,q),pitch:.12,pw:1};
       if(g.bi===1)return {t:[-.1,1.3,0],w:lerp(9.0,8.4,q)*f,h:lerp(4.0,3.7,q),yaw:lerp(-.04,.04,q),pitch:.1,pw:1};
       return {t:[0,2.2,0],w:lerp(9.4,8.4,q)*f,h:lerp(5.3,4.8,q),yaw:lerp(.1,-.05,q),pitch:.08,pw:1}},
     theme(){themeStage(st,true,{hi:.95,ki:1.05})},
@@ -1449,7 +1449,7 @@ SCENES.push((()=>{
         r.mc.position.set(-L.w/2+head[0],head[1]+(walking?Math.abs(Math.sin(g.t*11+i))*.025:0),0);r.mc.rotation.y=Math.sin(g.t*1.1+i)*.18;r.mc.visible=on;mascotIdle(r.mc,g.t,i);
         const v=val(r.k,t),done_=v>=99.95&&t>=N-.1;
         r.nm.set(SL_NAME[r.k],on?'#FFFFFF':'#5F6E65');r.pc.set(done_?'IN':Math.min(99,Math.round(v))+'%',!on?'#5F6E65':done_?'#5BE3A0':'#FFFFFF')})},
-    labels(g){const L=g.port?LAY.p:LAY.d;const a=g.age(g.bi);const at=(k,w)=>{const [x,y]=cellOf(L,k);return P3(x-L.w/2+w/N*L.w,y+ODDS[k][w]/100*L.h+.02,L.d/2+.02)};
+    labels(g){const L=g.port?LAY.p:LAY.d;const a=g.age(g.bi);const at=(k,w)=>{const [x,y]=cellOf(L,k);return P3(x-L.w/2+w/N*L.w,y+L.h+.2,L.d/2+.02)};
       if(g.bi===1)return [tag('w6',at('IWB',6),appear(a,2.6),'Week 6','18%','neg')];
       if(g.bi===2)return [tag('b6',at('BIT',11),appear(a,.8),'BITM was','67%'),tag('s6',at('RAI',11),appear(a,1.3),'Railroaders were','22%')];return []}
   };
