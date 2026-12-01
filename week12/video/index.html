@@ -1199,12 +1199,12 @@ SCENES.push((()=>{
   };
   sc.st=st;return sc})());
 
-/* ---------- The morning after: a Railroaders manager in a train bed, then the camera pulls back ---------- */
+/* ---------- The morning after: a Railroaders manager in a train bed, then the playoff picture ---------- */
 SCENES.push((()=>{
   const st=stage({sh:8,keyDir:[-.35,.7,.6]});const s=st.s;
   const SW=.85,SZ=.8,X=i=>(i-4.5)*SW,H=i=>.14+(9-i)*.15,X6=X(5);
   const stepM=std('#1B2D24',{r:.45,m:.3,env:.8}),stepHi=std('#2E4A39',{r:.4,m:.3,env:.9});
-  TM.forEach((t,i)=>{const b=new T.Mesh(rbox(SW-.04,H(i),SZ,.02),i===5?stepHi:stepM);b.position.set(X(i),H(i)/2,0);b.castShadow=b.receiveShadow=true;s.add(b);
+  TM.forEach((t,i)=>{if(i>5)return;const b=new T.Mesh(rbox(SW-.04,H(i),SZ,.02),i===5?stepHi:stepM);b.position.set(X(i),H(i)/2,0);b.castShadow=b.receiveShadow=true;s.add(b);
     if(i!==5){const p=mkPawn(t.c,.7);p.position.set(X(i),H(i),0);s.add(p)}});
   const cut=new T.Mesh(new T.BoxGeometry(.02,2.0,.02),glowM(2.8,2.1,.6));cut.position.set((X(5)+X(6))/2,1.0,.1);s.add(cut);
   const bed=mkMascot('RAI',1.1,{base:false});bed.position.set(X6,H(5),.02);bed.rotation.y=.3;s.add(bed);
@@ -1238,15 +1238,15 @@ SCENES.push((()=>{
     notes:[
       'Last night a Railroaders manager went to bed with a prayer: Chuba Hubbard needed 29.9 points and ESPN gave him a 5% shot. This morning he sits up in a bed shaped like a train, opens the app and sees 134.22 and a win. The bragging starts before breakfast.',
       'The trash talk: they beat the odds, they are 6–6, and next up are the Relegation Bois, whose playoff hopes they plan to stomp. They have never reached a final.',
-      'Then the camera pulls back. They are in 6th place, the last playoff seat, one game ahead of BITM.',
+      'Then the view opens up to the playoff picture. They are in 6th place, the last playoff seat, one game ahead of BITM.',
       'And a tough road ahead. Week 13 is the Bois, a 32% shot. Week 14 is RIP Dart, 46%. Win both and they are in. Lose both and they are at 12%.'
     ],
-    say(g){return [['Went to bed with a prayer.','44.0','Hubbard’s points. He woke up to 134.22 and a win.','pos'],['Railroaders start talking trash.','32%','Their odds against the Bois next week.'],['The camera pulls back.','6th','Railroaders’ place, the last playoff seat.','neg'],['A tough road ahead.','12%','Railroaders’ odds if they lose both.','neg']][g.bi]},
+    say(g){return [['Went to bed with a prayer.','44.0','Hubbard’s points. He woke up to 134.22 and a win.','pos'],['Railroaders start talking trash.','32%','Their odds against the Bois next week.'],['The playoff picture.','6th','Railroaders’ place, the last playoff seat.','neg'],['A tough road ahead.','12%','Railroaders’ odds if they lose both.','neg']][g.bi]},
     cue(b,d){if(b===0)sfx('bell',d+.4);else if(b===1){sfx('whoosh',d+.2);sfx('tick',d+1);sfx('tick',d+1.3)}else if(b===2){sfx('whoosh',d+.2);sfx('riser',d+.5)}else sfx('creak',d+.4)},
     cam(g){const a=g.age(g.bi),q=eio(clamp(a/6)),f=g.port?1.5:1;
       if(g.bi===0)return {t:[X6,H(5)+.3,0],w:.95*f,h:.75,yaw:lerp(.45,.18,q),pitch:.1,pw:1};
       if(g.bi===1)return {t:[X6,H(5)+.3,0],w:lerp(.95,1.3,q)*f,h:lerp(.75,1.0,q),yaw:lerp(.18,-.15,q),pitch:.08,pw:1};
-      if(g.bi===2)return {t:[X6,.7,0],w:lerp(1.8,8.6,q)*f,h:lerp(1.3,4.6,q),yaw:lerp(-.1,.06,q),pitch:lerp(.1,.16,q),pw:1};
+      if(g.bi===2)return {t:[lerp(X6,X(3),q),.7,0],w:lerp(1.8,6.6,q)*f,h:lerp(1.3,3.6,q),yaw:lerp(-.1,.06,q),pitch:lerp(.1,.16,q),pw:1};
       return {t:[.2,.45,.8],w:lerp(8.6,6.6,q)*f,h:lerp(4.6,3.6,q),yaw:lerp(.06,-.08,q),pitch:lerp(.22,.34,q),pw:1}},
     theme(){themeStage(st,true,{hi:.95,ki:1.05})},
     update(g){const t=g.t,b=g.bi;
@@ -1258,7 +1258,7 @@ SCENES.push((()=>{
     labels(g){const a=g.age(g.bi),b=g.bi;
       if(b===0)return [tag('r0',P3(X6,H(5)+.62,0),appear(a,.6),'Railroaders manager, 7:02 a.m.','“134.22. Look it up.”','pos')];
       if(b===1)return [tag('r1',P3(X6-.1,H(5)+.62,0),appear(a,.5),'Railroaders manager','“5% shot? Please.”','pos'),tag('r1b',P3(X6+.35,H(5)+.3,.1),appear(a,1.8),'Railroaders manager','“Bois, you’re next.”','pos','r')];
-      if(b===2)return [tag('r2',P3(X6,H(5)+.6,0),appear(a,1.1),'Bragging from','6th place','neg'),tag('r2b',P3(X(0),H(0)+.5,0),appear(a,1.9),'Bois','1st','gold'),tag('r2c',P3(X(9),H(9)+.5,0),appear(a,2.2),'RIP Dart','10th','neg'),tag('r2d',P3((X(5)+X(6))/2,2.15,.1),appear(a,2.6),'Playoff line','6 make it','')];
+      if(b===2)return [tag('r2',P3(X6,H(5)+.6,0),appear(a,1.1),'Bragging from','6th place','neg'),tag('r2b',P3(X(0),H(0)+.5,0),appear(a,1.9),'Bois','1st','gold'),tag('r2d',P3((X(5)+X(6))/2,2.15,.1),appear(a,2.6),'Playoff line','6 make it','')];
       return [tag('r3',P3(-.35,1.7,RZ),appear(a,.7),'Win both','100%','pos'),tag('r3b',P3(1.15,1.7,RZ),appear(a,1.3),'Lose both','12%','neg')]}
   };
   sc.st=st;return sc})());
@@ -2094,7 +2094,7 @@ const KEYS={
   tug:['Projected chance to win each game.','The two games with the most riding on them.','An elimination game.'],
   pend:['Each bar runs from a team’s worst game to its best.','Bakers’ best game and Railroaders’ worst.'],
   stacks:['One row per team. Each team piece runs one week at a time to its season total.'],
-  roast:['A Railroaders manager in a train bed.','Talking trash.','The camera pulls back: the Railroaders in 6th.','The road ahead: the Bois, then RIP Dart.'],
+  roast:['A Railroaders manager in a train bed.','Talking trash.','The playoff picture: the Railroaders in 6th.','The road ahead: the Bois, then RIP Dart.'],
   h2h:['Season stats, Railroaders against the Bois. Green is the better number.','Rows won by each team.'],
   gates:['Each close loss and how many points short.'],
   vend:['Wins a team has, minus the wins its scoring earned.','What Week 13 is worth to the Skaries.'],
