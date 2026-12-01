@@ -1645,7 +1645,7 @@ SCENES.push((()=>{
   const signT=canvTex(1024,520);function drawSign(){const x=signT.x;x.fillStyle='#1F3A2E';x.fillRect(0,0,1024,520);x.strokeStyle='#E9DEC4';x.lineWidth=10;x.strokeRect(18,18,988,484);
     x.fillStyle='#E9DEC4';x.textAlign='center';x.font='600 30px '+FM;x.fillText('UNDERGROUND RAILROADERS · PLAYOFF HISTORY',512,100);
     x.font='600 118px '+FD;x.fillText('7 TRIPS',272,300);x.fillText('0 FINALS',752,300);x.fillStyle='rgba(233,222,196,.4)';x.fillRect(510,170,4,170);
-    x.fillStyle='#F2B544';x.font='600 32px '+FM;x.fillText('NEXT STOP · RELEGATION BOIS · 30% TO WIN',512,430);signT.up()}
+    x.fillStyle='#F2B544';x.font='600 32px '+FM;x.fillText('NEXT STOP · RELEGATION BOIS · 32% TO WIN',512,430);signT.up()}
   drawSign();REDRAW.push(drawSign);
   const sign=new T.Mesh(new T.PlaneGeometry(2.3,1.17),new T.MeshStandardMaterial({map:signT.t,roughness:.7,emissive:new T.Color(1,1,1),emissiveMap:signT.t,emissiveIntensity:.18}));const signG=new T.Group();s.add(signG);sign.position.set(5.6,1.95,-1.5);sign.castShadow=true;signG.add(sign);
   [-1.05,1.05].forEach(dx=>{const p=new T.Mesh(new T.CylinderGeometry(.04,.04,2.2,10),paint);p.position.set(5.6+dx,1.32,-1.53);p.castShadow=true;signG.add(p)});
@@ -1659,13 +1659,14 @@ SCENES.push((()=>{
     notes:[
       'Underground Railroaders in Week 5: 59.64. That is the worst game anyone has played all season. Deep in the tunnel.',
       'Week 11: 155.76, the best score that week, and 57.8 more than they scored in Week 10. They beat Brick Johnson by 52.30.',
-      'Week 12: 134.22, the third-best score of the week, and a 14.12-point win over Bakers Trash. Chuba Hubbard scored 44.0 on Monday night, 26.5 more than ESPN projected. At 6–6 the odds are 61%, up from 22%. Railroaders have made the playoffs seven times and never reached a final. Week 13 is the Bois, with a 32% chance to win. Win and the odds go to 93%. Lose and they fall to 46%.'
+      'Week 12: 134.22, the third-best score of the week, and a 14.12-point win over Bakers Trash. Chuba Hubbard scored 44.0 on Monday night, 26.5 more than ESPN projected. At 6–6 the odds are 61%, up from 22%. Railroaders have made the playoffs seven times and never reached a final. Week 13 is the Bois, with a 32% chance to win. Win and the odds go to 93%. Lose and they fall to 46%.',
+      'And the Railroaders are not done beating the odds. ESPN gave Hubbard a 5% shot and he scored 44. Next up are the Relegation Bois, and the Railroaders say they cannot wait to stomp out the Bois’ playoff hopes. The Bois have already clinched, so the stomping is mostly for show. Seven playoff trips, zero finals. The train is fast, but it has never reached the station.'
     ],
     say(g){return [['Railroaders, Week 5: season low.','59.64','Railroaders’ Week 5. The season low.','neg'],
       ['Railroaders, Week 11: full steam.','155.76','The top score that week. Up 57.8 on Week 10.','pos'],
-      ['Railroaders are back in it.','61%','Playoff odds, up from 22%. Hubbard scored 44.0 on Monday night.','pos']][g.bi]},
+      ['Railroaders are back in it.','61%','Playoff odds, up from 22%. Hubbard scored 44.0 on Monday night.','pos'],['Next stop: the Bois.','0','Finals in seven trips. They are still coming for the Bois.','neg']][g.bi]},
     cue(b,d){if(b===1){sfx('riser',d);sfx('whoosh',d+.6);for(let i=0;i<8;i++)sfx('step',d+.4+i*.22)}else if(b===2){sfx('creak',d+1.4);sfx('bell',d+2)}},
-    cam(g){const x=xAt(g);const c=[[PX+.6,.8,0,3.6,2.4,.75,.1],[x+.2,.85,0,5.4,2.9,.5,.12],[4.6,1.2,-.4,6,3.1,.22,.12]][g.bi];return {t:[c[0],c[1],c[2]],w:c[3],h:c[4],yaw:c[5],pitch:c[6],shake:g.bi===1?shakeAt(g.age(1)-.3,.5,1.4):0}},
+    cam(g){const x=xAt(g);const c=[[PX+.6,.8,0,3.6,2.4,.75,.1],[x+.2,.85,0,5.4,2.9,.5,.12],[4.6,1.2,-.4,6,3.1,.22,.12],[4.7,1.25,-.4,6,3.1,-.22,.12]][g.bi];return {t:[c[0],c[1],c[2]],w:c[3],h:c[4],yaw:c[5],pitch:c[6],shake:g.bi===1?shakeAt(g.age(1)-.3,.5,1.4):0}},
     theme(d){themeStage(st,d,{L:{top:'#56688F',mid:'#C9A68A',hor:'#F2BC8C',key:'#FFC28A',ki:1.75,gnd:'#C7AE88'},D:{key:'#EEF3FF',ki:1.8}})},
     update(g){const x=xAt(g);train.position.x=x;{const q=g.bi>=2?eback(g.p(2,.9,.15)):0;signG.position.y=lerp(-2.6,0,q);signG.visible=q>0;signG.rotation.z=(1-clamp(g.p(2,1.2,.15)))*.06*Math.sin(g.t*9)}wheels.forEach(w=>w.rotation.y=(x-X0)/.15);
       const lit=g.bi===0?eo(g.p(0,1.2,.4)):1;head.material.emissiveIntensity=3*lit;beamL.intensity=4.5*lit;headGlow.intensity=1.6*lit;
@@ -1675,6 +1676,7 @@ SCENES.push((()=>{
       for(;n<NPF;n++)hideI(puff,n);done(puff)},
     labels(g){const x=train.position.x;if(g.bi===0)return [{id:'w5',pos:P3(PX+.3,AH+.45,0),al:'c',a:eo(g.p(0,.6,1.1)),cls:'neg',html:'<i>Week 5</i><b>59.64</b>'}];
       if(g.bi===1){const a=eo(clamp((g.age(1)-D1+.3)/.5));return [{id:'w11',pos:P3(x+.3,1.35,0),al:'c',a,cls:'pos',html:'<i>Week 11</i><b>155.76</b>'}]}
+      if(g.bi===3)return [{id:'fin',pos:P3(x-.9,1.2,.1),al:'c',a:eo(clamp(g.age(3)/.8)),cls:'neg',html:'<i>Finals won</i><b>0</b>'}];
       return [{id:'odds',pos:P3(x-.9,1.2,.1),al:'c',a:eo(clamp((g.age(2)-D2+.2)/.5)),cls:'s',html:'<i>Playoff odds</i><b>61%</b>'}]}
   };
   sc.st=st;return sc})());
@@ -1984,7 +1986,7 @@ const KEYS={
   open:['Standings with points scored. The dashed line is the playoff cut.','Gold rows have clinched.'],
   scale:['The final score and each side’s top three players.','Every lineup spot, side by side.'],
   shelf:['Weekly awards.','The one lineup swap that would have won it.','The lowest score.','The two clinched teams.'],
-  train:['Railroaders’ score each week.','Railroaders’ score each week.','Where they stand now.'],
+  train:['Railroaders’ score each week.','Railroaders’ score each week.','Where they stand now.','Next up: the Bois.'],
   tubes:['The six playoff places and the four teams chasing.','Playoff odds, this week against last week.','Power rankings with movement.'],
   climb:['The Bois’ place after each week. Green rows are playoff places.','I Wrote Back’s place after each week.','Toolman Allen’s place after each week.'],
   race:['Each hill is a team’s playoff odds, preseason to Week 12. Higher is better.','I Wrote Back, lit.','BITM and the Railroaders, lit.'],
