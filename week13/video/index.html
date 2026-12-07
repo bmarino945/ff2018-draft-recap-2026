@@ -68,6 +68,14 @@ body{background:var(--bg);color:var(--fg);font-family:var(--f-body);overflow:hid
 .lab.chip.red{background:var(--neg);color:#1A0604}
 .lab.chip{padding:5px 9px 4px;font:800 13px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;background:var(--lg);color:var(--lgd);box-shadow:none}
 
+/* label board: every tag in one solid panel beside or above the picture, never over it */
+#labboard{position:absolute;z-index:2;display:none;flex-direction:column;gap:2px;padding:6px 6px 7px;background:#050806;box-shadow:inset 0 0 0 1px var(--rim),0 6px 22px rgba(0,0,0,.5);pointer-events:none}
+#labboard .lab{position:static!important;transform:none!important;clip-path:none!important;display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:5px 9px 5px 10px;background:rgba(255,255,255,.05);box-shadow:inset 3px 0 0 var(--team,var(--lg));text-align:left;white-space:normal;font:600 15px/1.2 var(--f-read);color:var(--chalk)}
+#labboard .lab i{display:inline;font:700 14px/1.2 var(--f-read);letter-spacing:.03em;text-transform:none;color:#E6EEE9}
+#labboard .lab i{flex:1}#labboard .lab b{flex:none;text-align:right;display:inline;font:800 20px/1.1 var(--f-disp);color:var(--chalk)}
+#labboard .lab.pos b{color:var(--pos)}#labboard .lab.neg b{color:var(--neg)}#labboard .lab.gold i{color:var(--gold)}
+#labboard .lab.chip{white-space:normal;justify-content:flex-start;background:var(--lg);color:var(--lgd);box-shadow:none;margin:3px 0;font:800 12px/1.2 var(--f-read);letter-spacing:.06em;text-transform:uppercase}
+#labboard .lab.tm{background:rgba(255,255,255,.05);font:800 12.5px/1.2 var(--f-read);text-transform:none;letter-spacing:0}
 /* stinger: a turf-green bar and a chalk line sweep across between scenes */
 #sting{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
 #sting i{position:absolute;top:-25%;bottom:-25%;left:0;width:24vw;background:var(--lg);transform:translateX(-130vw) skewX(-14deg);will-change:transform}
@@ -1316,101 +1324,6 @@ SCENES.push((()=>{
   };
   sc.st=st;return sc})());
 
-const PATHS={"week":13,"sims":2000000,"weeks":[14],"names":{"1":"Brick Johnson","2":"Relegation Bois","3":"Team Soyboys","4":"Sunday Skaries","5":"RIP Dart","6":"Underground Railroaders","7":"BITM","8":"I Wrote Back","9":"Bakers Trash","10":"Toolman Allen"},"teams":[{"id":4,"name":"Sunday Skaries","wins":5,"losses":8,"pf":1540.5,"odds":52.88,"foes":[10],"p_win":[56],"helps":[{"week":14,"win":1,"lose":7,"gain":4.6}],"table":{"-1,0":52.98,"-1,1":55.56,"1,0":95.44,"1,1":100.0,"0,0":0.0,"0,1":0.0}},{"id":10,"name":"Toolman Allen","wins":6,"losses":7,"pf":1531.16,"odds":44.66,"foes":[4],"p_win":[44],"helps":[],"table":{"-1,0":44.49,"1,0":100.0,"0,0":0.0}},{"id":7,"name":"BITM","wins":5,"losses":8,"pf":1502.4,"odds":2.47,"foes":[1],"p_win":[57],"helps":[{"week":14,"win":4,"lose":10,"gain":3.6}],"table":{"-1,0":2.53,"-1,1":4.56,"1,0":4.45,"1,1":8.02,"0,0":0.0,"0,1":0.0}},{"id":5,"name":"RIP Dart","wins":5,"losses":8,"pf":1426.7,"odds":0.0,"foes":[6],"p_win":[51],"helps":[],"table":{"-1,0":0.0,"1,0":0.0,"0,0":0.0}}],"scen":{"games":[{"week":14,"home":4,"away":10},{"week":14,"home":5,"away":6},{"week":14,"home":7,"away":1}],"n":[188026,234975,195141,244005,248975,309912,257701,321265],"made":[[0,234975,0,243994,0,285076,0,295465],[188026,0,195141,0,248975,0,257701,0],[0,0,0,0,0,24836,0,25794],[0,0,0,11,0,0,0,6]]}};
-/* ---------- The hunt: the teams still alive, the seats left. Pick the winners of the games, every team moves together ---------- */
-SCENES.push((()=>{
-  const st=stage({sh:6,keyDir:[-.35,.75,.55]});const s=st.s;
-  const KEY={1:'BRI',2:'BOI',3:'SOY',4:'SKA',5:'RIP',6:'RAI',7:'BIT',8:'IWB',9:'BAK',10:'TOO'};
-  const TEAMS=PATHS.teams.map(o=>Object.assign({k:KEY[o.id]},o));const WK=PATHS.weeks;const NT=TEAMS.length;const SEATS=PATHS.seats||1;
-  const NM=id=>SL_NAME[KEY[id]];
-  /* one scenario for the whole league: PICK[g] is -1 open, 1 the home side won, 0 the away side won */
-  const SC=PATHS.scen,G=SC.games,PICK=G.map(()=>-1);
-  const touched=()=>PICK.some(v=>v>=0);
-  let memoKey='',memo=null;
-  const all=()=>{const key=PICK.join(',');if(key===memoKey)return memo;memoKey=key;
-    if(!touched())return memo=TEAMS.map(o=>o.odds);
-    let mask=0,want=0;PICK.forEach((v,k)=>{if(v>=0){mask|=1<<k;want|=v<<k}});
-    let n=0;const m=TEAMS.map(()=>0);for(let c=0;c<SC.n.length;c++){if((c&mask)!==want)continue;n+=SC.n[c];for(let i=0;i<m.length;i++)m[i]+=SC.made[i][c]}
-    return memo=m.map(x=>n?x/n*100:null)};
-  const val=i=>{const v=all()[i];return v==null?TEAMS[i].odds:v};
-  /* simulated odds never read as a guarantee */
-  const fmt=v=>v==null?'–':v>99?'>99%':v<1?'<1%':Math.round(v)+'%';
-  /* the best case for one team: it wins what is left, and the outside results that help it most land */
-  const gameOf=(week,a,b)=>G.findIndex(g=>g.week===week&&((g.home===a&&g.away===b)||(g.home===b&&g.away===a)));
-  const set=(week,win,lose)=>{const k=gameOf(week,win,lose);if(k>=0)PICK[k]=G[k].home===win?1:0};
-  const best=i=>{const o=TEAMS[i];PICK.fill(-1);o.helps.forEach(x=>set(x.week,x.win,x.lose));o.foes.forEach((f,k)=>set(WK[k],o.id,f))};
-  const DX=NT>=6?.44:.62,X=i=>(i-(NT-1)/2)*DX,Z0=1.25,Z1=-1.15,Z=v=>lerp(Z0,Z1,v/100);
-  const strip=std('#173523',{r:.9});
-  const box=new T.BoxGeometry(1,1,1);box.translate(0,0,.5);
-  const lanes=TEAMS.map((o,i)=>{
-    const lane=new T.Mesh(new T.BoxGeometry(DX*.86,.012,Z0-Z1+.2),strip);lane.position.set(X(i),.012,(Z0+Z1)/2);lane.receiveShadow=true;s.add(lane);
-    const fillM=std(teamHex(o.k),{r:.4,em:teamHex(o.k),ei:.55});fillM.transparent=true;const fill=new T.Mesh(box,fillM);fill.position.set(X(i),.022,Z0+.1);s.add(fill);
-    const mc=mkMascot(o.k,1.05,{base:false});s.add(mc);
-    const ring=new T.Mesh(new T.TorusGeometry(.19,.014,8,48),glowM(2.8,2.1,.6));ring.rotation.x=Math.PI/2;s.add(ring);
-    return {fill,fillM,mc,ring,from:0,to:0,t0:-9,v:0}});
-  /* the line they have to cross, and the seats behind it */
-  const line=new T.Mesh(new T.BoxGeometry(DX*NT,.02,.04),glowM(2.8,2.1,.6));line.position.set(0,.03,Z1);s.add(line);
-  const gold=std('#F2C14E',{r:.25,m:.9,env:1.4,em:'#F2C14E',ei:.12});
-  (SEATS===2?[-.5,.5]:[0]).forEach(x=>{const g=new T.Group();g.position.set(x,0,Z1-.42);s.add(g);
-    const add=(w,h,d,y,z)=>{const m=new T.Mesh(rbox(w,h,d,.025),gold);m.position.set(0,y,z);m.castShadow=true;g.add(m)};
-    add(.42,.08,.34,.22,0);add(.42,.46,.07,.46,-.15);add(.07,.18,.07,.09,.1);add(.07,.18,.07,.09,-.1);
-    const beam=new T.Mesh(new T.CylinderGeometry(.06,.36,1.5,28,1,true),new T.MeshBasicMaterial({color:new T.Color(1,.86,.55),transparent:true,opacity:.09,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));beam.position.y=.75;g.add(beam)});
-  const conf=confetti(s,140,19);let confAt=-9,confI=0;
-
-  /* ---- the control panel on the screen ---- */
-  const el=document.createElement('div');el.id='hunt';el.hidden=true;document.getElementById('screen').appendChild(el);
-  let drawn='',bi=0,clock=0;
-  const game=k=>'<div class="hGame">'+[[1,G[k].home],[0,G[k].away]].map(([v,id])=>'<button type="button" data-g="'+k+'" data-v="'+v+'" aria-pressed="'+(PICK[k]===v)+'">'+NM(id)+'</button>').join('<u>v</u>')+'</div>';
-  const draw=()=>{const i=bi-1;const key=bi+'|'+PICK.join(',');if(key===drawn)return;drawn=key;
-    /* the invitation comes first, so nobody takes this channel for a picture */
-    const n_=PICK.filter(v=>v>=0).length;
-    let h='<p class="hCue'+(n_?'':' go')+'"><b>'+(n_?'Your scenario: '+n_+' of '+G.length+' picked':'You pick: tap who wins')+'</b><span>'+(n_?'Odds updated. Tap again to undo.':'Play out any scenario and watch the odds move.')+'</span></p>';
-    h+='<div class="hRow hTeams" style="--n:'+NT+'">'+TEAMS.map((o,j)=>'<button type="button" data-t="'+j+'" aria-pressed="'+(j===i)+'" style="--c:'+teamHex(o.k)+'"><span>'+SL_NAME[o.k]+'</span><b>'+fmt(val(j))+'</b></button>').join('')+'</div>';
-    h+='<div class="hRow hWeeks">';
-    h+=WK.map(w=>'<div class="hWeek"><i>Week '+w+'</i>'+G.map((g,k)=>g.week===w?game(k):'').join('')+'</div>').join('');
-    h+='<div class="hWeek"><i aria-hidden="true">&nbsp;</i>'+(i>=0?'<button type="button" class="hBest" data-best="'+i+'">Best case: '+SL_NAME[TEAMS[i].k]+'</button>':'')+'<button type="button" class="hReset" data-reset="1"'+(touched()?'':' disabled')+'>Clear picks</button></div>';
-    el.innerHTML=h+'</div>'};
-  const pick=j=>{ST.bt[j+1]=now;for(let k=1;k<=j+1;k++)if(ST.bt[k]==null)ST.bt[k]=now;ST.bi=j+1;ST.bt.length=j+2;updateUI()};
-  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;e.stopPropagation();hideHint();sfx('click');
-    if(b.dataset.t!=null){pick(+b.dataset.t);return}
-    if(b.dataset.best!=null){best(+b.dataset.best);return}
-    if(b.dataset.reset){PICK.fill(-1);return}
-    const k=+b.dataset.g,v=+b.dataset.v;PICK[k]=PICK[k]===v?-1:v});
-  el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')e.stopPropagation()});
-
-  const full=i=>(1<<TEAMS[i].helps.length)-1;
-  const T2=(i,a,h)=>TEAMS[i].table[a+','+h];
-  const LINE={SKA:'Skaries: win and nearly in.',TOO:'Toolman: win and it is in.',BIT:'BITM: win, then hope.',RIP:'RIP Dart: win and pray.'};
-  const TITLE=['Your turn: pick the winners.'].concat(TEAMS.map(o=>LINE[o.k]||SL_NAME[o.k]+': win and see.'));
-  const note=i=>{const o=TEAMS[i];const h1=o.helps.length?' The outside result that helps most is '+o.helps.map(x=>NM(x.win)+' over '+NM(x.lose)).join(', ')+'. With it and a win: '+fmt(T2(i,1,full(i)))+'.':' No outside result changes it.';
-    return o.name+', '+o.wins+'–'+o.losses+', '+fmt(o.odds)+' to make it. Week '+WK[0]+' is '+NM(o.foes[0])+'. Win: '+fmt(T2(i,1,0))+'. Lose: '+fmt(T2(i,0,0))+'.'+h1};
-  const names=TEAMS.map(o=>SL_NAME[o.k]);
-  const list=names.length>1?names.slice(0,-1).join(', ')+' and '+names[names.length-1]:names[0];
-  const sc={id:'hunt',title:'The playoff hunt',tr:'slam',dark:true,post:POST_,panel:el,
-    notes:['Five teams are in, so '+list+' are chasing the last seat. The closer a team stands to the gold line, the better its odds today. Tap the winner of any game and every team moves together. Tap a team to follow it, or to set its best case. These odds count Week 13 as final on ESPN’s projections.'].concat(TEAMS.map((o,i)=>note(i))),
-    say(g){return [TITLE[g.bi],'','']},
-    cue(){},
-    cam(g){const sel=g.bi>0;const x=sel?X(g.bi-1)*.18:0;
-      return {t:[x,.12,g.port?0:-.12],w:g.port?2.75:3.0,h:g.port?(el.classList.contains('short')?3.1:2.7):2.15,yaw:sel?(g.bi-(NT+1)/2)*-.035:lerp(.3,0,eio(clamp(g.age(0)/4))),pitch:g.port?.82:.62,pw:1}},
-    theme(){themeStage(st,true,{hi:.95,ki:1.05});st.floor.material.color.multiplyScalar(.55)},
-    update(g){bi=g.bi;clock=g.t;draw();const sel=g.bi-1;
-      lanes.forEach((L,i)=>{const want=val(i);if(Math.abs(want-L.to)>.001){L.from=L.v;L.to=want;L.t0=g.t;if(want>=99.5&&L.from<99.5&&touched()){confAt=g.t;confI=i}}
-        L.v=lerp(L.from,L.to,eio(clamp((g.t-L.t0)/.9)));const moving=g.t-L.t0<.9;
-        const on=sel<0||sel===i;const z=Z(L.v);const out=L.to<1&&!moving;
-        L.fill.scale.set(DX*.34,.014,-Math.max(.001,(Z0+.1)-z));L.fillM.opacity=on?1:.25;
-        L.mc.position.set(X(i),moving?Math.abs(Math.sin(g.t*14))*.07:sel===i&&L.to>=99.5?Math.abs(Math.sin(g.t*6))*.1:.02,z);
-        L.mc.rotation.set(0,Math.sin(g.t*1.1+i)*.15,out?1.45:0);if(out)L.mc.position.y=.12;
-        L.mc.scale.setScalar(1.05*(sel===i?1.3:on?1:.82));mascotIdle(L.mc,g.t,i);
-        L.ring.visible=sel===i;L.ring.position.set(X(i),.04,z)});
-      conf(g.t-confAt<3.2?g.t-confAt:-1,X(confI),.3,Z1,.8)},
-    labels(g){const sel=g.bi-1;const short=el.classList.contains('short');const out=sel<0&&!short?[tag('seats',P3(0,.9,Z1-.55),appear(g.age(0),.8),SEATS>1?'Seats left':'Seat left',String(SEATS),'gold')]:[];
-      TEAMS.forEach((o,i)=>{const L=lanes[i];if(short)return;/* the chips already carry every figure */
-        out.push(sel===i?tag('h'+i,P3(X(i),.62,Z(L.v)),1,SL_NAME[o.k],fmt(val(i)),val(i)<1?'neg':val(i)>99?'pos':'')
-          :{id:'h'+i,pos:P3(X(i),i%2?.12:.52,Z(L.v)+(i%2?.2:0)),al:i%2?'b':'c',a:appear(g.age(0),1+i*.12),cls:'tm',html:fmt(val(i))})});
-      return out}
-  };
-  sc.st=st;return sc})());
-
 /* ---------- 7. The bracket: byes, quarterfinals, first team out ---------- */
 SCENES.push((()=>{
   const st=stage({sh:5,keyDir:[-.3,.55,.78],floor:false});const s=st.s;
@@ -1712,15 +1625,16 @@ SCENES.push((()=>{
       else if(b===1||b===2){const two=b===2,W_=(k)=>WAIT[k];
         if(!g.port)['BOI','BAK','SOY','IWB'].forEach((k,i)=>L.push(tag('in'+i,P3(X(i),1.3,0),appear(a1,T0(i)+.7,.3),SL_NAME[k],'IN','pos')));
         if(!two)L.push(tag('inr',P3(X(4),1.3,0),appear(a1,T0(4)+.7,.3),'Railroaders','IN','pos'));
-        const Vv=two?B_:R_;
+        const Vv=two?B_:R_;L.push({id:'seed',pos:P3(X(0)+.2,1.75,0),al:'c',a:appear(two?a2:a1,two?2.2:3.2),cls:'chip',html:two?'Bois lock the No. 1 seed':'Bois keep No. 1 at '+f1(R_.BOI.seed1)});
         CAND.forEach(([k,x,z],i)=>{const w=W_(k);L.push(tag('c'+k,P3(two?w[0]:x,two?.62:.85,two?w[1]:z),two?appear(a2,1.2+i*.12):appear(a1,2.6+i*.25),SL_NAME[k],fmtO(k,Vv[k].made),k==='BIT'&&!two?'':'pos'))});
         if(two){const w=W_('RAI');L.push(tag('cRAI',P3(w[0],.85,w[1]),appear(a2,1.1),'Railroaders',fmtO('RAI',B_.RAI.made),'neg'),tag('cRIP',P3(W_('RIP')[0],.7,W_('RIP')[1]),appear(a2,1.7),'RIP Dart',fmtO('RIP',B_.RIP.made),''));
-          L.push({id:'seed',pos:P3(X(0)+.2,1.75,0),al:'c',a:appear(a2,2.2),cls:'chip',html:'Bois lock the No. 1 seed'})}
-        else{if(!g.port)L.push(tag('oRIP',P3(-2.55,.6,1.5),appear(a1,3.1),'RIP Dart','OUT','neg'));L.push({id:'seed',pos:P3(X(0)+.2,1.75,0),al:'c',a:appear(a1,3.2),cls:'chip',html:'Bois keep No. 1 at '+f1(R_.BOI.seed1)})}
+          }
+        else{if(!g.port)L.push(tag('oRIP',P3(-2.55,.6,1.5),appear(a1,3.1),'RIP Dart','OUT','neg'))}
         if(!g.port){const l3=a2<0?0:eio(clamp((a2-.5)/1.1));L.push(tag('oBRI',P3(lerp(-1.75,-2.6,l3),.6,lerp(1.5,2.1,l3)),appear(a1,3.1),'Brick','OUT','neg'))}}
-      else{GR.forEach(([k,m],i)=>{const hm=Math.max(bars[i].ha,bars[i].hb);const va=val(k,m,0),vb=val(k,m,1),f=m==='made'?fm:f1;
-          L.push(tag('g'+i,P3(GX(i),hm+.5,0),appear(a3,1.2+i*.2),SL_NAME[k],f(va)+' → '+f(vb),vb<va?'neg':vb>va?'pos':''))});
-        L.push({id:'h1',pos:P3(GX(2),2.35,0),al:'c',a:appear(a3,.6),cls:'chip',html:'Makes the playoffs'},{id:'h2',pos:P3((GX(5)+GX(6))/2,2.35,0),al:'c',a:appear(a3,.6),cls:'chip',html:'No. 1 seed'})}
+      else{const chip=(id,x,txt)=>({id,pos:P3(x,2.35,0),al:'c',a:appear(a3,.6),cls:'chip',html:txt});
+        GR.forEach(([k,m],i)=>{const hm=Math.max(bars[i].ha,bars[i].hb);const va=val(k,m,0),vb=val(k,m,1),f=m==='made'?fm:f1;
+          if(i===0)L.push(chip('h1',GX(2),'Makes the playoffs: Railroaders win → Bois win'));if(i===5)L.push(chip('h2',GX(5),'No. 1 seed: Railroaders win → Bois win'));
+          L.push(tag('g'+i,P3(GX(i),hm+.5,0),appear(a3,1.2+i*.2),SL_NAME[k],f(va)+' → '+f(vb),vb<va?'neg':vb>va?'pos':''))})}
       return L}
   };
   sc.st=st;return sc})());
@@ -1774,11 +1688,67 @@ SCENES.push((()=>{
       return L}
   };
   sc.st=st;return sc})());
+/* ---------- What each team needs: odds and the exact results, one team a beat ---------- */
+SCENES.push((()=>{
+  const st=stage({sh:8,keyDir:[-.5,.8,.5]});const s=st.s;
+  const TS=['SKA','TOO','BIT','RIP','RAI'],X=i=>(i-2)*1.5,HM=1.15;
+  const fld=mkField(8.6,3.8,50);fld.position.y=.004;s.add(fld);
+  const colG=std('#3DD68C',{r:.35,m:.15,em:'#3DD68C',ei:.16}),colO=std('#FFCB52',{r:.35,m:.15,em:'#FFCB52',ei:.16});
+  const barG=new T.BoxGeometry(.3,1,.3);barG.translate(0,.5,0);
+  const it=TS.map((k,i)=>{const ped=new T.Mesh(new T.CylinderGeometry(.42,.46,.2,40),std('#14211B',{r:.3,m:.5,env:1.2}));ped.position.set(X(i),.1,.55);ped.castShadow=ped.receiveShadow=true;s.add(ped);
+    const mc=mkMascot(k,1.15,{base:false});s.add(mc);
+    const a=new T.Mesh(barG,colG),b=new T.Mesh(barG,colO);a.position.set(X(i)-.2,0,-.45);b.position.set(X(i)+.2,0,-.45);a.castShadow=b.castShadow=true;s.add(a,b);
+    return {k,mc,a,b,ha:Math.max(.02,TON.R[k].made/100*HM),hb:Math.max(.02,TON.B[k].made/100*HM)}});
+  const f=v=>v>=99.5?'IN':v<.05?'OUT':v<1?'<1%':Math.round(v)+'%';
+  const R_=k=>k==='RIP'?'<1%':f(TON.R[k].made),B_=k=>f(TON.B[k].made);
+  const ROWS=[
+    [['chip','Last seat if the Railroaders win tonight: odds'],['SKA','Skaries',R_('SKA'),'pos'],['TOO','Toolman',R_('TOO'),'pos'],['BIT','BITM',R_('BIT'),''],['RIP','RIP Dart',R_('RIP'),'neg'],
+     ['chip','Skaries v Toolman Week 14 settles it. BITM and RIP Dart need that, and points.']],
+    [['chip','Skaries: '+R_('SKA')],['SKA','Beat Toolman','95%','pos'],['SKA','Lose to Toolman','OUT','neg'],
+     ['chip','A win is not enough only if BITM beats Brick and outscores the Skaries by 38.1 or more']],
+    [['chip','Toolman: '+R_('TOO')],['TOO','Beat Skaries','IN','pos'],['TOO','Lose to Skaries','OUT','neg'],
+     ['chip','A win is a clinch: 7 wins, and nobody else can reach 7']],
+    [['chip','BITM: '+R_('BIT')+', needs all three'],['BIT','Skaries beat Toolman','needed',''],['BIT','BITM beat Brick','needed',''],['BIT','BITM outscore Skaries by 38.1+','needed',''],
+     ['chip','With the first two, about 8%. Any miss is out']],
+    [['chip','RIP Dart: under 1%, needs all three'],['RIP','Skaries beat Toolman','needed',''],['RIP','Dart beat Railroaders','needed',''],['RIP','Dart outscore Skaries by 113.8+','needed',''],
+     ['chip','Out in practice. It only gets live if the Bois win tonight']],
+    [['chip','If the Bois win tonight, two seats open'],['RAI','Railroaders beat RIP Dart','IN','pos'],['RAI','Railroaders lose, Skaries beat Toolman','OUT','neg'],['RAI','Railroaders lose, Toolman beat Skaries','about 14%',''],
+     ['TOO','Toolman beat Skaries','IN','pos'],['BIT','BITM: Toolman and Dart win, BITM wins','99%','pos'],['RIP','RIP Dart: Toolman and Dart win, BITM loses','about 68%','pos']]];
+  const sc={id:'needs',title:'What each team needs',tr:'wash',dark:true,post:POST_,
+    notes:[
+      'One seat is left and four teams can still take it, counting Monday night as a Railroaders win: Skaries 53%, Toolman Allen 45%, BITM 2%, RIP Dart under 1%. The winner of Skaries against Toolman Allen takes it unless BITM interferes.',
+      'Skaries need to beat Toolman Allen. A win puts them in at 95%. The only way a win is not enough is if BITM beats Brick Johnson and outscores the Skaries by 38.1 points or more, which would give BITM the tiebreaker on total points.',
+      'Toolman Allen need to beat the Skaries. A win is a clinch, because they would have 7 wins and nobody else can reach 7. A loss ends it.',
+      'BITM need three things: the Skaries beat Toolman Allen, BITM beat Brick Johnson, and BITM outscore the Skaries by 38.1 points or more. With the first two it is about 8%. Miss any one and they are out.',
+      'RIP Dart need the Skaries to beat Toolman Allen, RIP Dart to beat the Railroaders and RIP Dart to outscore the Skaries by 113.8 points. That is out in practice.',
+      'If the Bois win tonight, two seats open. The Railroaders are in with a win over RIP Dart. If they lose, they are out when the Skaries beat Toolman Allen, and about 14% when Toolman Allen win. Toolman Allen win and are in. BITM are 99% if Toolman Allen and RIP Dart win and BITM win. RIP Dart are about 68% if Toolman Allen and RIP Dart win and BITM lose.'
+    ],
+    say(g){return [['One seat, four teams that can take it.','4','Skaries, Toolman, BITM and RIP Dart. Counting Monday night as a Railroaders win.','gold'],
+      ['Skaries: beat Toolman and they are in.','95%','Skaries’ odds with a win. A loss ends it.','pos'],
+      ['Toolman: beat the Skaries and it is a clinch.','100%','Toolman’s odds with a win. A loss ends it.','pos'],
+      ['BITM needs three things.','8%','BITM’s odds with a win over Brick and a Skaries win, before the points.','gold'],
+      ['RIP Dart needs a miracle.','<1%','RIP Dart’s playoff odds. It needs 113.8 more points than the Skaries.','neg'],
+      ['If the Bois win tonight, the list changes.','53%','Railroaders’ odds in that case. Toolman 65%, BITM 21%, RIP Dart 6%.','neg']][g.bi]},
+    cue(b,d){if(b===0){sfx('whistle',d+.2)}else{sfx('pop',d+.4)}},
+    cam(g){const q=eio(clamp(g.age(g.bi)/5));const i=g.bi===0?2:g.bi===5?4:g.bi-1;
+      if(g.port)return g.bi===0?{t:[0,.8,0],w:7.8,h:4,yaw:.1,pitch:.45,pw:1}:{t:[X(i),.8,.1],w:3.3,h:3.8,yaw:lerp(.25,.05,q),pitch:.36,pw:1};
+      return g.bi===0?{t:[0,.78,0],w:7.8,h:3.2,yaw:lerp(.25,.05,q),pitch:.34,pw:1.05}:{t:[X(i),.8,.1],w:3.9,h:2.8,yaw:lerp(.3,.06,q),pitch:.3,pw:1.05}},
+    theme(){themeStage(st,true,{hi:1.05,ki:1.1})},
+    update(g){const a=g.age(g.bi),foc=g.bi===0?-1:g.bi===5?4:g.bi-1;
+      it.forEach((o,i)=>{const p=eo(clamp((g.age(0)-.3-i*.2)/1));const on=i===foc;const sc_=on?1.45:foc<0?1.15:.85;
+        o.mc.position.set(X(i),.2+(on?Math.abs(Math.sin(a*3))*.06*Math.exp(-a*.5):0),.55);o.mc.scale.setScalar(Math.max(.001,sc_*p));o.mc.rotation.set(0,on?0:.15,0);mascotIdle(o.mc,g.t,i);
+        o.a.scale.y=Math.max(.001,o.ha*p);o.b.scale.y=Math.max(.001,o.hb*clamp((g.age(0)-.8-i*.2)/1))})},
+    labels(g){const L=[],a=g.age(g.bi);ROWS[g.bi].forEach((r,n)=>{const id='n'+g.bi+'_'+n,q=appear(a,.5+n*.12,.3);
+        if(r[0]==='chip')L.push({id,pos:P3(0,2.4,0),al:'c',a:q,cls:'chip',html:r[1]});
+        else{const o=tag(id,P3(0,2.2,0),q,r[1],r[2],r[3]||'');o.k=r[0];L.push(o)}});
+      return L}
+  };
+  sc.st=st;return sc})());
 /* ================= engine ================= */
 let W=0,H=0,DPR=0,now=0,last=0;
 /* the story in parts: the last seat, the season so far, Week 13, what comes next */
-const ORDER=['couch','tonight','tug','h2h','hunt','bracket','race','seesaw','grid','gates','tubes','games','shelf','finale'];
-const CHAP={couch:'Tonight',tonight:'Tonight',tug:'The final week',h2h:'The final week',hunt:'The final week',bracket:'The final week',race:'How the year went',seesaw:'How the year went',grid:'How the year went',gates:'How the year went',tubes:'How the year went',games:'Week 13 recap',shelf:'Week 13 recap',finale:'Where it stands'};
+const ORDER=['couch','tonight','tug','h2h','needs','bracket','race','seesaw','grid','gates','tubes','games','shelf','finale'];
+const CHAP={couch:'Tonight',tonight:'Tonight',tug:'The final week',h2h:'The final week',needs:'The final week',bracket:'The final week',race:'How the year went',seesaw:'How the year went',grid:'How the year went',gates:'How the year went',tubes:'How the year went',games:'Week 13 recap',shelf:'Week 13 recap',finale:'Where it stands'};
 const PARTS=['Tonight','The final week','How the year went','Week 13 recap','Where it stands'];
 SCENES.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));SCENES.forEach(sc=>{sc.ch=CHAP[sc.id];sc.head='Part '+(PARTS.indexOf(sc.ch)+1)+' of '+PARTS.length+' · '+sc.ch});
 const cams=SCENES.map(()=>new T.PerspectiveCamera(34,1,.1,400));
@@ -1812,7 +1782,7 @@ function G(idx,st,main){return {t:now,bi:st.bi,main,port:H>W*1.1,small:W<640,ent
   age:i=>{if(st.bi<i)return -1;const t0=st.bt[i];if(t0==null)return 1e6;return (now-t0)/TS()}}}
 /* opening move per channel: [seconds, yaw, pitch, extra distance, x, y] */
 const INTRO={tubes:[4,.5,.22,.4,0,0],bracket:[3.8,0,.5,.45,0,0],tug:[4,-.7,.2,.35,0,0]};
-let topPad=120,botPad=200,rightPad=0;const keyEl=$('key'),footEl=$('foot');
+let topPad=120,botPad=200,rightPad=0,topPad0=120,boardW=0,boardH=0;const keyEl=$('key'),footEl=$('foot');
 function placeCam(idx,g,dt,snap){const sc=SCENES[idx],cam=cams[idx],spec=sc.cam(g);
   cam.aspect=W/H;const bot=botPad;const avail=Math.max(140,H-topPad-bot);const tv=Math.tan(cam.fov*Math.PI/360);
   const pw=g.port?(spec.pw||1.1):1;const dist=Math.max(spec.h/2/tv*(H/avail),spec.w*pw/2/(tv*cam.aspect)*1.04*(W/(W-rightPad)));
@@ -1843,11 +1813,12 @@ function setStat(el,text,base,key){text=text||'';if(el._t===text&&el._k===key)re
     inner.textContent=fmt(0);const step=ts=>{const q=Math.max(0,Math.min(1,(ts-t0)/dur));inner.textContent=fmt(v*(1-Math.pow(1-q,3)));if(q<1&&el._t===text)requestAnimationFrame(step)};requestAnimationFrame(step)}
   if(!same){el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}}
 const STATC={neg:'var(--neg)',pos:'var(--pos)',acc:'var(--accent2)',pp:'var(--pp)',gold:'var(--gold)',red:'var(--red)'};
-const TEAMOF={couch:['RAI','BOI','RAI','RAI'],tonight:['RAI','RAI','BOI','RAI'],seesaw:['TOO','SKA'],games:'SKA',finale:'',hunt:['','SKA','TOO','BIT','RIP'],race:['BOI','RAI','SKA'],grid:['','SKA','TOO'],shelf:['RIP','SKA','TOO','BRI','BAK'],h2h:['SKA','TOO'],tubes:['','RAI','SKA'],gates:'SKA',tug:['SOY','BIT','SKA'],bracket:['BOI','SOY','SKA']};
+const TEAMOF={couch:['RAI','BOI','RAI','RAI'],needs:['SKA','SKA','TOO','BIT','RIP','RAI'],tonight:['RAI','RAI','BOI','RAI'],seesaw:['TOO','SKA'],games:'SKA',finale:'',hunt:['','SKA','TOO','BIT','RIP'],race:['BOI','RAI','SKA'],grid:['','SKA','TOO'],shelf:['RIP','SKA','TOO','BRI','BAK'],h2h:['SKA','TOO'],tubes:['','RAI','SKA'],gates:'SKA',tug:['SOY','BIT','SKA'],bracket:['BOI','SOY','SKA']};
 const LEAGUE='#3DD68C';
 function teamCol(idx,bi){const v=TEAMOF[SCENES[idx].id];const k=Array.isArray(v)?v[Math.min(bi,v.length-1)]:v;if(!k)return LEAGUE;const c=TM[TI[k]].c;return k==='RAI'?'#5B554D':c}
 /* the lower third: one line on what the picture is, per scene and beat */
 const KEYS={
+  needs:['Four teams for one seat, counting Monday night as a Railroaders win.','Skaries.','Toolman Allen.','BITM.','RIP Dart.','If the Bois win tonight.'],
   couch:['The Railroaders on the couch, Monday night.','Relegation Bois and their quarterback.','If the Railroaders win.','If the Railroaders lose.'],
   tonight:['The one open game, and what each side still has to play.','Railroaders win: five seats taken, one left.','Bois win: four seats taken, two left.','Green: Railroaders win. Gold: Bois win. Playoff odds, and the No. 1 seed on the right.'],
   seesaw:['Playoff odds after each week, Weeks 8 to 12.','Week 13 results, and the plank now.'],
@@ -1880,25 +1851,20 @@ const LTC=new Map();function labTeam(h){if(LTC.has(h))return LTC.get(h);const u=
   for(const t of TM)if(u.includes(t.n.toUpperCase())){k=t.k;break}
   if(!k)for(const t of TM)if(new RegExp('(^|[^A-Z])('+t.s.toUpperCase()+'|'+t.k+')([^A-Z]|$)').test(u)){k=t.k;break}
   LTC.set(h,k);return k}
-function setLabels(list,cam,alpha){const seen=new Set(),R=[];for(const L of list){let el=labs.get(L.id);if(!el){el=document.createElement('div');el.className='lab';labRoot.appendChild(el);labs.set(L.id,el)}seen.add(L.id);
+const labBoard=(()=>{const b=document.createElement('div');b.id='labboard';labRoot.appendChild(b);return b})();
+function setLabels(list,cam,alpha){const seen=new Set(),R=[];let nVis=0;for(const L of list){let el=labs.get(L.id);if(!el){el=document.createElement('div');el.className='lab';labBoard.appendChild(el);labs.set(L.id,el)}seen.add(L.id);
     const cls='lab '+(L.cls||'');let ch=false;if(el._c!==cls){el.className=cls;el._c=cls;ch=true}if(el._h!==L.html){el.innerHTML=L.html;el._h=L.html;ch=true}
     if(ch||el._mw!==W){el._mw=W;el._w=el.offsetWidth;el._hh=el.offsetHeight}
-    pv.copy(L.pos).project(cam);const x=(pv.x+1)/2*W,y=(1-pv.y)/2*H;const vis=pv.z<1&&L.a>.01;const op=vis?clamp(L.a*alpha):0;
-    if(el._o!==op){el.style.opacity=Math.min(1,op*1.6).toFixed(3);el.style.clipPath=op>=.999?'none':`inset(-4px ${((1-eo(op))*100).toFixed(1)}% -4px -6px)`;el._o=op}const lk=L.k||labTeam(L.html);if(el._tk!==lk){el._tk=lk;el.style.setProperty('--team',lk?(lk==='RAI'?'#5B554D':TM[TI[lk]].c):'')}
-    const w=el._w,h=el._hh,al=L.al||'c';let lx=al==='l'?x-w-8:al==='r'?x+8:x-w/2,ly=al==='c'?y-h:al==='b'?y+8:y-h/2;
-    R.push({el,x:lx,y:ly,w,h,vis:op>.02})}
-  // keep every label on screen, inside the open area between the headline and the bottom card, and off each other
-  const M=8,y0=Math.max(M,topPad-6),y1=H-botPad+4;
-  for(const r of R){r.x=clamp(r.x,M,Math.max(M,W-rightPad-M-r.w));if(y1-y0>r.h)r.y=clamp(r.y,y0,y1-r.h)}
-  if(W<640){let yy=y0+2;for(const r of R)if(r.vis){r.x=M+8;r.y=yy;yy+=r.h+3}}
-  const V=W<640?[]:R.filter(r=>r.vis).sort((a,b)=>a.y-b.y);
-  for(let pass=0;pass<4;pass++){let moved=false;
-    for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++){const a=V[i],b=V[j];const ox=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),oy=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);
-      if(ox>-3&&oy>-3){moved=true;const need=oy+3;if(ox<need&&ox<40){const d=(ox+3)/2;if(a.x<b.x){a.x-=d;b.x+=d}else{a.x+=d;b.x-=d}}else{if(b.y+b.h+need<=y1||y1-y0<=b.h){b.y+=need}else{a.y-=need}}}}
-    for(const r of V){r.x=clamp(r.x,M,Math.max(M,W-rightPad-M-r.w));r.y=clamp(r.y,M,H-M-r.h)}
-    if(!moved)break}
-  for(const r of R)r.el.style.transform=`translate3d(${r.x.toFixed(1)}px,${r.y.toFixed(1)}px,0)`;
-  for(const [id,el] of labs)if(!seen.has(id)&&el._o!==0){el.style.opacity=0;el._o=0}}
+    const op=clamp(L.a*alpha);if(el._o!==op){el.style.opacity=Math.min(1,op*1.6).toFixed(3);el._o=op}
+    const on=op>.02;if(el._on!==on){el._on=on;el.style.display=on?'':'none'}if(on)nVis++;
+    const lk=L.k||labTeam(L.html);if(el._tk!==lk){el._tk=lk;el.style.setProperty('--team',lk?(lk==='RAI'?'#5B554D':TM[TI[lk]].c):'')}}
+  // one board: right of the picture on a wide screen, above it on a phone; the camera frames clear of it
+  const side=W>H*1.25;
+  if(!nVis){labBoard.style.display='none';boardW=boardH=0}
+  else{labBoard.style.display='flex';const y0=Math.max(8,topPad0-4);
+    if(side){labBoard.style.left='auto';labBoard.style.right='12px';labBoard.style.top=y0+'px';labBoard.style.width=Math.round(Math.min(340,Math.max(230,W*.3)))+'px';boardW=labBoard.offsetWidth+20;boardH=0}
+    else{labBoard.style.left='10px';labBoard.style.right='10px';labBoard.style.width='auto';labBoard.style.top=y0+'px';boardW=0;boardH=labBoard.offsetHeight+6}}
+  for(const [id,el] of labs)if(!seen.has(id)&&el._o!==0){el.style.opacity=0;el._o=0;el._on=false;el.style.display='none'}}
 
 /* navigation */
 const NETS={'Tonight':'Monday Night','The final week':'The Final Week','How the year went':'FF2018 Season','Week 13 recap':'Week 13 Recap','Where it stands':'The Outlook'};
@@ -1975,10 +1941,11 @@ let postOK=true;
 function frame(ts){now=ts/1000;const dt=Math.min(.1,Math.max(0,now-last));last=now;resize();checkTheme();
   {const s0=scrEl.getBoundingClientRect().top;topPad=Math.min(H*.45,topEl.getBoundingClientRect().bottom-s0+10);botPad=Math.max(60,Math.min(H*.45,H-(lowEl.getBoundingClientRect().top-s0)+8))}
   if(tr&&now-tr.t0>=tr.dur)tr=null;
-  rightPad=0;SCENES.forEach((sc,i)=>{const p=sc.panel;if(!p)return;const on=i===si&&!tr;if(p.hidden===on)p.hidden=!on;if(!on)return;
+  topPad0=topPad;rightPad=0;SCENES.forEach((sc,i)=>{const p=sc.panel;if(!p)return;const on=i===si&&!tr;if(p.hidden===on)p.hidden=!on;if(!on)return;
     const side=W>H*1.25;p.classList.toggle('side',side);p.classList.toggle('short',!side&&H<520);
     if(side){p.style.left='auto';p.style.right='12px';p.style.width=Math.round(Math.min(270,W*.3))+'px';p.style.bottom='auto';p.style.top='12px';rightPad=p.offsetWidth+20}
     else{p.style.top='auto';p.style.left='10px';p.style.right='10px';p.style.width='auto';p.style.bottom=Math.round(botPad)+'px';botPad+=p.offsetHeight+4}});
+  if(W>H*1.25)rightPad+=boardW;else topPad+=boardH;
   try{
     let g,post=SCENES[si].post,srcTex;
     if(tr){const k=clamp((now-tr.t0)/tr.dur);frameScene(tr.from.idx,tr.from.st,false,dt,false,rtA);g=frameScene(si,ST,true,dt,!camS[si],rtB);
