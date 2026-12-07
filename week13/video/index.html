@@ -68,15 +68,6 @@ body{background:var(--bg);color:var(--fg);font-family:var(--f-body);overflow:hid
 .lab.chip.red{background:var(--neg);color:#1A0604}
 .lab.chip{padding:5px 9px 4px;font:800 13px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;background:var(--lg);color:var(--lgd);box-shadow:none}
 
-/* label board: every tag in one solid panel beside or above the picture, never over it */
-#labboard{position:absolute;z-index:2;display:none;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:3px 6px;padding:6px 6px 7px;background:#050806;box-shadow:inset 0 0 0 1px var(--rim),0 6px 22px rgba(0,0,0,.5);pointer-events:none}
-#labboard .lab{position:static!important;transform:none!important;clip-path:none!important;display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:5px 9px 5px 10px;background:rgba(255,255,255,.05);box-shadow:inset 3px 0 0 var(--team,var(--lg));text-align:left;white-space:normal;font:600 15px/1.2 var(--f-read);color:var(--chalk)}
-#labboard .lab i{display:inline;font:700 14px/1.2 var(--f-read);letter-spacing:.03em;text-transform:none;color:#E6EEE9}
-#labboard .lab i{flex:1}#labboard .lab b{flex:none;text-align:right;display:inline;font:800 20px/1.1 var(--f-disp);color:var(--chalk)}
-#labboard .lab.pos b{color:var(--pos)}#labboard .lab.neg b{color:var(--neg)}#labboard .lab.gold i{color:var(--gold)}
-#labboard .lab.chip,#labboard .lab.tm,#labboard .lab.note{grid-column:1/-1}
-#labboard .lab.chip{white-space:normal;justify-content:flex-start;background:var(--lg);color:var(--lgd);box-shadow:none;margin:3px 0;font:800 12px/1.2 var(--f-read);letter-spacing:.06em;text-transform:uppercase}
-#labboard .lab.tm{background:rgba(255,255,255,.05);font:800 12.5px/1.2 var(--f-read);text-transform:none;letter-spacing:0}
 /* stinger: a turf-green bar and a chalk line sweep across between scenes */
 #sting{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
 #sting i{position:absolute;top:-25%;bottom:-25%;left:0;width:24vw;background:var(--lg);transform:translateX(-130vw) skewX(-14deg);will-change:transform}
@@ -309,10 +300,10 @@ body{background:var(--bg);color:var(--fg);font-family:var(--f-body);overflow:hid
 #eyebrow::before{display:none!important}
 #title,#screen[data-net="studio"] #title{background:none!important;box-shadow:none!important;padding:0!important;margin:0;color:#fff!important;font-size:clamp(28px,8vw,40px)!important;line-height:1!important;text-shadow:none!important}
 #screen[data-net="studio"] #eyebrow{color:#AFC0B5!important}
-.lab,.lab.chip,.lab.chip.red,.lab.tm{background:rgba(6,10,8,.84)!important;box-shadow:none!important;border-radius:8px;color:#fff!important;padding:5px 9px!important;letter-spacing:0}
-@media (min-width:640px){.lab{font-size:11.5px!important;padding:3px 7px 3px 9px!important}.lab b,.lab.s b{font-size:16px!important}.lab i{font-size:9.5px!important}.lab.chip,.lab.tm{font-size:11px!important}}
-@media (max-width:639px){.lab,.lab.chip,.lab.chip.red,.lab.tm{background:none!important;border-radius:0!important;padding:0!important;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.7)}}
-.lab i{color:#C9D4CD!important;letter-spacing:.04em;text-transform:none;font:600 11.5px/1.25 var(--f-read)!important}
+.lab,.lab.chip,.lab.chip.red,.lab.tm{background:none!important;box-shadow:none!important;border-radius:0;color:#fff!important;padding:0 0 0 8px!important;letter-spacing:0;text-shadow:0 0 1px #000,0 1px 2px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.85)}.lab.chip,.lab.chip.red{padding:0!important}
+@media (min-width:640px){.lab{font-size:11.5px!important}.lab b,.lab.s b{font-size:16px!important}.lab i{font-size:9.5px!important}.lab.chip,.lab.tm{font-size:11px!important}}
+@media (max-width:639px){.lab.chip,.lab.chip.red{font-size:12px!important}.lab{white-space:normal!important;max-width:calc(100% - 28px)}}
+.lab i{color:#EEF3F0!important;letter-spacing:.04em;text-transform:none;font:600 11.5px/1.25 var(--f-read)!important}
 .lab.chip{font:700 13px/1.1 var(--f-read)!important;text-transform:none}
 .lab.tm{font:700 12px/1.1 var(--f-read)!important;text-transform:none}
 .lab b{color:#fff}.lab.pos b{color:var(--pos)}.lab.neg b{color:var(--neg)}.lab.acc b,.lab.gold b,.lab.acc i,.lab.gold i{color:#fff!important}
@@ -386,6 +377,15 @@ body #ctl #ok.hit,body #ctl #ok:active{transform:translateY(2px);background:radi
 body #ctl .rocker #next,body #ctl .rocker #prev{background:none!important}
 body #ctl .rocker #next.hit,body #ctl .rocker #prev.hit{background:rgba(61,214,140,.3)!important}
 .w{padding-bottom:.2em!important;margin-bottom:-.2em!important}
+/* labels: small text beside its own piece, no plate; a dark outline keeps it legible on turf */
+.lab{background:none!important;box-shadow:none!important;padding:0 0 0 8px;font:600 11.5px/1.2 var(--f-read);letter-spacing:.01em;color:var(--chalk);
+  text-shadow:0 0 1px #000,0 1px 2px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.85)}
+.lab::before{content:'';position:absolute;left:0;top:2px;bottom:2px;width:3px;border-radius:2px;background:var(--team,transparent)}
+.lab b{font-size:16px;line-height:1.1}.lab.s b{font-size:14px}
+.lab i{font-size:9.5px;letter-spacing:.06em;color:#DCE6E0}
+.lab.chip,.lab.chip.red{padding:0;font:800 11px/1.2 var(--f-read);letter-spacing:.08em;color:var(--lg)}.lab.chip.red{color:var(--neg)}.lab.chip::before{display:none}
+.lab.tm{padding:0 0 0 8px;font:800 11px/1.2 var(--f-read);letter-spacing:.04em}
+@media (max-width:639px){.lab{font-size:11px;display:flex;align-items:baseline;gap:5px}.lab b{display:inline;font-size:13px}.lab.s b{font-size:13px}.lab i{display:inline;font-size:9px}}
 </style>
 
 <div id="room" aria-hidden="true"><i class="lamp"></i><i class="frame"></i><i class="couch"></i></div>
@@ -1843,16 +1843,27 @@ const LTC=new Map();function labTeam(h){if(LTC.has(h))return LTC.get(h);const u=
   for(const t of TM)if(u.includes(t.n.toUpperCase())){k=t.k;break}
   if(!k)for(const t of TM)if(new RegExp('(^|[^A-Z])('+t.s.toUpperCase()+'|'+t.k+')([^A-Z]|$)').test(u)){k=t.k;break}
   LTC.set(h,k);return k}
-const labBoard=(()=>{const b=document.createElement('div');b.id='labboard';labRoot.appendChild(b);return b})();
-function setLabels(list,cam,alpha){const seen=new Set(),R=[];let nVis=0;for(const L of list){let el=labs.get(L.id);if(!el){el=document.createElement('div');el.className='lab';labBoard.appendChild(el);labs.set(L.id,el)}seen.add(L.id);
+function setLabels(list,cam,alpha){const seen=new Set(),R=[];for(const L of list){let el=labs.get(L.id);if(!el){el=document.createElement('div');el.className='lab';labRoot.appendChild(el);labs.set(L.id,el)}seen.add(L.id);
     const cls='lab '+(L.cls||'');let ch=false;if(el._c!==cls){el.className=cls;el._c=cls;ch=true}if(el._h!==L.html){el.innerHTML=L.html;el._h=L.html;ch=true}
     if(ch||el._mw!==W){el._mw=W;el._w=el.offsetWidth;el._hh=el.offsetHeight}
-    const op=clamp(L.a*alpha);if(el._o!==op){el.style.opacity=Math.min(1,op*1.6).toFixed(3);el._o=op}
-    const on=op>.02;if(el._on!==on){el._on=on;el.style.display=on?'':'none'}if(on)nVis++;
-    const lk=L.k||labTeam(L.html);if(el._tk!==lk){el._tk=lk;el.style.setProperty('--team',lk?(lk==='RAI'?'#5B554D':TM[TI[lk]].c):'')}}
-  // one board: right of the picture on a wide screen, above it on a phone; the camera frames clear of it
-  if(!nVis){labBoard.style.display='none';boardW=boardH=0}
-  else{labBoard.style.display='grid';labBoard.style.left='10px';labBoard.style.right='10px';labBoard.style.width='auto';labBoard.style.top=Math.max(8,topPad0-4)+'px';boardW=0;boardH=labBoard.offsetHeight+6}
+    pv.copy(L.pos).project(cam);const x=(pv.x+1)/2*W,y=(1-pv.y)/2*H;const vis=pv.z<1&&L.a>.01;const op=vis?clamp(L.a*alpha):0;
+    const on=op>.02;if(el._on!==on){el._on=on;el.style.display=on?'':'none'}
+    if(el._o!==op){el.style.opacity=Math.min(1,op*1.6).toFixed(3);el._o=op}const lk=L.k||labTeam(L.html);if(el._tk!==lk){el._tk=lk;el.style.setProperty('--team',lk?(lk==='RAI'?'#5B554D':TM[TI[lk]].c):'')}
+    if(on&&!el._w){el._w=el.offsetWidth;el._hh=el.offsetHeight}
+    const w=el._w,h=el._hh,al=L.al||'c';let lx=al==='l'?x-w-8:al==='r'?x+8:x-w/2,ly=al==='c'?y-h-4:al==='b'?y+8:y-h/2;
+    R.push({el,x:lx,y:ly,w,h,vis:on})}
+  // keep every label on screen, inside the open area between the headline and the bottom card, and off each other
+  const M=8,y0=Math.max(M,topPad0-2),y1=H-botPad+4;
+  for(const r of R){r.x=clamp(r.x,M,Math.max(M,W-rightPad-M-r.w));if(y1-y0>r.h)r.y=clamp(r.y,y0,y1-r.h)}
+  boardH=0;
+  if(W<640){let xx=M+6,yy=y0+2,lh=0;for(const r of R)if(r.vis){if(xx>M+6&&xx+r.w>W-M-6){xx=M+6;yy+=lh+4;lh=0}r.x=xx;r.y=yy;xx+=r.w+14;lh=Math.max(lh,r.h)}if(lh)boardH=yy+lh-y0+8}
+  const V=W<640?[]:R.filter(r=>r.vis).sort((a,b)=>a.y-b.y);
+  for(let pass=0;pass<4;pass++){let moved=false;
+    for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++){const a=V[i],b=V[j];const ox=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),oy=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);
+      if(ox>-3&&oy>-3){moved=true;const need=oy+3;if(ox<need&&ox<40){const d=(ox+3)/2;if(a.x<b.x){a.x-=d;b.x+=d}else{a.x+=d;b.x-=d}}else{if(b.y+b.h+need<=y1||y1-y0<=b.h){b.y+=need}else{a.y-=need}}}}
+    for(const r of V){r.x=clamp(r.x,M,Math.max(M,W-rightPad-M-r.w));r.y=clamp(r.y,M,H-M-r.h)}
+    if(!moved)break}
+  for(const r of R)r.el.style.transform=`translate3d(${r.x.toFixed(1)}px,${r.y.toFixed(1)}px,0)`;
   for(const [id,el] of labs)if(!seen.has(id)&&el._o!==0){el.style.opacity=0;el._o=0;el._on=false;el.style.display='none'}}
 
 /* navigation */
