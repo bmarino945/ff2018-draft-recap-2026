@@ -69,11 +69,12 @@ body{background:var(--bg);color:var(--fg);font-family:var(--f-body);overflow:hid
 .lab.chip{padding:5px 9px 4px;font:800 13px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;background:var(--lg);color:var(--lgd);box-shadow:none}
 
 /* label board: every tag in one solid panel beside or above the picture, never over it */
-#labboard{position:absolute;z-index:2;display:none;flex-direction:column;gap:2px;padding:6px 6px 7px;background:#050806;box-shadow:inset 0 0 0 1px var(--rim),0 6px 22px rgba(0,0,0,.5);pointer-events:none}
+#labboard{position:absolute;z-index:2;display:none;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:3px 6px;padding:6px 6px 7px;background:#050806;box-shadow:inset 0 0 0 1px var(--rim),0 6px 22px rgba(0,0,0,.5);pointer-events:none}
 #labboard .lab{position:static!important;transform:none!important;clip-path:none!important;display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:5px 9px 5px 10px;background:rgba(255,255,255,.05);box-shadow:inset 3px 0 0 var(--team,var(--lg));text-align:left;white-space:normal;font:600 15px/1.2 var(--f-read);color:var(--chalk)}
 #labboard .lab i{display:inline;font:700 14px/1.2 var(--f-read);letter-spacing:.03em;text-transform:none;color:#E6EEE9}
 #labboard .lab i{flex:1}#labboard .lab b{flex:none;text-align:right;display:inline;font:800 20px/1.1 var(--f-disp);color:var(--chalk)}
 #labboard .lab.pos b{color:var(--pos)}#labboard .lab.neg b{color:var(--neg)}#labboard .lab.gold i{color:var(--gold)}
+#labboard .lab.chip,#labboard .lab.tm,#labboard .lab.note{grid-column:1/-1}
 #labboard .lab.chip{white-space:normal;justify-content:flex-start;background:var(--lg);color:var(--lgd);box-shadow:none;margin:3px 0;font:800 12px/1.2 var(--f-read);letter-spacing:.06em;text-transform:uppercase}
 #labboard .lab.tm{background:rgba(255,255,255,.05);font:800 12.5px/1.2 var(--f-read);text-transform:none;letter-spacing:0}
 /* stinger: a turf-green bar and a chalk line sweep across between scenes */
@@ -1623,14 +1624,11 @@ SCENES.push((()=>{
         tag('need',P3(0,.12,1.4),appear(a0,2.4),'Bois need beyond Lamb','35.5','gold'));
         L.push({id:'oth',pos:P3(0,.78,-1.5),al:'c',a:appear(a0,2.2),cls:'chip',html:'Other eight teams: final'})}
       else if(b===1||b===2){const two=b===2,W_=(k)=>WAIT[k];
-        if(!g.port)['BOI','BAK','SOY','IWB'].forEach((k,i)=>L.push(tag('in'+i,P3(X(i),1.3,0),appear(a1,T0(i)+.7,.3),SL_NAME[k],'IN','pos')));
-        if(!two)L.push(tag('inr',P3(X(4),1.3,0),appear(a1,T0(4)+.7,.3),'Railroaders','IN','pos'));
-        const Vv=two?B_:R_;L.push({id:'seed',pos:P3(X(0)+.2,1.75,0),al:'c',a:appear(two?a2:a1,two?2.2:3.2),cls:'chip',html:two?'Bois lock the No. 1 seed':'Bois keep No. 1 at '+f1(R_.BOI.seed1)});
+        const Vv=two?B_:R_;L.push({id:'seed',pos:P3(X(0)+.2,1.75,0),al:'c',a:appear(two?a2:a1,two?2.2:3.2),cls:'chip',html:two?'Four teams in. Two seats open.':'Five teams in. One seat left.'});
         CAND.forEach(([k,x,z],i)=>{const w=W_(k);L.push(tag('c'+k,P3(two?w[0]:x,two?.62:.85,two?w[1]:z),two?appear(a2,1.2+i*.12):appear(a1,2.6+i*.25),SL_NAME[k],fmtO(k,Vv[k].made),k==='BIT'&&!two?'':'pos'))});
         if(two){const w=W_('RAI');L.push(tag('cRAI',P3(w[0],.85,w[1]),appear(a2,1.1),'Railroaders',fmtO('RAI',B_.RAI.made),'neg'),tag('cRIP',P3(W_('RIP')[0],.7,W_('RIP')[1]),appear(a2,1.7),'RIP Dart',fmtO('RIP',B_.RIP.made),''));
           }
-        else{if(!g.port)L.push(tag('oRIP',P3(-2.55,.6,1.5),appear(a1,3.1),'RIP Dart','OUT','neg'))}
-        if(!g.port){const l3=a2<0?0:eio(clamp((a2-.5)/1.1));L.push(tag('oBRI',P3(lerp(-1.75,-2.6,l3),.6,lerp(1.5,2.1,l3)),appear(a1,3.1),'Brick','OUT','neg'))}}
+        }
       else{const chip=(id,x,txt)=>({id,pos:P3(x,2.35,0),al:'c',a:appear(a3,.6),cls:'chip',html:txt});
         GR.forEach(([k,m],i)=>{const hm=Math.max(bars[i].ha,bars[i].hb);const va=val(k,m,0),vb=val(k,m,1),f=m==='made'?fm:f1;
           if(i===0)L.push(chip('h1',GX(2),'Makes the playoffs: Railroaders win → Bois win'));if(i===5)L.push(chip('h2',GX(5),'No. 1 seed: Railroaders win → Bois win'));
@@ -1702,29 +1700,23 @@ SCENES.push((()=>{
   const f=v=>v>=99.5?'IN':v<.05?'OUT':v<1?'<1%':Math.round(v)+'%';
   const R_=k=>k==='RIP'?'<1%':f(TON.R[k].made),B_=k=>f(TON.B[k].made);
   const ROWS=[
-    [['chip','Last seat if the Railroaders win tonight: odds'],['SKA','Skaries',R_('SKA'),'pos'],['TOO','Toolman',R_('TOO'),'pos'],['BIT','BITM',R_('BIT'),''],['RIP','RIP Dart',R_('RIP'),'neg'],
-     ['chip','Skaries v Toolman Week 14 settles it. BITM and RIP Dart need that, and points.']],
-    [['chip','Skaries: '+R_('SKA')],['SKA','Beat Toolman','95%','pos'],['SKA','Lose to Toolman','OUT','neg'],
-     ['chip','A win is not enough only if BITM beats Brick and outscores the Skaries by 38.1 or more']],
-    [['chip','Toolman: '+R_('TOO')],['TOO','Beat Skaries','IN','pos'],['TOO','Lose to Skaries','OUT','neg'],
-     ['chip','A win is a clinch: 7 wins, and nobody else can reach 7']],
-    [['chip','BITM: '+R_('BIT')+', needs all three'],['BIT','Skaries beat Toolman','needed',''],['BIT','BITM beat Brick','needed',''],['BIT','BITM outscore Skaries by 38.1+','needed',''],
-     ['chip','With the first two, about 8%. Any miss is out']],
-    [['chip','RIP Dart: under 1%, needs all three'],['RIP','Skaries beat Toolman','needed',''],['RIP','Dart beat Railroaders','needed',''],['RIP','Dart outscore Skaries by 113.8+','needed',''],
-     ['chip','Out in practice. It only gets live if the Bois win tonight']],
-    [['chip','If the Bois win tonight, two seats open'],['RAI','Railroaders beat RIP Dart','IN','pos'],['RAI','Railroaders lose, Skaries beat Toolman','OUT','neg'],['RAI','Railroaders lose, Toolman beat Skaries','about 14%',''],
-     ['TOO','Toolman beat Skaries','IN','pos'],['BIT','BITM: Toolman and Dart win, BITM wins','99%','pos'],['RIP','RIP Dart: Toolman and Dart win, BITM loses','about 68%','pos']]];
+    [['chip','One seat left. Skaries v Toolman decides it.'],['SKA','Skaries',R_('SKA'),'pos'],['TOO','Toolman',R_('TOO'),'pos'],['BIT','BITM',R_('BIT'),''],['RIP','RIP Dart',R_('RIP'),'neg']],
+    [['chip','Skaries: '+R_('SKA')],['SKA','Beat Toolman','95%','pos'],['SKA','Lose to Toolman','OUT','neg'],['chip','A win is not a lock: BITM can still pass them on points']],
+    [['chip','Toolman: '+R_('TOO')],['TOO','Beat Skaries','IN','pos'],['TOO','Lose to Skaries','OUT','neg']],
+    [['chip','BITM needs all three'],['BIT','Skaries beat Toolman','needed',''],['BIT','BITM beat Brick','needed',''],['BIT','BITM outscore Skaries by 38+','needed','']],
+    [['chip','RIP Dart needs all three'],['RIP','Skaries beat Toolman','needed',''],['RIP','Dart beat Railroaders','needed',''],['RIP','Dart outscore Skaries by 114+','needed','']],
+    [['chip','If the Bois win tonight'],['RAI','Railroaders beat RIP Dart','IN','pos'],['RAI','Railroaders lose','14% at best','neg'],['TOO','Toolman beat Skaries','IN','pos']]];
   const sc={id:'needs',title:'What each team needs',tr:'wash',dark:true,post:POST_,
     notes:[
-      'One seat is left and four teams can still take it, counting Monday night as a Railroaders win: Skaries 53%, Toolman Allen 45%, BITM 2%, RIP Dart under 1%. The winner of Skaries against Toolman Allen takes it unless BITM interferes.',
-      'Skaries need to beat Toolman Allen. A win puts them in at 95%. The only way a win is not enough is if BITM beats Brick Johnson and outscores the Skaries by 38.1 points or more, which would give BITM the tiebreaker on total points.',
-      'Toolman Allen need to beat the Skaries. A win is a clinch, because they would have 7 wins and nobody else can reach 7. A loss ends it.',
-      'BITM need three things: the Skaries beat Toolman Allen, BITM beat Brick Johnson, and BITM outscore the Skaries by 38.1 points or more. With the first two it is about 8%. Miss any one and they are out.',
-      'RIP Dart need the Skaries to beat Toolman Allen, RIP Dart to beat the Railroaders and RIP Dart to outscore the Skaries by 113.8 points. That is out in practice.',
-      'If the Bois win tonight, two seats open. The Railroaders are in with a win over RIP Dart. If they lose, they are out when the Skaries beat Toolman Allen, and about 14% when Toolman Allen win. Toolman Allen win and are in. BITM are 99% if Toolman Allen and RIP Dart win and BITM win. RIP Dart are about 68% if Toolman Allen and RIP Dart win and BITM lose.'
+      'One seat is left and four teams can take it. Skaries and Toolman Allen play each other, and the winner is in.',
+      'Skaries beat Toolman Allen and they are in at 95%, not a lock: BITM can still pass them on total points. Lose and they are out.',
+      'Toolman Allen beat the Skaries and they are in. Lose and they are out.',
+      'BITM need three things: the Skaries beat Toolman Allen, BITM beat Brick Johnson, and BITM outscore the Skaries by 38 points.',
+      'RIP Dart need the same three, with 114 points. That is out in practice.',
+      'If the Bois win tonight, the Railroaders need to beat RIP Dart to be in. Toolman Allen beating the Skaries is still a clinch.'
     ],
     say(g){return [['One seat, four teams that can take it.','4','Skaries, Toolman, BITM and RIP Dart. Counting Monday night as a Railroaders win.','gold'],
-      ['Skaries: beat Toolman and they are in.','95%','Skaries’ odds with a win. A loss ends it.','pos'],
+      ['Skaries: beat Toolman and they are 95% in.','95%','Not a lock: BITM can still pass them on points. A loss ends it.','pos'],
       ['Toolman: beat the Skaries and it is a clinch.','100%','Toolman’s odds with a win. A loss ends it.','pos'],
       ['BITM needs three things.','8%','BITM’s odds with a win over Brick and a Skaries win, before the points.','gold'],
       ['RIP Dart needs a miracle.','<1%','RIP Dart’s playoff odds. It needs 113.8 more points than the Skaries.','neg'],
@@ -1859,11 +1851,8 @@ function setLabels(list,cam,alpha){const seen=new Set(),R=[];let nVis=0;for(cons
     const on=op>.02;if(el._on!==on){el._on=on;el.style.display=on?'':'none'}if(on)nVis++;
     const lk=L.k||labTeam(L.html);if(el._tk!==lk){el._tk=lk;el.style.setProperty('--team',lk?(lk==='RAI'?'#5B554D':TM[TI[lk]].c):'')}}
   // one board: right of the picture on a wide screen, above it on a phone; the camera frames clear of it
-  const side=W>H*1.25;
   if(!nVis){labBoard.style.display='none';boardW=boardH=0}
-  else{labBoard.style.display='flex';const y0=Math.max(8,topPad0-4);
-    if(side){labBoard.style.left='auto';labBoard.style.right='12px';labBoard.style.top=y0+'px';labBoard.style.width=Math.round(Math.min(340,Math.max(230,W*.3)))+'px';boardW=labBoard.offsetWidth+20;boardH=0}
-    else{labBoard.style.left='10px';labBoard.style.right='10px';labBoard.style.width='auto';labBoard.style.top=y0+'px';boardW=0;boardH=labBoard.offsetHeight+6}}
+  else{labBoard.style.display='grid';labBoard.style.left='10px';labBoard.style.right='10px';labBoard.style.width='auto';labBoard.style.top=Math.max(8,topPad0-4)+'px';boardW=0;boardH=labBoard.offsetHeight+6}
   for(const [id,el] of labs)if(!seen.has(id)&&el._o!==0){el.style.opacity=0;el._o=0;el._on=false;el.style.display='none'}}
 
 /* navigation */
@@ -1945,7 +1934,7 @@ function frame(ts){now=ts/1000;const dt=Math.min(.1,Math.max(0,now-last));last=n
     const side=W>H*1.25;p.classList.toggle('side',side);p.classList.toggle('short',!side&&H<520);
     if(side){p.style.left='auto';p.style.right='12px';p.style.width=Math.round(Math.min(270,W*.3))+'px';p.style.bottom='auto';p.style.top='12px';rightPad=p.offsetWidth+20}
     else{p.style.top='auto';p.style.left='10px';p.style.right='10px';p.style.width='auto';p.style.bottom=Math.round(botPad)+'px';botPad+=p.offsetHeight+4}});
-  if(W>H*1.25)rightPad+=boardW;else topPad+=boardH;
+  topPad+=boardH;
   try{
     let g,post=SCENES[si].post,srcTex;
     if(tr){const k=clamp((now-tr.t0)/tr.dur);frameScene(tr.from.idx,tr.from.st,false,dt,false,rtA);g=frameScene(si,ST,true,dt,!camS[si],rtB);
