@@ -386,6 +386,30 @@ body #ctl .rocker #next.hit,body #ctl .rocker #prev.hit{background:rgba(61,214,1
 .lab.chip,.lab.chip.red{padding:0;font:800 11px/1.2 var(--f-read);letter-spacing:.08em;color:var(--lg)}.lab.chip.red{color:var(--neg)}.lab.chip::before{display:none}
 .lab.tm{padding:0 0 0 8px;font:800 11px/1.2 var(--f-read);letter-spacing:.04em}
 @media (max-width:639px){.lab{font-size:11px;display:flex;align-items:baseline;gap:5px}.lab b{display:inline;font-size:13px}.lab.s b{font-size:13px}.lab i{display:inline;font-size:9px}}
+
+/* ---- crisp labels (Dec 7 polish): bright figures with a hard dark outline, a soft scrim behind the top of the picture ---- */
+:root{--posL:#9BFFC9;--negL:#FFA99E;--goldL:#FFE08A}
+.lab{color:#fff!important;font-weight:600!important;-webkit-font-smoothing:antialiased;
+  text-shadow:-1px -1px 0 #04100A,1px -1px 0 #04100A,-1px 1px 0 #04100A,1px 1px 0 #04100A,0 0 2px #04100A,0 2px 6px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.65)!important}
+.lab b{color:#fff!important;font-weight:700!important;letter-spacing:-.01em}
+.lab.pos b{color:var(--posL)!important}.lab.neg b{color:var(--negL)!important}.lab.gold b{color:var(--goldL)!important}
+.lab i{color:#F4F8F5!important;font-weight:600!important}
+.lab::before{width:4px;top:1px;bottom:1px;box-shadow:0 0 0 1px rgba(0,0,0,.55)}
+.lab.chip,.lab.chip.red{color:#fff!important;font-weight:700!important;letter-spacing:.01em}
+@media (min-width:640px){.lab{font-size:12.5px!important}.lab b,.lab.s b{font-size:18px!important}.lab i{font-size:12px!important}.lab.chip,.lab.chip.red,.lab.tm{font-size:13px!important}}
+@media (max-width:639px){.lab b,.lab.s b{font-size:14px!important}.lab i{font-size:11px!important}}
+#hud::before{content:'';position:absolute;left:0;right:0;top:0;height:30%;pointer-events:none;background:linear-gradient(180deg,rgba(3,8,5,.62),rgba(3,8,5,.3) 55%,rgba(3,8,5,0));z-index:0}
+#labs{z-index:1}
+
+#fork{position:absolute;z-index:7;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;pointer-events:auto;font:600 12px/1.15 var(--f-read);color:#fff;width:176px}
+#fork[hidden]{display:none}
+#fork span{font:700 11px/1.2 var(--f-read);letter-spacing:.08em;text-transform:uppercase;color:#FFE08A;text-shadow:0 1px 3px #000}
+#fork button{font:600 13px/1.15 var(--f-read);color:#fff;background:rgba(6,12,9,.82);border:0;border-radius:10px;min-height:40px;padding:0 12px;text-align:left;cursor:pointer;box-shadow:inset 3px 0 0 #E07B2E,inset 0 0 0 1px rgba(255,255,255,.18);transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .16s}
+#fork button[data-c=lose]{box-shadow:inset 3px 0 0 #C9658A,inset 0 0 0 1px rgba(255,255,255,.18)}
+#fork button:active{transform:scale(.97);transition-duration:.1s}
+#fork button[aria-pressed=true]{background:#F2F5F3;color:#0B140F}
+@media (hover:hover){#fork button[aria-pressed=false]:hover{background:rgba(40,70,54,.95);color:#fff}}
+@media (max-width:639px){#fork{left:12px;right:12px;top:auto;bottom:118px;transform:none;width:auto;flex-direction:row;align-items:stretch}#fork span{display:none}#fork button{flex:1;font-size:12px;min-height:38px}}
 </style>
 
 <div id="room" aria-hidden="true"><i class="lamp"></i><i class="frame"></i><i class="couch"></i></div>
@@ -613,7 +637,7 @@ try{const es=new T.Scene();const room=new T.Mesh(new T.BoxGeometry(20,10,20),new
 function dispLin(hex,e){const c=new T.Color(hex);const f=v=>invAces(Math.pow(v,2.2))/e;return [f(c.r),f(c.g),f(c.b)]}
 const PAL={
   L:{top:'#030605',mid:'#08120D',hor:'#13241A',gnd:'#0B1A10',key:'#EEF3FF',ki:2.0,hs:'#6C8A77',hg:'#163220',hi:.55,fog:[30,165],sun:'#DDE8FF',floor:'#A8BBAA'},
-  D:{top:'#030605',mid:'#08120D',hor:'#13241A',gnd:'#0B1A10',key:'#EEF3FF',ki:2.0,hs:'#6C8A77',hg:'#163220',hi:.55,fog:[30,165],sun:'#DDE8FF',floor:'#A8BBAA'}};
+  D:{top:'#030605',mid:'#08120D',hor:'#13241A',gnd:'#0B1A10',key:'#EEF3FF',ki:2.0,hs:'#6C8A77',hg:'#163220',hi:.55,fog:[30,165],sun:'#DDE8FF',floor:'#6E8270'}};
 /* turf: mowing stripes, blade noise and a chalk yard line on each tile edge */
 const turfC=(()=>{const c=cvs(512,512),x=c.getContext('2d');x.fillStyle='#2E6A35';x.fillRect(0,0,512,256);x.fillStyle='#24592C';x.fillRect(0,256,512,256);
   const id=x.getImageData(0,0,512,512),d=id.data;const r=rng(11);for(let i=0;i<d.length;i+=4){const v=(r()-.5)*22;d[i]+=v*.6;d[i+1]+=v;d[i+2]+=v*.5}x.putImageData(id,0,0);
@@ -1575,10 +1599,18 @@ SCENES.push((()=>{
   const GR=[['RAI','made'],['TOO','made'],['SKA','made'],['BIT','made'],['RIP','made'],['BOI','seed1'],['BAK','seed1']];
   const GX=i=>(i-3)*1.05+(i>=5?.4:0),HMAX=1.5,GW=.34;
   const val=(k,m,w)=>(w?B_:R_)[k][m];
-  const colG=std('#3DD68C',{r:.35,m:.15,em:'#3DD68C',ei:.16}),colO=std('#FFCB52',{r:.35,m:.15,em:'#FFCB52',ei:.16});
-  const barG=new T.BoxGeometry(GW,1,GW);barG.translate(0,.5,0);
-  const bars=GR.map(([k,m],i)=>{const a=new T.Mesh(barG,colG),b=new T.Mesh(barG,colO);a.position.set(GX(i)-.2,0,0);b.position.set(GX(i)+.2,0,0);a.castShadow=b.castShadow=true;gB.add(a,b);
-    const mc=mkMascot(k,.62,{base:false});mc.position.set(GX(i),0,.62);mc.rotation.y=-.2;gB.add(mc);return {k,m,a,b,mc,ha:Math.max(.02,val(k,m,0)/100*HMAX),hb:Math.max(.02,val(k,m,1)/100*HMAX)}});
+  const TGl=new T.MeshStandardMaterial({color:0xffffff,roughness:.05,metalness:0,transparent:true,opacity:.08,envMapIntensity:1.4,depthWrite:false,side:T.DoubleSide});
+  const TRg=new T.MeshBasicMaterial({color:new T.Color(2.1,1.75,.7),toneMapped:false}),TR_=.19,TB=.07;
+  const tLiq=new T.CylinderGeometry(TR_*.86,TR_*.86,1,32);tLiq.translate(0,.5,0);
+  const bars=GR.map(([k,m],i)=>{const c=TM[TI[k]].c;const x=GX(i);
+    const foot=new T.Mesh(new T.CylinderGeometry(TR_+.05,TR_+.08,TB,32),std('#1E2421',{r:.35,m:.6,env:1.2}));foot.position.set(x,TB/2,0);foot.castShadow=foot.receiveShadow=true;gB.add(foot);
+    const lm=std(c,{r:.3,env:.9,em:c,ei:.22});const liq=new T.Mesh(tLiq,lm);liq.position.set(x,TB,0);liq.castShadow=true;gB.add(liq);
+    const tube=new T.Mesh(new T.CylinderGeometry(TR_,TR_,HMAX,32,1,true),TGl);tube.position.set(x,TB+HMAX/2,0);tube.renderOrder=2;gB.add(tube);
+    const ring=new T.Mesh(new T.TorusGeometry(TR_+.012,.013,8,36),TRg);ring.rotation.x=Math.PI/2;ring.position.set(x,TB+HMAX,0);gB.add(ring);
+    const gh=new T.Mesh(new T.TorusGeometry(TR_*.92,.008,6,32),new T.MeshBasicMaterial({color:new T.Color(1.6,1.6,1.6),toneMapped:false,transparent:true,opacity:0}));gh.rotation.x=Math.PI/2;gh.position.set(x,TB,0);gB.add(gh);
+    const mc=mkMascot(k,.62,{base:false});mc.position.set(x,0,.55);mc.rotation.y=-.2;gB.add(mc);
+    return {k,m,liq,ring,gh,mc,va:val(k,m,0),vb:val(k,m,1),lv:0}});
+  const SW=2.6; // seconds into beat 3 when the tubes move from "Railroaders win" to "Bois win"
   const fm=v=>v>=99.5?'IN':v<=.05?'OUT':v<1?'<1%':Math.round(v)+'%',f1=v=>Math.round(v)+'%';
   const sc={id:'tonight',title:'Tonight',tr:'slam',dark:true,post:POST_,
     notes:[
@@ -1591,7 +1623,7 @@ SCENES.push((()=>{
       ['If the Railroaders win: five seats taken, one left.',TON.pr+'%','Chance of that, from ESPN’s projections for the three players left.','pos'],
       ['If the Bois win: two seats open, five teams chasing.',(100-TON.pr)+'%','Chance of that. Railroaders drop to 53%, Toolman rises to 65%.','neg'],
       ['Tonight swings four teams’ playoff odds.','−47','Railroaders’ odds if the Bois win. Toolman +20, BITM +19, RIP Dart +6.','neg']][g.bi]},
-    cue(b,d){if(b===0){sfx('whistle',d+.2)}else if(b===1){IN.forEach((_,i)=>sfx('step',d+T0(i)+.4))}else if(b===2){sfx('thud',d+.3,.6);sfx('riser',d)}else{sfx('pop',d+.8)}},
+    cue(b,d){if(b===0){sfx('whistle',d+.2)}else if(b===1){IN.forEach((_,i)=>sfx('step',d+T0(i)+.4))}else if(b===2){sfx('thud',d+.3,.6);sfx('riser',d)}else{sfx('pop',d+.8);sfx('riser',d+SW-.5)}},
     cam(g){const q=eio(clamp(g.age(g.bi)/5));
       if(g.port){if(g.bi===0)return {t:[0,.5,.1],w:3.9,h:3.3,yaw:lerp(.3,.06,q),pitch:.42,pw:1};if(g.bi===3)return {t:[0,.6,.2],w:7.7,h:4.4,yaw:lerp(.16,-.04,q),pitch:.55,pw:1};return {t:[0,.5,1.0],w:5.5,h:4.4,yaw:lerp(.3,.1,q),pitch:.5,pw:1}}
       if(g.bi===0)return {t:[0,.5,.1],w:5.6,h:2.8,yaw:lerp(.3,.06,q),pitch:.3,pw:1.05};
@@ -1618,7 +1650,9 @@ SCENES.push((()=>{
         const qo=eo(clamp((a1-2.8)/.8)),l3=a2<0?0:eio(clamp((a2-.5)/1.1));
         BRI.visible=qo>.01;BRI.position.set(lerp(-1.75,-2.6,l3),.02+.1*qo,lerp(1.5,2.1,l3));BRI.rotation.set(0,0,1.45*qo);mascotIdle(BRI,g.t,9);
         RIP.visible=qo>.01;const w=WAIT.RIP;RIP.position.set(lerp(-2.55,w[0],l3),lerp(.02+.1*qo,Math.abs(Math.sin(l3*Math.PI))*.35,l3),lerp(1.5,w[1],l3));RIP.rotation.set(0,0,1.45*qo*(1-l3));mascotIdle(RIP,g.t,8)}
-      if(b===3){bars.forEach((o,i)=>{const p=eo(clamp((a3-.4-i*.2)/1.0));o.a.scale.y=Math.max(.001,o.ha*p);o.b.scale.y=Math.max(.001,o.hb*clamp((a3-.9-i*.2)/1.0));o.mc.visible=p>.02;mascotIdle(o.mc,g.t,i)})}},
+      if(b===3){const mv=eio(clamp((a3-SW)/1.4));bars.forEach((o,i)=>{const p=eo(clamp((a3-.4-i*.12)/1.0));const v=lerp(o.va,o.vb,mv)/100;o.lv=v*p;
+        o.liq.scale.y=Math.max(.001,HMAX*.985*v*p);o.mc.visible=p>.02;mascotIdle(o.mc,g.t,i);o.ring.scale.setScalar(v>=.995?1+.06*Math.sin(g.t*6):1);
+        const sh=Math.abs(o.vb-o.va)>.5&&a3>SW;o.gh.visible=sh;if(sh){o.gh.position.y=TB+HMAX*o.va/100;o.gh.material.opacity=.6*appear(a3,SW,.4)}})}},
     labels(g){const a0=g.age(0),a1=g.bi>=1?g.age(1):-1,a2=g.bi>=2?g.age(2):-1,a3=g.bi>=3?g.age(3):-1,L=[],b=g.bi;
       if(b===0){L.push(tag('ra',P3(-.8,1.65,.2),appear(a0,1.1),'Railroaders · Lamb to play','82.9','pos'),tag('bo',P3(.8,1.65,.2),appear(a0,1.3),'Bois · two players to play','47.4',''),
         tag('need',P3(0,.12,1.4),appear(a0,2.4),'Bois need beyond Lamb','35.5','gold'));
@@ -1629,10 +1663,10 @@ SCENES.push((()=>{
         if(two){const w=W_('RAI');L.push(tag('cRAI',P3(w[0],.85,w[1]),appear(a2,1.1),'Railroaders',fmtO('RAI',B_.RAI.made),'neg'),tag('cRIP',P3(W_('RIP')[0],.7,W_('RIP')[1]),appear(a2,1.7),'RIP Dart',fmtO('RIP',B_.RIP.made),''));
           }
         }
-      else{const chip=(id,x,txt)=>({id,pos:P3(x,2.35,0),al:'c',a:appear(a3,.6),cls:'chip',html:txt});
-        GR.forEach(([k,m],i)=>{const hm=Math.max(bars[i].ha,bars[i].hb);const va=val(k,m,0),vb=val(k,m,1),f=m==='made'?fm:f1;
-          if(i===0)L.push(chip('h1',GX(2),'Makes the playoffs: Railroaders win → Bois win'));if(i===5)L.push(chip('h2',GX(5),'No. 1 seed: Railroaders win → Bois win'));
-          L.push(tag('g'+i,P3(GX(i),hm+.5,0),appear(a3,1.2+i*.2),SL_NAME[k],f(va)+' → '+f(vb),vb<va?'neg':vb>va?'pos':''))})}
+      else{const bw=a3>=SW,chip=(id,x,txt)=>({id:id+(bw?'b':'a'),pos:P3(x,HMAX+.75,0),al:'c',a:bw?appear(a3,SW,.3):appear(a3,.6)*(1-appear(a3,SW-.3,.3)),cls:'chip',html:txt});
+        L.push(chip('h1',GX(2),(bw?'If the Bois win':'If the Railroaders win')+': playoff odds'));L.push(chip('h2',GX(5.5),(bw?'If the Bois win':'If the Railroaders win')+': No. 1 seed'));
+        GR.forEach(([k,m],i)=>{const o=bars[i],f=m==='made'?fm:f1;const moved=Math.abs(o.vb-o.va)>.5;
+          L.push(tag('g'+i,P3(GX(i),TB+HMAX*Math.max(o.lv,.04)+.12,0),appear(a3,1.0+i*.12),SL_NAME[k],bw&&moved?f(o.va)+' → '+f(o.vb):f(bw?o.vb:o.va),bw?(o.vb<o.va-.5?'neg':o.vb>o.va+.5?'pos':''):''))})}
       return L}
   };
   sc.st=st;return sc})());
@@ -1686,29 +1720,90 @@ SCENES.push((()=>{
       return L}
   };
   sc.st=st;return sc})());
-/* ---------- What each team needs: odds and the exact results, one team a beat ---------- */
+/* ---------- Monday night math: two point towers, the players still to play stacked on as glass blocks ---------- */
+SCENES.push((()=>{
+  const st=stage({sh:6,keyDir:[-.5,.8,.5]});const s=st.s;
+  const fld=mkField(6.4,3.6,50);fld.position.y=.004;s.add(fld);
+  const MN={"cur": {"A": 82.92, "B": 47.4}, "left": {"A": [["CeeDee Lamb", 20.4]], "B": [["Jaxon Smith-Njigba", 24.87], ["Javonte Williams", 14.94]]}, "proj": {"A": 103.32, "B": 87.21}, "need": 35.52, "p_rail": 88.4}; // cur, left, proj, need, p_rail from tonight_w13.json
+  const U=.0155,XA=-.85,XB=.85,BW=.78;
+  const boxG=new T.BoxGeometry(BW,1,BW);boxG.translate(0,.5,0);const edG=new T.EdgesGeometry(boxG);
+  const solid=(hex,x)=>{const m=new T.Mesh(boxG,std(hex,{r:.4,m:.15,env:1,em:hex,ei:.12}));m.position.set(x,0,0);m.castShadow=m.receiveShadow=true;s.add(m);return m};
+  const ghost=(hex,x)=>{const g=new T.Group();g.position.set(x,0,0);
+    const m=new T.Mesh(boxG,new T.MeshStandardMaterial({color:col(hex),emissive:col(hex),emissiveIntensity:.5,roughness:.1,transparent:true,opacity:.32,depthWrite:false}));m.renderOrder=3;g.add(m);
+    const e=new T.LineSegments(edG,new T.LineBasicMaterial({color:new T.Color(1.6,1.6,1.6),toneMapped:false,transparent:true,opacity:.85}));g.add(e);s.add(g);return g};
+  const cA=TM[TI.RAI].c,cB=TM[TI.BOI].c;
+  const A0=solid('#5B554D',XA),B0=solid(cB,XB);
+  const AL=MN.left.A.map(()=>ghost('#B9B2A6',XA)),BL=MN.left.B.map(()=>ghost('#FF8A73',XB));
+  // the line the Bois have to clear: the Railroaders' total once Lamb plays to projection
+  const lineM=new T.MeshBasicMaterial({color:new T.Color(2.1,1.75,.7),toneMapped:false});const line=new T.Mesh(new T.BoxGeometry(2.9,.016,.016),lineM);line.position.set(0,0,BW/2+.02);s.add(line);
+  const mA=mkMascot('RAI',1.0,{}),mB=mkMascot('BOI',1.0,{});mA.position.set(XA,0,.95);mB.position.set(XB,0,.95);s.add(mA,mB);
+  const conf=confetti(s,180,61);
+  const sum=a=>a.reduce((t,p)=>t+p[1],0),f1=v=>v.toFixed(1);
+  const lA=sum(MN.left.A),lB=sum(MN.left.B),gap=MN.need+lA-lB; // what the Bois' two need beyond their projection
+  const sc={id:'mnf',title:'Monday night math',tr:'wash',dark:true,post:POST_,
+    notes:[
+      'Monday night, Railroaders against the Bois. The Railroaders have '+f1(MN.cur.A)+' points, the Bois '+f1(MN.cur.B)+'.',
+      'The Railroaders have one player left, CeeDee Lamb, projected for '+f1(lA)+'. That puts them at '+f1(MN.proj.A)+'.',
+      'The Bois have two left: Jaxon Smith-Njigba, projected '+f1(MN.left.B[0][1])+', and Javonte Williams, '+f1(MN.left.B[1][1])+'. That gets them to '+f1(MN.proj.B)+', '+f1(MN.proj.A-MN.proj.B)+' short. Their two need '+f1(MN.need+lA)+' if Lamb plays to his projection, '+f1(gap)+' more than projected.',
+      'The model gives the Railroaders '+Math.round(MN.p_rail)+'%. Win and they are in.'
+    ],
+    say(g){return [['Monday night: '+f1(MN.cur.A)+' to '+f1(MN.cur.B)+'.',f1(MN.cur.A-MN.cur.B),'Railroaders’ lead with three players left.','gold'],
+      ['Lamb is projected for '+f1(lA)+'.',f1(MN.proj.A),'Railroaders’ projected final.','pos'],
+      ['The Bois’ two need '+f1(gap)+' more than projected.',f1(MN.need+lA),'Points Smith-Njigba and Williams need if Lamb plays to projection.','neg'],
+      ['Railroaders win '+Math.round(MN.p_rail)+'% of the time.',Math.round(MN.p_rail)+'%','Chance the Railroaders win and clinch.','pos']][g.bi]},
+    cue(b,d){if(b===0){sfx('whistle',d+.2)}else if(b===3){sfx('pop',d+.5)}else{sfx('thud',d+.9,.5)}},
+    cam(g){const q=eio(clamp(g.age(g.bi)/5));
+      if(g.port)return {t:[0,.95,.2],w:3.6,h:4.4,yaw:lerp(.22,.08,q),pitch:.22,pw:1};
+      return {t:[0,.9,.2],w:5.4,h:2.7,yaw:lerp(.28,.1,q),pitch:.2,pw:1.05}},
+    theme(){themeStage(st,true,{hi:1.05,ki:1.1})},
+    update(g){const a0=g.age(0),a1=g.bi>=1?g.age(1):-1,a2=g.bi>=2?g.age(2):-1,a3=g.bi>=3?g.age(3):-1;
+      const r0=eo(clamp((a0-.3)/1.2));A0.scale.y=Math.max(.001,MN.cur.A*U*r0);B0.scale.y=Math.max(.001,MN.cur.B*U*eo(clamp((a0-.5)/1.2)));
+      let yA=MN.cur.A*U;AL.forEach((o,i)=>{const p=a1<0?0:eo(clamp((a1-.5-i*.4)/.8));const h=MN.left.A[i][1]*U;o.visible=p>.01;o.position.y=yA+(1-p)*.8;o.scale.set(1,Math.max(.001,h),1);o.children[0].material.opacity=.32*p;o.children[1].material.opacity=.85*p;yA+=h});
+      let yB=MN.cur.B*U;BL.forEach((o,i)=>{const p=a2<0?0:eo(clamp((a2-.4-i*.5)/.8));const h=MN.left.B[i][1]*U;o.visible=p>.01;o.position.y=yB+(1-p)*.8;o.scale.set(1,Math.max(.001,h),1);o.children[0].material.opacity=.32*p;o.children[1].material.opacity=.85*p;yB+=h});
+      line.visible=g.bi>=2;line.position.y=MN.proj.A*U;line.scale.x=g.bi>=2?Math.max(.001,eo(clamp((a2-1.6)/.6))):0;
+      mascotIdle(mA,g.t,0);mascotIdle(mB,g.t,1);mA.position.y=g.bi===3?Math.abs(Math.sin(a3*4))*.12*Math.exp(-a3*.4):0;
+      conf(g.bi===3?a3-.4:-1,XA,1.6,0,1.4)},
+    labels(g){const L=[],a=g.age(g.bi),b=g.bi;
+      const aA=appear(g.age(0),1.3),aB=appear(g.age(0),1.5);
+      L.push(tag('ma',P3(XA-BW/2,MN.cur.A*U*.5,0),aA,'Railroaders now',f1(MN.cur.A),'','l'),tag('mb',P3(XB+BW/2,MN.cur.B*U*.5,0),aB,'Bois now',f1(MN.cur.B),'','r'));
+      if(b>=1){let y=MN.cur.A*U;MN.left.A.forEach((p,i)=>{L.push(tag('la'+i,P3(XA-BW/2,y+p[1]*U*.5,0),appear(g.age(1),1.2),p[0]+', projected',f1(p[1]),'gold','l'));y+=p[1]*U})}
+      if(b>=2){let y=MN.cur.B*U;MN.left.B.forEach((p,i)=>{L.push(tag('lb'+i,P3(XB+BW/2,y+p[1]*U*.5,0),appear(g.age(2),1+i*.5),p[0]+', projected',f1(p[1]),'gold','r'));y+=p[1]*U});
+        L.push(tag('ln',P3(0,MN.proj.A*U+.1,BW/2),appear(g.age(2),2.2),'Bois need to clear',f1(MN.proj.A)+' if Lamb hits','gold','c'))}
+      if(b===3)L.push(tag('w',P3(XA,MN.proj.A*U+.18,0),appear(a,.6),'Railroaders win',Math.round(MN.p_rail)+'%','pos','c'));
+      return L}
+  };
+  sc.st=st;return sc})());
+/* ---------- What each team needs: one glass tube per team, filled to its playoff odds; full = in ---------- */
 SCENES.push((()=>{
   const st=stage({sh:8,keyDir:[-.5,.8,.5]});const s=st.s;
-  const TS=['SKA','TOO','BIT','RIP','RAI'],X=i=>(i-2)*1.5,HM=1.15;
+  const TS=['SKA','TOO','BIT','RIP','RAI'],X=i=>(i-2)*1.45,HM=1.3,TR=.2,Z=-.25,BASE=.08;
   const fld=mkField(8.6,3.8,50);fld.position.y=.004;s.add(fld);
-  const colG=std('#3DD68C',{r:.35,m:.15,em:'#3DD68C',ei:.16}),colO=std('#FFCB52',{r:.35,m:.15,em:'#FFCB52',ei:.16});
-  const barG=new T.BoxGeometry(.3,1,.3);barG.translate(0,.5,0);
-  const it=TS.map((k,i)=>{const ped=new T.Mesh(new T.CylinderGeometry(.42,.46,.2,40),std('#14211B',{r:.3,m:.5,env:1.2}));ped.position.set(X(i),.1,.55);ped.castShadow=ped.receiveShadow=true;s.add(ped);
-    const mc=mkMascot(k,1.15,{base:false});s.add(mc);
-    const a=new T.Mesh(barG,colG),b=new T.Mesh(barG,colO);a.position.set(X(i)-.2,0,-.45);b.position.set(X(i)+.2,0,-.45);a.castShadow=b.castShadow=true;s.add(a,b);
-    return {k,mc,a,b,ha:Math.max(.02,TON.R[k].made/100*HM),hb:Math.max(.02,TON.B[k].made/100*HM)}});
+  const glass=new T.MeshStandardMaterial({color:0xffffff,roughness:.05,metalness:0,transparent:true,opacity:.08,envMapIntensity:1.4,depthWrite:false,side:T.DoubleSide});
+  const ringM=new T.MeshBasicMaterial({color:new T.Color(2.1,1.75,.7),toneMapped:false});
+  const ghostM=new T.MeshBasicMaterial({color:new T.Color(1.6,1.6,1.6),toneMapped:false,transparent:true,opacity:.0});
+  const liqG=new T.CylinderGeometry(TR*.86,TR*.86,1,36);liqG.translate(0,.5,0);
+  const it=TS.map((k,i)=>{const t=TM[TI[k]];
+    const ped=new T.Mesh(new T.CylinderGeometry(.36,.4,.16,40),std('#14211B',{r:.3,m:.5,env:1.2}));ped.position.set(X(i),.08,.6);ped.castShadow=ped.receiveShadow=true;s.add(ped);
+    const mc=mkMascot(k,1.05,{base:false});s.add(mc);
+    const foot=new T.Mesh(new T.CylinderGeometry(TR+.06,TR+.09,BASE,36),std('#1E2421',{r:.35,m:.6,env:1.2}));foot.position.set(X(i),BASE/2,Z);foot.castShadow=foot.receiveShadow=true;s.add(foot);
+    const lm=std(t.c,{r:.3,env:.9,em:t.c,ei:.22});lm.transparent=true;lm.opacity=1;
+    const liq=new T.Mesh(liqG,lm);liq.position.set(X(i),BASE,Z);liq.castShadow=true;s.add(liq);
+    const tube=new T.Mesh(new T.CylinderGeometry(TR,TR,HM,36,1,true),glass);tube.position.set(X(i),BASE+HM/2,Z);tube.renderOrder=2;s.add(tube);
+    const ring=new T.Mesh(new T.TorusGeometry(TR+.012,.014,8,40),ringM);ring.rotation.x=Math.PI/2;ring.position.set(X(i),BASE+HM,Z);s.add(ring);
+    const gh=new T.Mesh(new T.TorusGeometry(TR*.9,.008,6,36),ghostM.clone());gh.rotation.x=Math.PI/2;gh.position.set(X(i),BASE,Z);s.add(gh);
+    return {k,t,mc,liq,lm,ring,gh,ped,foot,tube,lv:0}});
+  const conf=confetti(s,160,31);
+  const R=k=>TON.R[k].made,B=k=>TON.B[k].made;
   const f=v=>v>=99.5?'IN':v<.05?'OUT':v<1?'<1%':Math.round(v)+'%';
-  const R_=k=>k==='RIP'?'<1%':f(TON.R[k].made),B_=k=>f(TON.B[k].made);
-  const ROWS=[
-    [['chip','One seat left. Skaries v Toolman decides it.'],['SKA','Skaries',R_('SKA'),'pos'],['TOO','Toolman',R_('TOO'),'pos'],['BIT','BITM',R_('BIT'),''],['RIP','RIP Dart',R_('RIP'),'neg']],
-    [['chip','Skaries: '+R_('SKA')],['SKA','Beat Toolman','95%','pos'],['SKA','Lose to Toolman','OUT','neg'],['chip','A win is not a lock: BITM can still pass them on points']],
-    [['chip','Toolman: '+R_('TOO')],['TOO','Beat Skaries','IN','pos'],['TOO','Lose to Skaries','OUT','neg']],
-    [['chip','BITM needs all three'],['BIT','Skaries beat Toolman','needed',''],['BIT','BITM beat Brick','needed',''],['BIT','BITM outscore Skaries by 38+','needed','']],
-    [['chip','RIP Dart needs all three'],['RIP','Skaries beat Toolman','needed',''],['RIP','Dart beat Railroaders','needed',''],['RIP','Dart outscore Skaries by 114+','needed','']],
-    [['chip','If the Bois win tonight'],['RAI','Railroaders beat RIP Dart','IN','pos'],['RAI','Railroaders lose','14% at best','neg'],['TOO','Toolman beat Skaries','IN','pos']]];
+  const nm=k=>TM[TI[k]].s;
+  // per beat: the level each tube fills to, the team in focus (-1 = all), and what the tube shows
+  const WIN={SKA:95,TOO:100,BIT:8,RIP:.5};
+  const lvl=(bi,k,a)=>{if(bi===5)return k==='RAI'?B(k):lerp(R(k),B(k),eio(clamp((a-.6)/1.4)));
+    if(k==='RAI')return 0;const foc=TS[bi-1];if(bi>=1&&bi<=4&&k===foc)return lerp(R(k),WIN[k],eio(clamp((a-.9)/1.6)));return R(k)};
+  const shown=(bi,k)=>bi===5||k!=='RAI';
   const sc={id:'needs',title:'What each team needs',tr:'wash',dark:true,post:POST_,
     notes:[
-      'One seat is left and four teams can take it. Skaries and Toolman Allen play each other, and the winner is in.',
+      'One seat is left and four teams can take it. Each tube is a team’s playoff odds; a full tube is a clinch. Skaries and Toolman Allen play each other, and the winner is in.',
       'Skaries beat Toolman Allen and they are in at 95%, not a lock: BITM can still pass them on total points. Lose and they are out.',
       'Toolman Allen beat the Skaries and they are in. Lose and they are out.',
       'BITM need three things: the Skaries beat Toolman Allen, BITM beat Brick Johnson, and BITM outscore the Skaries by 38 points.',
@@ -1721,26 +1816,184 @@ SCENES.push((()=>{
       ['BITM needs three things.','8%','BITM’s odds with a win over Brick and a Skaries win, before the points.','gold'],
       ['RIP Dart needs a miracle.','<1%','RIP Dart’s playoff odds. It needs 113.8 more points than the Skaries.','neg'],
       ['If the Bois win tonight, the list changes.','53%','Railroaders’ odds in that case. Toolman 65%, BITM 21%, RIP Dart 6%.','neg']][g.bi]},
-    cue(b,d){if(b===0){sfx('whistle',d+.2)}else{sfx('pop',d+.4)}},
-    cam(g){const q=eio(clamp(g.age(g.bi)/5));const i=g.bi===0?2:g.bi===5?4:g.bi-1;
-      if(g.port)return g.bi===0?{t:[0,.8,0],w:7.8,h:4,yaw:.1,pitch:.45,pw:1}:{t:[X(i),.8,.1],w:3.3,h:3.8,yaw:lerp(.25,.05,q),pitch:.36,pw:1};
-      return g.bi===0?{t:[0,.78,0],w:7.8,h:3.2,yaw:lerp(.25,.05,q),pitch:.34,pw:1.05}:{t:[X(i),.8,.1],w:3.9,h:2.8,yaw:lerp(.3,.06,q),pitch:.3,pw:1.05}},
+    cue(b,d){if(b===0){sfx('whistle',d+.2)}else{sfx('pop',d+1.2)}},
+    cam(g){const q=eio(clamp(g.age(g.bi)/5));const i=g.bi===0?1.5:g.bi===5?2:g.bi-1;
+      if(g.port)return g.bi===0||g.bi===5?{t:[X(i),.85,0],w:g.bi===5?7.6:6.4,h:4.2,yaw:lerp(.12,.04,q),pitch:.34,pw:1}:{t:[X(i),.85,.1],w:3.0,h:3.9,yaw:lerp(.25,.05,q),pitch:.3,pw:1};
+      return g.bi===0||g.bi===5?{t:[X(i),.82,0],w:g.bi===5?8:6.6,h:3.1,yaw:lerp(.2,.05,q),pitch:.3,pw:1.05}:{t:[X(i)+.35,.85,.1],w:3.9,h:2.8,yaw:lerp(.28,.06,q),pitch:.27,pw:1.05}},
     theme(){themeStage(st,true,{hi:1.05,ki:1.1})},
-    update(g){const a=g.age(g.bi),foc=g.bi===0?-1:g.bi===5?4:g.bi-1;
-      it.forEach((o,i)=>{const p=eo(clamp((g.age(0)-.3-i*.2)/1));const on=i===foc;const sc_=on?1.45:foc<0?1.15:.85;
-        o.mc.position.set(X(i),.2+(on?Math.abs(Math.sin(a*3))*.06*Math.exp(-a*.5):0),.55);o.mc.scale.setScalar(Math.max(.001,sc_*p));o.mc.rotation.set(0,on?0:.15,0);mascotIdle(o.mc,g.t,i);
-        o.a.scale.y=Math.max(.001,o.ha*p);o.b.scale.y=Math.max(.001,o.hb*clamp((g.age(0)-.8-i*.2)/1))})},
-    labels(g){const L=[],a=g.age(g.bi);ROWS[g.bi].forEach((r,n)=>{const id='n'+g.bi+'_'+n,q=appear(a,.5+n*.12,.3);
-        if(r[0]==='chip')L.push({id,pos:P3(0,2.4,0),al:'c',a:q,cls:'chip',html:r[1]});
-        else{const o=tag(id,P3(0,2.2,0),q,r[1],r[2],r[3]||'');o.k=r[0];L.push(o)}});
+    update(g){const a=g.age(g.bi),a0=g.age(0),foc=g.bi>=1&&g.bi<=4?g.bi-1:-1;
+      it.forEach((o,i)=>{const p=eo(clamp((a0-.3-i*.15)/1));const vis=shown(g.bi,o.k);const on=i===foc;const dim=foc>=0&&!on;
+        const sc_=vis?(on?1.2:dim?.8:1)*p:.001;
+        o.mc.position.set(X(i),.16+(on?Math.abs(Math.sin(a*3))*.05*Math.exp(-a*.5):0),.6);o.mc.scale.setScalar(Math.max(.001,sc_));o.mc.rotation.set(0,on?0:.12,0);mascotIdle(o.mc,g.t,i);
+        const fill=clamp((g.bi===5&&o.k==='RAI'?eio(clamp((a-.6)/1.4)):1)*lvl(g.bi,o.k,a)/100)*p;o.lv=fill;
+        o.liq.scale.y=Math.max(.001,HM*.985*fill);o.liq.visible=vis;
+        o.lm.emissiveIntensity=dim?.06:.22;o.lm.opacity=dim?.4:1;
+        const full=fill>=.995;o.ring.material=ringM;o.ring.scale.setScalar(full?1+.06*Math.sin(g.t*6):1);
+        o.ring.visible=o.ped.visible=o.foot.visible=o.tube.visible=vis;
+        // the ghost ring marks where the tube stood before the condition, while it moves
+        const moving=(on||g.bi===5)&&o.k!=='RAI';o.gh.visible=vis&&moving;if(moving){o.gh.position.y=BASE+HM*R(o.k)/100;o.gh.material.opacity=.55*appear(a,.9,.4)}});
+      conf(g.bi===2?a-2.2:-1,X(1),BASE+HM,Z,1.2)},
+    labels(g){const L=[],a=g.age(g.bi),foc=g.bi>=1&&g.bi<=4?g.bi-1:-1;
+      if(g.bi===0)L.push({id:'nk',pos:P3(X(1.5),BASE+HM+.62,Z),al:'c',a:appear(a,1.6,.4),cls:'chip',html:'Each tube is a team’s playoff odds. Full tube = clinched.'});
+      it.forEach((o,i)=>{if(!shown(g.bi,o.k))return;if(foc>=0&&i!==foc)return;
+        const id='nt'+i,top=P3(X(i),BASE+HM*Math.max(o.lv,.04)+.14,Z);
+        if(g.bi===0)L.push(tag(id,top,appear(a,.8+i*.15,.3),nm(o.k),o.k==='RIP'?'<1%':f(R(o.k)),R(o.k)>=40?'pos':R(o.k)<1?'neg':'',null));
+        else if(g.bi===5){const r=R(o.k),b=B(o.k);L.push(tag(id,top,appear(a,.9+i*.12,.3),nm(o.k),o.k==='RAI'?f(b):(o.k==='RIP'?'<1%':f(r))+' → '+f(b),b>r+.5?'pos':b<r-.5?'neg':'',null))}
+        else{L.push(tag(id,top,appear(a,2.3,.3),i===0?'Beat Toolman':i===1?'Beat Skaries':'Everything breaks right',o.k==='RIP'?'<1%':f(WIN[o.k]),WIN[o.k]>=50?'pos':'',null))}
+        if(o.k===TS[foc]&&foc<=1)L.push(tag(id+'l',P3(X(i)-.45,.2,.6),appear(a,2.8,.3),'Lose to '+(i===0?'Toolman':'Skaries'),'OUT','neg','l'))});
+      if(foc===2||foc===3){const rows=foc===2?['Skaries beat Toolman','BITM beat Brick','BITM outscore Skaries by 38+']:['Skaries beat Toolman','Dart beat Railroaders','Dart outscore Skaries by 114+'];
+        rows.forEach((r,n)=>L.push({id:'nc'+foc+n,pos:P3(X(foc)+.34,BASE+HM*.78-n*.3,Z),al:'r',a:appear(a,.7+n*.35,.3),cls:'s',k:TS[foc],html:'<i>Needs '+(n+1)+' of 3</i><b>'+r+'</b>'}))}
+      if(g.bi===5)L.push({id:'nb',pos:P3(X(2),BASE+HM+.62,Z),al:'c',a:appear(a,2.4,.4),cls:'chip',html:'Railroaders beat RIP Dart and they are in. Toolman beat Skaries: still in.'});
       return L}
   };
   sc.st=st;return sc})());
+/* ---------- Toolman's roller coaster: playoff odds week by week, the "too easy" post, the drop, and the Week 14 fork ---------- */
+SCENES.push((()=>{
+  const st=stage({sh:9,keyDir:[-.45,.8,.5]});const s=st.s;
+  const CO={"odds": [68, 83, 94, 89, 95, 99, 96, 98, 99, 97, 95, 92, 83, 44.66], "res": ["W", "W", "L", "W", "W", "L", "W", "W", "L", "L", "L", "L", "L"], "sc": [[153.46, 120.4], [160.32, 98.26], [108.76, 112.08], [114.72, 106.94], [162.4, 140.82], [79.8, 102.54], [100.32, 70.3], [148.06, 107.86], [97.14, 136.06], [96.74, 102.9], [105.66, 123.9], [98.44, 127.24], [105.34, 119.06]], "qb": [260.4, 254.48], "trades": 0, "adds": 6, "p14": 44}; // odds (pre..W13), results, facts: from odds_history, espn_thru_w13, transactions_thru_w13
+  const OD=CO.odds,XW=w=>-4.0+w*.56,YO=o=>.3+o/100*2.5;
+  const fld=mkField(11.5,4.2,50);fld.position.set(.6,.004,0);s.add(fld);
+  /* ---- the track: station, lift hill, a point a week; then the fork ---- */
+  const V=(x,y,z=0)=>new T.Vector3(x,y,z);
+  const mainP=[V(-5.1,.3),V(-4.6,.3),V(-4.3,.9)];OD.forEach((o,w)=>mainP.push(V(XW(w),YO(o))));
+  const main=new T.CatmullRomCurve3(mainP,false,'catmullrom',.5);
+  const P13=V(XW(13),YO(OD[13]));
+  const winC=new T.CatmullRomCurve3([P13,V(3.75,YO(55),-.18),V(4.25,YO(85),-.48),V(4.75,YO(104),-.62),V(5.35,YO(106),-.62),V(5.9,YO(106),-.62)],false,'catmullrom',.5);
+  const loseC=new T.CatmullRomCurve3([P13,V(3.75,1.0,.18),V(4.2,.7,.48),V(4.6,.62,.6)],false,'catmullrom',.5);
+  const railM=std('#E9EEF0',{r:.25,m:.85,env:1.4}),tieM=std('#2A2420',{r:.6,m:.2}),supM=std('#C9692A',{r:.45,m:.45,env:1,em:'#E07B2E',ei:.05});
+  const bulbs=[];
+  function build(curve,len,col_){const N=Math.max(40,Math.round(len*60));const pts=curve.getSpacedPoints(N);
+    [-.11,.11].forEach(dz=>{const c=new T.CatmullRomCurve3(pts.map((p,i)=>{const t=curve.getTangentAt(i/N);const side=V(-t.z,0,t.x).normalize();return p.clone().addScaledVector(side,dz)}));
+      const m=new T.Mesh(new T.TubeGeometry(c,N*2,.022,8,false),railM);m.castShadow=true;s.add(m)});
+    const sp=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>p.clone().add(V(0,-.07,0)))),N*2,.03,8,false),supM);sp.castShadow=true;s.add(sp);
+    for(let i=0;i<=N;i+=2){const u=i/N,p=curve.getPointAt(u),t=curve.getTangentAt(u);const tie=new T.Mesh(new T.BoxGeometry(.05,.022,.3),tieM);tie.position.copy(p).add(V(0,-.03,0));tie.lookAt(p.clone().add(V(-t.z,0,t.x)));tie.castShadow=true;s.add(tie)}
+    for(let i=0;i<=N;i+=3){const u=i/N,p=curve.getPointAt(u),t=curve.getTangentAt(u);const side=V(-t.z,0,t.x).normalize();bulbs.push([p.clone().addScaledVector(side,.15).add(V(0,.01,0)),u,col_||0])}}
+  build(main,main.getLength(),0);build(winC,winC.getLength(),1);build(loseC,loseC.getLength(),2);
+  // supports: one under each week, with a pennant for that week's result
+  const legG=new T.CylinderGeometry(.025,.035,1,10);legG.translate(0,.5,0);
+  const winF=std('#9BE7BE',{r:.5,em:'#3DD68C',ei:.25}),lossF=std('#FF8A7A',{r:.5,em:'#FF6B5B',ei:.25});
+  for(let w=0;w<=13;w++){const x=XW(w),y=YO(OD[w])-.08;const leg=new T.Mesh(legG,supM);leg.position.set(x,0,0);leg.scale.y=y;leg.castShadow=true;s.add(leg);
+    if(w>=1){const r=CO.res[w-1];const f=new T.Mesh(new T.BoxGeometry(.16,.1,.008),r==='W'?winF:lossF);f.position.set(x+.09,.42,.0);f.castShadow=true;s.add(f)}
+    const ct=canvTex(128,64);ct.x.fillStyle='rgba(0,0,0,0)';ct.x.clearRect(0,0,128,64);ct.x.fillStyle='rgba(242,241,236,.9)';ct.x.font='600 44px '+FD;ct.x.textAlign='center';ct.x.textBaseline='middle';ct.x.fillText(w===0?'PRE':'W'+w,64,34);ct.up();
+    const dec=new T.Mesh(new T.PlaneGeometry(.34,.17),new T.MeshBasicMaterial({map:ct.t,transparent:true,depthWrite:false}));dec.rotation.x=-Math.PI/2;dec.position.set(x,.016,.52);s.add(dec)}
+  // carnival bulbs along the rails
+  const bm=inst(new T.SphereGeometry(.018,8,6),new T.MeshBasicMaterial({toneMapped:false}),bulbs.length,false);s.add(bm);
+  const bc=[col('#FFD98A'),col('#9BFFC9'),col('#FF8A7A')];bulbs.forEach((b,i)=>{bm.setColorAt(i,bc[b[2]].clone().multiplyScalar(2.2));setI(bm,i,b[0].x,b[0].y,b[0].z,1,1,1,0,0,0)});bm.instanceColor.needsUpdate=true;done(bm);
+  // the playoff gate at the top of the win branch
+  const gold=std('#F2C230',{r:.3,m:.8,env:1.4,em:'#F2C230',ei:.12});const gate=new T.Group();gate.position.set(5.7,YO(106)-.07,-.62);s.add(gate);
+  [-.32,.32].forEach(z=>{const p=new T.Mesh(new T.CylinderGeometry(.03,.03,.75,12),gold);p.position.set(0,.3,z);p.castShadow=true;gate.add(p)});
+  const sg=canvTex(512,128);sg.x.fillStyle='#12123F';sg.x.fillRect(0,0,512,128);sg.x.strokeStyle='#F2C230';sg.x.lineWidth=10;sg.x.strokeRect(5,5,502,118);sg.x.fillStyle='#FFE08A';sg.x.font='700 76px '+FD;sg.x.textAlign='center';sg.x.textBaseline='middle';sg.x.fillText('PLAYOFFS',256,68);sg.up();
+  const sign=new T.Mesh(new T.BoxGeometry(.03,.2,.8),[gold,gold,gold,gold,new T.MeshBasicMaterial({map:sg.t,toneMapped:false}),gold]);sign.rotation.y=-Math.PI/2;sign.position.set(0,.72,0);gate.add(sign);
+  const gGlow=new T.PointLight(0xffd27a,0,3,2);gGlow.position.set(5.5,YO(106)+.5,-.62);s.add(gGlow);
+  // the broken end of the lose branch, and the wreck
+  const brk=new T.Mesh(new T.BoxGeometry(.05,.18,.34),std('#D8352A',{r:.5,em:'#D8352A',ei:.4}));const LE=loseC.getPointAt(1);brk.position.copy(LE).add(V(.04,.02,0));s.add(brk);
+  const deb=[...Array(9)].map((_,i)=>{const m=new T.Mesh(new T.BoxGeometry(.06+.03*(i%3),.04,.05),i%2?std('#E07B2E',{r:.5}):tieM);m.castShadow=true;s.add(m);return m});
+  /* ---- the cart and Toolman ---- */
+  const cart=new T.Group();s.add(cart);
+  const body=new T.Mesh(rbox(.26,.14,.42,.05),std('#E07B2E',{r:.35,m:.4,env:1.2}));body.position.y=.1;body.castShadow=true;cart.add(body);
+  const nose=new T.Mesh(rbox(.24,.1,.08,.03),std('#F2C230',{r:.3,m:.8,env:1.4}));nose.position.set(0,.11,.23);cart.add(nose);
+  [[-.13,.14],[.13,.14],[-.13,-.14],[.13,-.14]].forEach(([x,z])=>{const w=new T.Mesh(new T.CylinderGeometry(.04,.04,.03,14),std('#1B1B1B',{r:.4,m:.6}));w.rotation.z=Math.PI/2;w.position.set(x,.03,z);cart.add(w)});
+  const mc=mkMascot('TOO',.78,{base:false});mc.position.set(0,.13,-.02);cart.add(mc);
+  // the crown he wore while it was too easy
+  const crown=new T.Group();const cb=new T.Mesh(new T.CylinderGeometry(.075,.08,.05,16,1,true),gold);crown.add(cb);
+  for(let k=0;k<5;k++){const a=k/5*TAU;const sp=new T.Mesh(new T.ConeGeometry(.018,.06,6),gold);sp.position.set(Math.cos(a)*.075,.05,Math.sin(a)*.075);crown.add(sp)}
+  s.add(crown);
+  // the injury cross that floats up over Week 10, and the two quarterbacks
+  const crossM=std('#FF5B4D',{r:.4,em:'#FF5B4D',ei:.6});const cross=new T.Group();[[.22,.07],[.07,.22]].forEach(([w,h])=>{const m=new T.Mesh(new T.BoxGeometry(w,h,.05),crossM);cross.add(m)});s.add(cross);
+  const qb=[0,1].map(i=>{const g=new T.Group();const b=new T.Mesh(new T.SphereGeometry(.09,20,12),std('#7A4524',{r:.55}));b.scale.set(1,.62,.62);b.castShadow=true;g.add(b);
+    const l=new T.Mesh(new T.BoxGeometry(.004,.012,.07),std('#FFFFFF',{r:.6}));l.position.set(0,.056,0);g.add(l);s.add(g);return g});
+  const conf=confetti(s,220,91);
+  /* ---- where the cart is ---- */
+  const sampU=(()=>{const N=900,a=[];for(let i=0;i<=N;i++)a.push([main.getPointAt(i/N).x,i/N]);return a})();
+  const uW=w=>{const x=XW(w);for(const [px,u] of sampU)if(px>=x)return u;return 1};
+  const STOP=[uW(0),uW(1),uW(8),1,1];
+  const RIDE=[3.2,2.0,3.2,3.4,0];
+  const FK={c:'win',t0:0,bi:-1,pick:false,now:0};
+  function place(o,curve,u,lift){const p=curve.getPointAt(clamp(u)),t=curve.getTangentAt(clamp(u));o.position.copy(p).add(V(0,lift||0,0));o.lookAt(o.position.clone().add(t))}
+  function cartAt(g){const b=g.bi,a=g.age(b);
+    if(b<=4){const from=b===0?0:STOP[b-1],to=STOP[b];const q=b===4?1:eio(clamp(a/RIDE[b]));place(cart,main,lerp(from,to,q),.05);return {crash:-1,u:lerp(from,to,q)}}
+    const ra=FK.now-FK.t0;
+    if(FK.c==='win'){const q=eio(clamp((ra-.4)/2.6));place(cart,winC,q,.05);return {win:q,crash:-1}}
+    const q=clamp((ra-.4)/1.6);const e=q*q*(1.2-.2*q);
+    if(q<1){place(cart,loseC,e,.05);return {crash:-1}}
+    const tf=ra-2.0,t=loseC.getTangentAt(1);const v0=V(t.x,t.y,t.z).multiplyScalar(2.2);let x=LE.x+v0.x*tf,z=LE.z+v0.z*tf,y=LE.y+.05+v0.y*tf-4.9*tf*tf;
+    const hitT=(()=>{const A=-4.9,B=v0.y,C=LE.y+.05-.12;return (-B-Math.sqrt(B*B-4*A*C))/(2*A)})();
+    if(tf>=hitT){const sk=Math.min(tf-hitT,.8);const k=1-Math.pow(1-sk/.8,2);x=LE.x+v0.x*hitT+.5*k;z=LE.z+v0.z*hitT+.25*k;y=.12;cart.position.set(x,y,z);cart.rotation.set(.3,1.2+2.2*k,Math.PI*.82);return {crash:tf-hitT,x,z}}
+    cart.position.set(x,y,z);cart.rotation.set(tf*7,0,tf*5);return {crash:-1}}
+  const f=v=>v>=99.5?'IN':Math.round(v)+'%',f1=v=>v.toFixed(1);
+  const sc={id:'coaster',title:'Toolman’s roller coaster',tr:'wash',dark:true,post:POST_,
+    notes:[
+      'Toolman Allen’s season as a roller coaster. Height is his playoff odds, week by week. He started the year at '+f(OD[0])+'.',
+      'Week 1, Sunday September 13 at 8:42 pm, in the league chat: “It’s just too easy.” He won that week '+f1(CO.sc[0][0])+' to '+f1(CO.sc[0][1])+' and his odds rose to '+f(OD[1])+'.',
+      'And for a while it was. After Week 8 he was 6–2 and '+f(OD[8])+' to make the playoffs.',
+      'Then the drop. Five straight losses, Weeks 9 to 13. Puka Nacua went to injured reserve in Week 10. Toolman made no pickups from Week 9 through Week 12. In Week 13 he lost '+f1(CO.sc[12][0])+' to '+f1(CO.sc[12][1])+' with the win on his bench. His odds fell to '+f(OD[13])+'.',
+      'The roster tells the rest. Two starting quarterbacks: Josh Allen with '+f1(CO.qb[0])+' points and Brock Purdy with '+f1(CO.qb[1])+' on the bench. Trades all year: '+CO.trades+'. Pickups: '+CO.adds+', tied for the fewest in the league.',
+      'Week 14 is a fork. Beat the Skaries and Toolman is in the playoffs. The model gives him '+CO.p14+'%.',
+      'Lose to the Skaries and the ride is over: out of the playoffs. That is the other '+(100-CO.p14)+'%.'
+    ],
+    say(g){return [['Toolman’s season, as a roller coaster.',f(OD[0]),'Toolman’s playoff odds before Week 1. Height is his odds.','gold'],
+      ['Week 1, 8:42 pm: “It’s just too easy.”',f(OD[1]),'His odds after that win, '+f1(CO.sc[0][0])+' to '+f1(CO.sc[0][1])+'.','gold'],
+      ['For a while, it was: 6–2 and '+f(OD[8])+'.','6–2','Toolman’s record after Week 8.','pos'],
+      ['Then the drop: five straight losses.',f(OD[13]),'His odds now, after losses in Weeks 9 to 13.','neg'],
+      ['Two QBs, no trades.',String(CO.trades),'Trades Toolman has made this season. Purdy has '+f1(CO.qb[1])+' points on his bench.','neg'],
+      ['Beat the Skaries: he’s in.',CO.p14+'%','Toolman’s chance to win in Week 14.','pos'],
+      ['Lose to the Skaries: off the rails.',(100-CO.p14)+'%','Chance the Skaries win and Toolman is out.','neg']][g.bi]},
+    cue(b,d){if(b===0)sfx('riser',d);else if(b===1)sfx('pop',d+1.9);else if(b===3)sfx('riser',d+.2);else if(b===5)sfx('pop',d+3);else if(b===6)sfx('thud',d+2.4,.8)},
+    cam(g){const b=g.bi,q=eio(clamp(g.age(b)/5)),c=cart.position;
+      if(g.port){if(b===0)return {t:[.6,1.5,0],w:7.4,h:6.4,yaw:lerp(.3,.14,q),pitch:.22,pw:1};
+        if(b>=5)return FK.c==='win'?{t:[4.8,2.25,-.3],w:3.5,h:4.8,yaw:lerp(.3,.12,q),pitch:.22,pw:1}:{t:[4.8,1.0,.3],w:3.4,h:4.4,yaw:lerp(.3,.12,q),pitch:.28,pw:1};
+        return {t:[c.x,c.y-.2,0],w:3.4,h:4.4,yaw:lerp(.28,.14,q),pitch:.22,pw:1}}
+      if(b===0)return {t:[.75,1.55,0],w:12.2,h:3.8,yaw:lerp(.24,.1,q),pitch:.2,pw:1.05};
+      if(b===3)return {t:[lerp(XW(8),XW(13),.5)+.3,1.65,0],w:5.8,h:3.1,yaw:lerp(.26,.12,q),pitch:.2,pw:1.05};
+      if(b>=5)return FK.c==='win'?{t:[4.7,2.4,-.3],w:5.0,h:3.3,yaw:lerp(.32,.14,q),pitch:.2,pw:1.05}:{t:[4.7,.95,.3],w:4.8,h:2.7,yaw:lerp(.32,.14,q),pitch:.26,pw:1.05};
+      return {t:[c.x+.3,c.y-.1,0],w:4.4,h:2.3,yaw:lerp(.26,.12,q),pitch:.2,pw:1.05}},
+    theme(){themeStage(st,true,{hi:1.0,ki:1.05})},
+    update(g){const b=g.bi,a=g.age(b);FK.now=g.t;
+      if(FK.bi!==b){FK.bi=b;FK.c=b===6?'lose':'win';FK.t0=g.t-a;FK.pick=false}
+      const R=cartAt(g);mascotIdle(mc,g.t,5);
+      // crown: on from Week 1 through Week 8, knocked off on the drop
+      const cOn=b===1?appear(a,1.6,.4):b===2?1:0;crown.visible=cOn>0||b===3&&a<2.2;
+      if(b===3&&a<2.2){const k=clamp(a/2.2);crown.position.set(cart.position.x-.3*k,cart.position.y+.42+1.2*k-2.8*k*k,cart.position.z+.2*k);crown.rotation.set(k*6,0,k*4)}
+      else{crown.position.copy(cart.position).add(V(0,.42,0));crown.rotation.set(0,g.t*1.5,.12);crown.scale.setScalar(Math.max(.001,cOn))}
+      cross.visible=b===3;if(b===3){const k=appear(a,1.2,.6);cross.position.set(XW(10),YO(OD[10])+.45+.1*Math.sin(g.t*2),0);cross.scale.setScalar(Math.max(.001,k));cross.rotation.y=g.t*1.2}
+      qb.forEach((o,i)=>{o.visible=b===4;if(b===4){const k=appear(a,.5+i*.5,.4);o.position.set(XW(13)+(i?.55:-.55)*1,YO(OD[13])+.5+.06*Math.sin(g.t*2+i),.0);o.rotation.set(0,g.t*(i?1.4:-1.4),.5);o.scale.setScalar(Math.max(.001,k))}});
+      const won=b>=5&&FK.c==='win'&&R.win>=1,tw=FK.now-FK.t0-3;gGlow.intensity=won?2.2+.6*Math.sin(g.t*6):b>=5?.6:0;
+      conf(won?tw:-1,5.6,YO(106),-.62,1.6);
+      const cr=R.crash!=null&&R.crash>=0?R.crash:-1;deb.forEach((m,i)=>{m.visible=cr>=0;if(cr>=0){const ang=i/9*TAU,sp=.6+(i%4)*.25,t=Math.min(cr,1.1);const vy=1.6+(i%3)*.5;
+        m.position.set(R.x+Math.cos(ang)*sp*t,Math.max(.03,.12+vy*t-4.9*t*t),R.z+Math.sin(ang)*sp*t);m.rotation.set(t*8+i,t*5,i)}});
+      FORK_UI(b>=5,FK)},
+    labels(g){const L=[],b=g.bi,a=g.age(b),P=w=>V(XW(w),YO(OD[w]),0);
+      if(b===0)L.push(tag('c0',P(0).add(V(0,.32,0)),appear(a,1.4),'Preseason',f(OD[0]),'gold'),tag('c13',P(13).add(V(0,.32,0)),appear(a,2.2),'Now',f(OD[13]),'neg'),
+        {id:'ck',pos:V(-1.2,3.2,0),al:'c',a:appear(a,2.6),cls:'chip',html:'Height = Toolman’s playoff odds. Pennants: green win, red loss.'});
+      if(b===1)L.push(tag('q',P(1).add(V(0,.62,0)),appear(a,2.0,.3),'Toolman in the league chat, Sun Sep 13, 8:42 pm','“It’s just too easy.”','gold'),tag('w1',P(1).add(V(.15,-.3,.2)),appear(a,2.6),'Week 1 win',f1(CO.sc[0][0])+' – '+f1(CO.sc[0][1]),'','r'));
+      if(b===2)L.push(tag('p8',P(8).add(V(0,.62,0)),appear(a,3.0),'After Week 8, 6–2',f(OD[8]),'pos'),tag('w2',P(2).add(V(0,.32,0)),appear(a,1.0),'Week 2 · 2–0',f1(CO.sc[1][0]),'pos'));
+      if(b===3){L.push(tag('d10',P(10).add(V(.1,.85,0)),appear(a,1.4),'Week 10','Puka Nacua to IR','neg','r'),
+        tag('d11',P(11).add(V(0,.45,0)),appear(a,2.0),'Weeks 9 to 12','0 pickups','neg'),
+        tag('d9',P(9).add(V(-.1,.4,0)),appear(a,.8),'Weeks 9 to 13','0–5','neg','l'),
+        tag('d13',P(13).add(V(.1,.4,0)),appear(a,3.0),'Week 13: lost '+f1(CO.sc[12][0])+' – '+f1(CO.sc[12][1])+', win on the bench',f(OD[13]),'neg','r'))}
+      if(b===4){const p=P(13);L.push(tag('qa',p.clone().add(V(-.62,.72,0)),appear(a,.9),'Josh Allen, QB',f1(CO.qb[0]),'gold','l'),tag('qp',p.clone().add(V(.62,.72,0)),appear(a,1.4),'Brock Purdy, QB, on the bench',f1(CO.qb[1]),'gold','r'),
+        tag('tr',p.clone().add(V(-.5,-.35,.3)),appear(a,2.2),'Trades all season',String(CO.trades),'neg','l'),tag('ad',p.clone().add(V(.5,-.35,.3)),appear(a,2.8),'Pickups, tied for fewest',String(CO.adds),'neg','r'))}
+      if(b>=5){const w=FK.c==='win',ra=FK.now-FK.t0;
+        L.push(tag('fw',V(5.7,YO(106)+.85,-.62),w?appear(ra,2.6,.3):.0,'Beat the Skaries','IN','pos'),tag('fl',V(5.2,.55,.9),!w?appear(ra,2.6,.3):0,'Lose to the Skaries','OUT','neg'));
+        L.push(tag('fk',P(13).add(V(-.2,.45,0)),appear(ra,.2,.3),'Week 14 v Skaries',w?CO.p14+'% to win':(100-CO.p14)+'% to lose',w?'pos':'neg','l'))}
+      return L}
+  };
+  sc.st=st;return sc})());
+/* ---- Toolman's fork: pick the Week 14 result ---- */
+let forkEl=null,forkFK=null;
+function FORK_UI(show,FK){if(!forkEl){forkEl=document.createElement('div');forkEl.id='fork';forkEl.hidden=true;
+    forkEl.innerHTML='<span>Week 14: you pick</span><button data-c="win" aria-pressed="true">Toolman beats Skaries</button><button data-c="lose" aria-pressed="false">Skaries win</button>';
+    document.getElementById('hud').appendChild(forkEl);
+    forkEl.addEventListener('pointerdown',e=>e.stopPropagation());
+    forkEl.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b||!forkFK)return;const c=b.dataset.c,d=window.__deck;sfx('click');if(c==='lose'&&d.ST.bi===5){d.next();return}if(c==='win'&&d.ST.bi===6){d.prev();return}forkFK.c=c;forkFK.t0=forkFK.now;forkFK.pick=true});
+    setInterval(()=>{const d=window.__deck;if(!d)return;const sc=d.SCENES[d.si];if(!(sc&&sc.id==='coaster'&&d.ST.bi>=5))forkEl.hidden=true},200)}
+  forkFK=FK;if(forkEl.hidden===show)forkEl.hidden=!show;
+  if(show)forkEl.querySelectorAll('button').forEach(b=>{const on=String(b.dataset.c===FK.c);if(b.getAttribute('aria-pressed')!==on)b.setAttribute('aria-pressed',on)})}
 /* ================= engine ================= */
 let W=0,H=0,DPR=0,now=0,last=0;
 /* the story in parts: the last seat, the season so far, Week 13, what comes next */
-const ORDER=['couch','tonight','tug','h2h','needs','bracket','race','seesaw','grid','gates','tubes','games','shelf','finale'];
-const CHAP={couch:'Tonight',tonight:'Tonight',tug:'The final week',h2h:'The final week',needs:'The final week',bracket:'The final week',race:'How the year went',seesaw:'How the year went',grid:'How the year went',gates:'How the year went',tubes:'How the year went',games:'Week 13 recap',shelf:'Week 13 recap',finale:'Where it stands'};
+const ORDER=['couch','mnf','tonight','tug','h2h','needs','coaster','bracket','race','seesaw','grid','gates','tubes','games','shelf','finale'];
+const CHAP={couch:'Tonight',mnf:'Tonight',tonight:'Tonight',tug:'The final week',h2h:'The final week',needs:'The final week',coaster:'The final week',bracket:'The final week',race:'How the year went',seesaw:'How the year went',grid:'How the year went',gates:'How the year went',tubes:'How the year went',games:'Week 13 recap',shelf:'Week 13 recap',finale:'Where it stands'};
 const PARTS=['Tonight','The final week','How the year went','Week 13 recap','Where it stands'];
 SCENES.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));SCENES.forEach(sc=>{sc.ch=CHAP[sc.id];sc.head='Part '+(PARTS.indexOf(sc.ch)+1)+' of '+PARTS.length+' · '+sc.ch});
 const cams=SCENES.map(()=>new T.PerspectiveCamera(34,1,.1,400));
