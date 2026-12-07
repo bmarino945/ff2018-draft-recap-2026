@@ -1674,8 +1674,8 @@ SCENES.push((()=>{
       'What tonight swings. Railroaders: in, or 53%. Toolman Allen 45% to 65%. BITM 2% to 21%. RIP Dart under 1% to 6%. Skaries barely move, 53% to 54%. At the top the Bois go from 85% to 100% for the No. 1 seed, and Bakers Trash from 14% to 0%.'
     ],
     say(g){return [['One game left: Railroaders v Bois.','35.5','Points the Bois need beyond what CeeDee Lamb scores tonight.','gold'],
-      ['If the Railroaders win, they are in.',TON.pr+'%','Chance of that, from ESPN’s projections for the three players left.','pos'],
-      ['If the Bois win, the Railroaders are not in.',(100-TON.pr)+'%','Chance of that. Railroaders drop to 53%, Toolman rises to 65%.','neg'],
+      ['If the Railroaders win: five seats taken, one left.',TON.pr+'%','Chance of that, from ESPN’s projections for the three players left.','pos'],
+      ['If the Bois win: two seats open, five teams chasing.',(100-TON.pr)+'%','Chance of that. Railroaders drop to 53%, Toolman rises to 65%.','neg'],
       ['Tonight swings four teams’ playoff odds.','−47','Railroaders’ odds if the Bois win. Toolman +20, BITM +19, RIP Dart +6.','neg']][g.bi]},
     cue(b,d){if(b===0){sfx('whistle',d+.2)}else if(b===1){IN.forEach((_,i)=>sfx('step',d+T0(i)+.4))}else if(b===2){sfx('thud',d+.3,.6);sfx('riser',d)}else{sfx('pop',d+.8)}},
     cam(g){const q=eio(clamp(g.age(g.bi)/5));
