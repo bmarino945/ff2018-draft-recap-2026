@@ -1156,44 +1156,6 @@ SCENES.push((()=>{
   };
   sc.st=st;return sc})());
 
-/* ---------- Head to head: Skaries against Toolman, every season stat ---------- */
-SCENES.push((()=>{
-  const st=stage({sh:5,keyDir:[-.3,.7,.6]});const s=st.s;
-  const ROWS=[{"l": "Record", "a": "5–8", "b": "6–7", "w": 1}, {"l": "Points for", "a": "1,540.5", "b": "1,531.2", "w": 0}, {"l": "Points per game", "a": "118.5", "b": "117.8", "w": 0}, {"l": "Points against (lower is better)", "a": "1,459.7", "b": "1,468.4", "w": 0}, {"l": "High score", "a": "155.40", "b": "162.40", "w": 1}, {"l": "Low score", "a": "90.62", "b": "79.80", "w": 0}, {"l": "Swing (std dev)", "a": "18.5", "b": "26.9", "w": 0}, {"l": "All-play record", "a": "59–58", "b": "54–63", "w": 0}, {"l": "Luck (higher is worse)", "a": "−1.6", "b": "0.0", "w": 0}, {"l": "Lineup efficiency", "a": "91.7%", "b": "84.2%", "w": 0}, {"l": "Last 3 weeks", "a": "123.0", "b": "103.1", "w": 0}, {"l": "Power score", "a": "+0.16", "b": "-0.56", "w": 0}, {"l": "Playoff odds", "a": "53%", "b": "45%", "w": 0}, {"l": "Semifinal odds", "a": "23%", "b": "18%", "w": 0}, {"l": "Title odds", "a": "4.8%", "b": "2.8%", "w": 0}, {"l": "Week 14 projection", "a": "124.3", "b": "117.3", "w": 0}],NA=14,NB=2;
-  const W=3.5,HH=3.5,CY=1.95,ct=canvTex(1000,1000);
-  let shown=0;const draw=(n=ROWS.length)=>{shown=n;const x=ct.x,CW=1000,CH=1000,HD=150;x.fillStyle='#10201A';x.fillRect(0,0,CW,CH);
-    x.fillStyle='#C9658A';x.fillRect(0,0,CW/2-1,HD);x.fillStyle='#E07B2E';x.fillRect(CW/2+1,0,CW/2-1,HD);
-    x.fillStyle='#FFFFFF';x.textAlign='center';x.textBaseline='middle';x.font='700 56px '+FD;
-    x.fillText('SUNDAY',CW/4,HD/2-30);x.fillText('SKARIES',CW/4,HD/2+30);x.fillText('TOOLMAN',CW*3/4,HD/2-30);x.fillText('ALLEN',CW*3/4,HD/2+30);
-    const rh=(CH-HD-10)/ROWS.length;
-    ROWS.forEach((r,i)=>{if(i>=n)return;const y=HD+10+i*rh+rh/2;if(i===n-1&&n<ROWS.length){x.fillStyle='rgba(242,193,78,.22)';x.fillRect(0,HD+10+i*rh,CW,rh)}if(i%2===0){x.fillStyle='rgba(255,255,255,.05)';x.fillRect(0,HD+10+i*rh,CW,rh)}
-      const pp=r.l.indexOf(' (');const main=(pp<0?r.l:r.l.slice(0,pp)).toUpperCase();x.fillStyle='#D5E2DA';
-      if(pp<0){x.font='500 29px '+FD;x.fillText(main,CW/2,y)}else{x.font='500 26px '+FD;x.fillText(main,CW/2,y-8);x.fillStyle='#F2C14E';x.font='500 17px '+FD;x.fillText(r.l.slice(pp+2,-1).toUpperCase(),CW/2,y+14)}
-      [[r.a,CW/5,0],[r.b,CW*4/5,1]].forEach(([v,cx,k])=>{const win=r.w===k;x.fillStyle=win?'#5BE3A0':'#FFFFFF';x.font=(win?'700 ':'500 ')+'44px '+FD;x.fillText(v,cx,y);
-        if(win){const m=x.measureText(v).width;const kx=cx+m/2+16;x.strokeStyle='#5BE3A0';x.lineWidth=7;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(kx,y+1);x.lineTo(kx+11,y+13);x.lineTo(kx+31,y-13);x.stroke()}})});
-    ct.up()};draw(0);REDRAW.push(()=>draw(shown));
-  const frame=new T.Mesh(rbox(W+.22,HH+.22,.12,.03),std('#0B110E',{r:.45,m:.35,env:.6}));frame.position.set(0,CY,-.09);frame.castShadow=true;s.add(frame);
-  const scr=new T.Mesh(new T.PlaneGeometry(W,HH),new T.MeshBasicMaterial({map:ct.t,toneMapped:false}));scr.position.set(0,CY,0);s.add(scr);
-  [-1,1].forEach(sx=>{const l=new T.Mesh(new T.BoxGeometry(.12,CY-HH/2+.1,.12),std('#141B17',{r:.5,m:.4}));l.position.set(sx*W*.38,(CY-HH/2+.1)/2,-.1);l.castShadow=true;s.add(l)});
-  const rai=mkMascot('SKA',1.9,{base:false}),boi=mkMascot('TOO',1.9,{base:false});s.add(rai,boi);
-  const sc={id:'h2h',title:'Head to head',tr:'slam',dark:true,post:POST_,
-    notes:[
-      'The season, head to head: Sunday Skaries against Toolman Allen, who meet in Week 14 with the last playoff seat on the line. Every metric is called out one at a time, and the team with the better number gets the green check.',
-      'The Skaries take '+NA+' rows and Toolman Allen takes '+NB+'. Lower is better for luck, swing and points against.'
-    ],
-    say(g){return [['Skaries against Toolman.',String(ROWS.length),'Stats and metrics, season to date.'],['The Skaries take '+NA+' rows.',NA+'–'+NB,'Rows won, Skaries to Toolman.','gold']][g.bi]},
-    cue(b,d){sfx(b?'bell':'whoosh',d+.2)},
-    cam(g){const a=g.age(g.bi),q=eio(clamp(a/6)),f=g.port?.98:1;
-      if(g.bi===0)return {t:[0,CY-.08,0],w:(W+.5)*f,h:HH*.98,yaw:lerp(.14,0,q),pitch:.03,pw:1};
-      return {t:[0,CY-.2,0],w:lerp(W+.5,8.4,q)*f,h:lerp(HH+.4,5.2,q),yaw:lerp(0,-.08,q),pitch:.1,pw:1}},
-    theme(){themeStage(st,true,{hi:.95,ki:1.05})},
-    update(g){const nn=g.bi>=1?ROWS.length:Math.max(0,Math.min(ROWS.length,Math.floor((g.age(0)-1.2)/1.1)+1));if(nn!==shown)draw(nn);const t=g.t,a=g.bi>=1?g.age(1):-1,q=a<0?0:eio(clamp(a/2.5));
-      rai.position.set(lerp(-3.6,-3.0,q),Math.abs(Math.sin(t*3))*.03,.4);boi.position.set(lerp(3.6,3.0,q),Math.abs(Math.sin(t*3+1))*.03,.4);
-      rai.visible=boi.visible=g.bi>=1;rai.rotation.y=.5;boi.rotation.y=-.5;mascotIdle(rai,t,0);mascotIdle(boi,t,1)},
-    labels(g){const a=g.age(g.bi);if(g.bi===1)return [tag('hA',P3(-3.0,1.5,.4),appear(a,1.2),'Skaries rows won',String(NA),'gold'),tag('hB',P3(3.0,1.5,.4),appear(a,1.5),'Toolman rows won',String(NB),'pos')];const r=ROWS[shown-1];return []}
-  };
-  sc.st=st;return sc})());
-
 /* ---------- Four kicks that fell short: the Skaries’ season ---------- */
 SCENES.push((()=>{
   const st=stage({sh:8,keyDir:[-.4,.7,.6]});const s=st.s;
@@ -1992,8 +1954,8 @@ function FORK_UI(show,FK){if(!forkEl){forkEl=document.createElement('div');forkE
 /* ================= engine ================= */
 let W=0,H=0,DPR=0,now=0,last=0;
 /* the story in parts: the last seat, the season so far, Week 13, what comes next */
-const ORDER=['couch','mnf','tonight','tug','h2h','needs','coaster','bracket','race','seesaw','grid','gates','tubes','games','shelf','finale'];
-const CHAP={couch:'Tonight',mnf:'Tonight',tonight:'Tonight',tug:'The final week',h2h:'The final week',needs:'The final week',coaster:'The final week',bracket:'The final week',race:'How the year went',seesaw:'How the year went',grid:'How the year went',gates:'How the year went',tubes:'How the year went',games:'Week 13 recap',shelf:'Week 13 recap',finale:'Where it stands'};
+const ORDER=['couch','mnf','tonight','coaster','tug','needs','bracket','race','seesaw','grid','gates','tubes','games','shelf','finale'];
+const CHAP={couch:'Tonight',mnf:'Tonight',tonight:'Tonight',tug:'The final week',needs:'The final week',coaster:'The final week',bracket:'The final week',race:'How the year went',seesaw:'How the year went',grid:'How the year went',gates:'How the year went',tubes:'How the year went',games:'Week 13 recap',shelf:'Week 13 recap',finale:'Where it stands'};
 const PARTS=['Tonight','The final week','How the year went','Week 13 recap','Where it stands'];
 SCENES.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));SCENES.forEach(sc=>{sc.ch=CHAP[sc.id];sc.head='Part '+(PARTS.indexOf(sc.ch)+1)+' of '+PARTS.length+' · '+sc.ch});
 const cams=SCENES.map(()=>new T.PerspectiveCamera(34,1,.1,400));
