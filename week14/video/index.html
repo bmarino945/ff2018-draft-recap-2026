@@ -4,6 +4,7 @@
 <style>
 :root{--hd:"Roboto Serif",Georgia,serif;--tx:"STIX Two Text",Georgia,serif;--sn:"Libre Franklin",Arial,sans-serif;--pl:"Manufacturing Consent","Old English Text MT",serif;--paper:#FDFDFB;--ink:#111;--mute:#5c5c5a;--acc:#B3261E}
 *{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--paper);color:var(--ink)}
+@supports (height:100dvh){html,body{height:100dvh}}
 body{display:flex;flex-direction:column;font:500 13px/1.2 var(--sn);-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 [hidden]{display:none!important}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #top{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:7px 20px 6px;border-bottom:1.5px solid var(--ink)}
@@ -19,23 +20,24 @@ body{display:flex;flex-direction:column;font:500 13px/1.2 var(--sn);-webkit-font
 #sub{font:italic 400 clamp(14px,1.25vw,17px)/1.3 var(--tx);color:#2b2b2b;margin-top:6px}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}.w>span{display:inline-block;transform:translateY(108%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}.on .w>span{transform:none}
 #ui{flex:none;display:flex;align-items:center;gap:8px;padding:6px 14px 8px;border-top:1px solid #d6d6d1}
-#ui button{height:36px;min-width:36px;display:grid;place-items:center;border-radius:50%}#ui button:hover{background:#ecece8}#ui :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#ui button{height:40px;min-width:40px;display:grid;place-items:center;border-radius:20px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}#ui button:hover{background:#ecece8}#ui button:active{background:#dcdcd7}
+#ui .nav{display:flex;align-items:center;gap:2px;padding:0 12px 0 6px;border:1.5px solid var(--ink);font:700 13px/1 var(--sn)}#ui #nx{padding:0 6px 0 12px}#pp{width:44px;height:44px!important;border-radius:50%!important}#ui :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #ui svg{width:19px;height:19px;fill:var(--ink)}#pp{background:var(--ink)!important}#pp svg{fill:var(--paper)}
 #segs{flex:1;display:flex;gap:4px;min-width:40px;height:36px;align-items:center}#segs i{flex:1;height:5px;background:#dcdcd7;cursor:pointer;position:relative}#segs i::after{content:"";position:absolute;inset:-14px 0}#segs i u{display:block;height:100%;width:0;background:var(--ink)}
-#snd{border-radius:0!important;padding:0 8px;font-weight:600;white-space:nowrap}#ui a{color:var(--ink);font-weight:700;white-space:nowrap;text-underline-offset:3px}
+#snd{padding:0 12px;font-weight:700;white-space:nowrap;border:1.5px solid var(--ink)}#ui a{color:var(--ink);font-weight:700;white-space:nowrap;text-underline-offset:3px}
 #fallback{position:fixed;inset:0;display:grid;place-items:center;padding:30px;background:var(--paper);font:400 18px/1.4 var(--tx);text-align:center;z-index:9}
 #load{position:absolute;inset:0;display:grid;place-items:center;background:var(--paper);z-index:4;text-align:center}#load h2{font:400 clamp(34px,6vw,64px)/1 var(--pl);margin-bottom:14px}#load p{font:600 13px/1 var(--sn);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 #again{position:absolute;inset:0;display:grid;place-items:center;background:rgba(253,253,251,.9);z-index:3}#again div{text-align:center}#again h2{font:400 44px/1 var(--pl);margin-bottom:14px}#again button{background:var(--ink);color:var(--paper);font:600 14px/1 var(--sn);padding:13px 18px;margin:0 5px}#again a{color:var(--ink);font:600 14px/1 var(--sn);margin-left:12px}
 @media (max-width:700px){#top{grid-template-columns:1fr auto;padding:6px 12px 5px}#np{font-size:21px}#ed{display:none}#sect{font-size:11.5px}#lower{padding:10px 12px;min-height:128px}#title{font-size:23px;line-height:1.06}#sub{font-size:14.5px}#eyebrow{font-size:10.5px;margin-bottom:6px}
- #ui{gap:3px;padding:4px 6px 6px}#ui a{display:none}#snd{font-size:12px;padding:0 5px}
+ #ui{display:grid;grid-template-columns:1fr 60px 1fr auto;gap:8px;padding:2px 10px 10px;align-items:center}#ui a{display:none}#segs{grid-column:1/-1;grid-row:1;height:26px;min-width:0;gap:3px}#segs i{height:6px}
+ #ui button{height:50px;border-radius:25px}#ui .nav{justify-content:center;font-size:16px;gap:4px;padding:0 10px!important}#ui svg{width:24px;height:24px}#pp{width:60px;height:60px!important}#pp svg{width:28px;height:28px}#snd{font-size:14px;padding:0 14px}#lower{min-height:116px}
  .lab{display:flex;gap:6px;align-items:baseline;padding:3px 8px 3px 10px;box-shadow:inset 3px 0 0 var(--team,#111),0 1px 6px rgba(0,0,0,.3)}.lab i{font-size:10.5px}.lab b,.lab.big b{font-size:15px}.lab.q b{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.w>span{transition:none}}
 </style></head><body>
 <header id="top"><span id="np">The FF2018 Record</span><span id="ed">The Season in Review</span><span id="sect"></span></header>
 <div id="stage"><canvas id="gl" role="img" aria-label="The season in review, scene by scene"></canvas><div id="labs"></div><div id="load"><div><h2>The FF2018 Record</h2><p id="loadt">Setting the first scene</p></div></div><div id="again" hidden><div><h2>The End</h2><button id="re">Watch again</button><a href="../">Read the paper</a></div></div></div>
 <div id="lower"><p id="eyebrow"></p><h1 id="title"></h1><p id="sub"></p></div>
-<div id="ui"><button id="pp" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path id="ppi" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
-<button id="pv" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7z"/></svg></button><button id="nx" aria-label="Forward"><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7z"/></svg></button>
+<div id="ui"><button id="pv" class="nav" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7z"/></svg><span>Back</span></button><button id="pp" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path id="ppi" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button id="nx" class="nav" aria-label="Next"><span>Next</span><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7z"/></svg></button>
 <div id="segs" role="group" aria-label="Scenes"></div><button id="snd" aria-pressed="false">Sound off</button><a href="../">Read the paper</a></div>
 <div id="sr" style="position:absolute;left:-9999px" aria-live="polite"></div>
 <div id="fallback" hidden><p>This video needs WebGL, which this browser has turned off. Try another browser or device, or <a href="../">read the paper</a>.</p></div>
@@ -86,8 +88,10 @@ const HF=GL2?has('EXT_color_buffer_float')||has('EXT_color_buffer_half_float'):(
 const RTT=HF?T.HalfFloatType:T.UnsignedByteType;
 const ANISO=Math.min(8,R.capabilities.getMaxAnisotropy?R.capabilities.getMaxAnisotropy():1);
 function mkRT(scene){const o={type:RTT,format:T.RGBAFormat,minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:!!scene,stencilBuffer:false};
-  if(scene&&GL2&&T.WebGLMultisampleRenderTarget){const rt=new T.WebGLMultisampleRenderTarget(4,4,o);rt.samples=4;return rt}
-  return new T.WebGLRenderTarget(4,4,o)}
+  let rt;if(scene&&GL2&&T.WebGLMultisampleRenderTarget){rt=new T.WebGLMultisampleRenderTarget(4,4,o);rt.samples=4}else rt=new T.WebGLRenderTarget(4,4,o);
+  /* a 16-bit depth buffer stripes a sign against its own frame on a phone; ask for 24 */
+  if(scene&&GL2&&T.DepthTexture){const d=new T.DepthTexture(4,4,T.UnsignedIntType);d.format=T.DepthFormat;rt.depthTexture=d}
+  return rt}
 const rtA=mkRT(true),rtB=mkRT(true),rtM=mkRT(false),rtH=mkRT(false),rtQ1=mkRT(false),rtQ2=mkRT(false);
 
 /* ================= full-screen passes ================= */
@@ -476,7 +480,7 @@ function CF(x,px,w=700,fam='hd',it=false){x.font=(it?'italic ':'')+w+' '+Math.ro
 function wrapC(x,text,mw){const out=[];let ln='';for(const w of String(text).split(' ')){const n=ln?ln+' '+w:w;if(x.measureText(n).width>mw&&ln){out.push(ln);ln=w}else ln=n}if(ln)out.push(ln);return out}
 /* a flat sign with a drawn face: lit like card stock, or glowing like a screen */
 function sign(w,h,px,draw,o={}){const c=canvTex(px,Math.round(px*h/w));c.t.anisotropy=ANISO;let key=null;const d=()=>{c.x.save();c.x.clearRect(0,0,c.c.width,c.c.height);draw(c.x,c.c.width,c.c.height,key);c.x.restore();c.up()};d();REDRAW.push(d);
-  const mat=o.glow?new T.MeshBasicMaterial({map:c.t,toneMapped:false,transparent:!!o.alpha}):new T.MeshStandardMaterial({map:c.t,roughness:o.r==null?.85:o.r,side:T.DoubleSide,transparent:!!o.alpha,alphaTest:o.alpha?.05:0});if(o.glow)mat.color.setScalar(o.glow);if(o.tint)mat.color.copy(col(o.tint));
+  const PO={polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4},mat=o.glow?new T.MeshBasicMaterial(Object.assign({map:c.t,toneMapped:false,transparent:!!o.alpha},PO)):new T.MeshStandardMaterial(Object.assign({map:c.t,roughness:o.r==null?.85:o.r,side:T.DoubleSide,transparent:!!o.alpha,alphaTest:o.alpha?.05:0},PO));if(o.glow)mat.color.setScalar(o.glow);if(o.tint)mat.color.copy(col(o.tint));
   const m=new T.Mesh(new T.PlaneGeometry(w,h),mat);m.castShadow=!o.alpha&&!o.glow;m.receiveShadow=!o.glow;m.set=k=>{if(k!==key){key=k;d()}return m};return m}
 const NM=id=>D.nm[id],CNM=id=>D.cn[id],MK=id=>KEY[id],pctR=v=>Math.round(v)+'%';
 const [S1,S2,S3,S4,S5,S6]=D.seeds;
@@ -1095,13 +1099,13 @@ BUILD.push(()=>{
       ['Fourteen weeks, one picture','Four teams held first place. Bois took it for good in Week '+hf,'Teams change pedestals as the standings change.'],
       ['The final table','Six in, four out. The August favorite finished ninth. The long shot finished second','Gold pedestals are playoff teams.']],
     cue(b,d){if(b===0)sfx('riser',d+.3);if(b===1)for(let w=0;w<14;w++)sfx('tick',d+.9+w*.6);if(b===2)sfx('boom',d+.5,.7)},
-    cam(g){const q=eio(clamp(g.age(g.bi)/7));return g.port?{t:[0,3.7,-1],w:17,h:9.8,yaw:lerp(.08,0,q),pitch:.07,pw:1}:{t:[0,3.45,-1],w:lerp(20,19,q),h:8.6,yaw:lerp(.1,.02,q),pitch:.07,pw:1}},
+    cam(g){const q=eio(clamp(g.age(g.bi)/7));if(g.port){const b=g.bi,x=b===0?lerp(-3.4,3.4,eio(clamp((g.age(0)-1.2)/5.6))):b===1?lerp(-2.8,2.8,eio(clamp(kAt(g)/14))):lerp(-3.4,3.4,eio(clamp((g.age(2)-1)/4.5)));return {t:[x,4,-1],w:9.4,h:9.4,yaw:0,pitch:.06,pw:1}}return g.port?{t:[0,3.7,-1],w:17,h:9.8,yaw:lerp(.08,0,q),pitch:.07,pw:1}:{t:[0,3.45,-1],w:lerp(20,19,q),h:8.6,yaw:lerp(.1,.02,q),pitch:.07,pw:1}},
     theme(){themeStage(st,true,{D:NIGHT(),sunGlow:.05})},
     update(g){const b=g.bi,t=g.t,k=kAt(g);bd.set(b===0||k<.5?'a':Math.max(1,Math.min(14,Math.round(k))));
       D.order.forEach((id,i)=>{const [r,hp]=rk(id,k),m=MS[id];m.position.set(PXR(r),PH(r)+hp*.6,0);m.rotation.y=Math.sin(t*.7+i)*.2;mascotIdle(m,t,i)});
       TOPS.forEach((tp,i)=>{const inn=i<6,lit=b===2?(inn?1:.06):(inn?.32:.1);tp.material.color.setRGB(2.2*lit,1.7*lit,.5*lit)})},
     labels(g){const b=g.bi,a=g.age(b),L=[],k=kAt(g);
-      if(b===0)AUGO.forEach((id,i)=>{if(g.small&&i!==0&&i!==9)return;L.push(tag('a'+id,P3(PXR(i+1),PH(i+1)+1.45,0),appear(a,.8+i*.12),CNM(id),D.augp[id]+'%',i===0?'gold':''))});
+      if(b===0)AUGO.forEach((id,i)=>{if(g.small)return;L.push(tag('a'+id,P3(PXR(i+1),PH(i+1)+1.45,0),appear(a,.8+i*.12),CNM(id),D.augp[id]+'%',i===0?'gold':''))});
       if(b===1&&k>=1){const w=Math.min(14,Math.round(k)),lead=D.order.find(id=>D.rank[w][id]===1),last=D.order.find(id=>D.rank[w][id]===10);L.push(tag('ld',P3(PXR(1),PH(1)+1.5,0),1,'First after Week '+w,NM(lead)+', '+recAt(lead,w),'gold'));L.push(tag('ls',P3(PXR(10),PH(10)+1.5,0),1,'Last after Week '+w,NM(last)+', '+recAt(last,w),'neg'))}
       if(b===2)D.order.forEach((id,i)=>{if(g.small&&i!==0&&i!==5&&i!==9)return;L.push(tag('f'+id,P3(PXR(i+1),PH(i+1)+1.45,0),appear(a,.5+i*.1),CNM(id),D.rec[id],i<6?'pos':''))});
       return L}};
@@ -1329,7 +1333,7 @@ function placeCam(idx,g,dt,snap){const sc=SCENES[idx],cam=cams[idx],spec=sc.cam(
   const yaw=c.yaw+.012*Math.sin(now*.21)*drift,pitch=c.pitch+.007*Math.sin(now*.17+1)*drift,dd=c.dist;
   cam.position.set(c.x+Math.sin(yaw)*Math.cos(pitch)*dd,c.y+Math.sin(pitch)*dd,c.z+Math.cos(yaw)*Math.cos(pitch)*dd);
   cam.lookAt(c.x,c.y,c.z);cam.setViewOffset(W,H,rightPad/2,-(topPad-bot)/2,W,H);const sh=(spec.shake||0)*(RM.matches?.2:1);if(sh>0){cam.position.x+=sh*.06*Math.sin(now*61);cam.position.y+=sh*.05*Math.sin(now*47+1);c.x+=0}
-  cam.near=Math.max(.05,c.dist*.02);cam.far=Math.max(700,c.dist*8+300);cam.updateProjectionMatrix();
+  cam.near=Math.max(.05,c.dist*.06);cam.far=Math.max(700,c.dist*8+300);cam.updateProjectionMatrix();
   // keep the shadow camera on the action
   const key=sc.st.key;key.target.position.set(c.x,0,c.z);const d=key.position.clone().sub(key.target.position).normalize();key.position.copy(key.target.position).addScaledVector(d,30);key.target.updateMatrixWorld()}
 function frameScene(idx,st,main,dt,snap,rt){const g=G(idx,st,main);const sc=SCENES[idx];g.entering=snap;
